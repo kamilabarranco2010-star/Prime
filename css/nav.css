@@ -1,0 +1,129 @@
+/* =======================================================
+   NAV COMPARTIDO (nav.html)
+   Todo va con #nav delante para que ningún estilo de página lo pise.
+======================================================= */
+
+#nav {
+    position: sticky;
+    top: 0;
+    z-index: 1100; /* por encima del mapa (Leaflet usa hasta 1000) */
+}
+
+#nav .prime-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 28px;
+    min-height: 78px;
+    padding: 12px 6%;
+    background: rgba(8, 8, 8, 0.96);
+    border-bottom: 1px solid #222;
+    backdrop-filter: blur(8px);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+#nav .prime-logo img {
+    display: block;
+    height: 44px;
+    width: auto;
+}
+
+#nav .prime-menu {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+#nav .prime-menu a {
+    color: #e8e8e8;
+    font-size: 0.94rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+#nav .prime-menu a:hover,
+#nav .prime-menu a.active {
+    color: #ff5a00;
+}
+
+/* Botón Sign In: texto oscuro sobre naranja para cumplir contraste 4.5:1 */
+#nav .prime-menu a.prime-signin {
+    padding: 10px 22px;
+    border-radius: 30px;
+    background: #ff5a00;
+    color: #111;
+}
+
+#nav .prime-menu a.prime-signin:hover {
+    background: #ff762b;
+    color: #111;
+}
+
+#nav .prime-menu-btn {
+    display: none;
+    padding: 9px 18px;
+    border: 1px solid #444;
+    border-radius: 30px;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#nav a:focus-visible,
+#nav button:focus-visible {
+    outline: 3px solid #ff5a00;
+    outline-offset: 3px;
+}
+
+/* Pantallas medianas: 9 enlaces caben en una fila */
+@media (max-width: 1240px) {
+    #nav .prime-menu {
+        gap: 16px;
+    }
+
+    #nav .prime-menu a {
+        font-size: 0.88rem;
+    }
+}
+
+/* Link de emergencia si nav.html no carga (sin Live Server) */
+#nav .prime-nav-fallback {
+    display: inline-block;
+    padding: 16px;
+    color: #ff5a00;
+}
+
+/* ---------- Celular: menú desplegable ---------- */
+@media (max-width: 900px) {
+    #nav .prime-menu-btn {
+        display: inline-block;
+    }
+
+    #nav .prime-menu {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding-bottom: 8px;
+    }
+
+    #nav .prime-menu.open {
+        display: flex;
+    }
+
+    #nav .prime-menu a {
+        padding: 12px 4px;
+        border-bottom: 1px solid #222;
+    }
+
+    #nav .prime-menu a.prime-signin {
+        margin-top: 8px;
+        text-align: center;
+        border-bottom: 0;
+    }
+}

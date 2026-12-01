@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PRIME - Sign In</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/nav.css">
+    <link rel="stylesheet" href="css/signin.css">
+</head>
+
+<body class="signin-page">
+
+    <!-- NAV COMPARTIDO: se llena desde nav.html (js/nav.js) -->
+    <div id="nav"></div>
+
+    <main>
+
+        <!-- ================= SIGN IN HERO ================= -->
+        <section class="signin-hero">
+            <div class="signin-hero-content">
+                <p class="signin-eyebrow">
+                    <span></span> YOUR GAME. YOUR COMMUNITY.
+                </p>
+
+                <h1>WELCOME<br><span>BACK.</span></h1>
+
+                <p>
+                    Your next match, your favorite sports,
+                    and your community are just a step away.
+                </p>
+
+                <div class="signin-hero-points">
+                    <div>
+                        <span>01</span>
+                        <p>Discover courts near you</p>
+                    </div>
+
+                    <div>
+                        <span>02</span>
+                        <p>Connect with other athletes</p>
+                    </div>
+
+                    <div>
+                        <span>03</span>
+                        <p>Keep moving forward</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= LOGIN CARD ================= -->
+            <div class="signin-card">
+
+                <div class="signin-card-heading">
+                    <p class="signin-card-tag">YOUR PRIME ACCOUNT</p>
+                    <h2>Sign in<span>.</span></h2>
+                    <p>Enter your details to continue.</p>
+                </div>
+
+                <form id="primeSigninForm" class="signin-form">
+
+                    <div class="signin-field">
+                        <label for="signin-email">EMAIL ADDRESS</label>
+                        <input
+                            type="email"
+                            id="signin-email"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="signin-field">
+                        <label for="signin-password">PASSWORD</label>
+
+                        <div class="signin-password-wrap">
+                            <input
+                                type="password"
+                                id="signin-password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                minlength="8"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                id="togglePassword"
+                                class="signin-show-password"
+                                aria-label="Show password"
+                                aria-pressed="false"
+                            >
+                                SHOW
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="signin-options">
+                        <label class="signin-remember">
+                            <input type="checkbox" name="remember">
+                            <span>Remember me</span>
+                        </label>
+
+                        <a href="#signin-help">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="signin-submit">
+                        SIGN IN <span>↗</span>
+                    </button>
+
+                    <p id="signinStatus" class="signin-status" aria-live="polite"></p>
+
+                    <div class="signin-divider">
+                        <span></span>
+                        <p>OR CONTINUE WITH</p>
+                        <span></span>
+                    </div>
+
+                    <div class="signin-social-buttons">
+                        <button type="button" class="signin-social" data-provider="Google">
+                            <span class="signin-google-mark">G</span>
+                            Google
+                        </button>
+
+                        <button type="button" class="signin-social" data-provider="Apple">
+                            <span class="signin-apple-mark">●</span>
+                            Apple
+                        </button>
+                    </div>
+
+                    <p id="signinSocialStatus" class="signin-social-status" aria-live="polite"></p>
+
+                    <p class="signin-signup">
+                        New to PRIME?
+                        <a href="#create-account-info">Create an account</a>
+                    </p>
+
+                </form>
+            </div>
+        </section>
+
+        <!-- ================= FAQ ================= -->
+        <section class="signin-help" id="signin-help">
+
+            <div class="signin-help-intro">
+                <p class="signin-eyebrow">NEED A HAND?</p>
+                <h2>WE'VE GOT<br><span>ANSWERS.</span></h2>
+                <p>Some quick answers to help you get started.</p>
+            </div>
+
+            <div class="signin-faq-list">
+
+                <article class="signin-faq-item open">
+                    <button type="button" class="signin-faq-question" aria-expanded="true">
+                        <span>How do I create an account?</span>
+                        <span class="signin-faq-icon">−</span>
+                    </button>
+
+                    <div class="signin-faq-answer">
+                        <p>
+                            Account creation is not connected yet in this demo.
+                            A registration form and account service will need to
+                            be set up before users can create real accounts.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="signin-faq-item">
+                    <button type="button" class="signin-faq-question" aria-expanded="false">
+                        <span>Is my data secure?</span>
+                        <span class="signin-faq-icon">+</span>
+                    </button>
+
+                    <div class="signin-faq-answer">
+                        <p>
+                            This page is currently a front-end demonstration.
+                            It does not authenticate users or store account
+                            credentials. Real accounts require secure
+                            authentication and server-side protection.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="signin-faq-item">
+                    <button type="button" class="signin-faq-question" aria-expanded="false">
+                        <span>Can I sign in with Google or Apple?</span>
+                        <span class="signin-faq-icon">+</span>
+                    </button>
+
+                    <div class="signin-faq-answer">
+                        <p>
+                            The buttons are visual placeholders for now.
+                            Google or Apple sign-in must be connected to the
+                            corresponding authentication provider before use.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="signin-faq-item">
+                    <button type="button" class="signin-faq-question" aria-expanded="false">
+                        <span>What if I forget my password?</span>
+                        <span class="signin-faq-icon">+</span>
+                    </button>
+
+                    <div class="signin-faq-answer">
+                        <p>
+                            Password recovery is not connected yet. Once
+                            authentication is implemented, users will be able
+                            to request a secure password reset.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ================= CREATE ACCOUNT NOTE ================= -->
+        <section class="signin-create-note" id="create-account-info">
+            <p class="signin-eyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
+            <h2>READY TO JOIN<br><span>THE GAME?</span></h2>
+            <p>
+                PRIME's account registration is coming soon.
+                In the meantime, explore courts and discover the community.
+            </p>
+
+            <a href="community.html" class="signin-community-button">
+                EXPLORE COMMUNITY <span>↗</span>
+            </a>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="signin-footer">
+        <a href="index.html" class="signin-logo">PRIME<span></span></a>
+        <p>Built for the love of the game.</p>
+        <p class="signin-footer-copy">© 2026 Prime ALL RIGHTS RESERVED.</p>
+    </footer>
+
+
+    <script src="js/nav.js"></script>
+    <script src="js/signin.js"></script>
+</body>
+</html>

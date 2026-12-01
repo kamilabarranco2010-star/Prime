@@ -1,0 +1,194 @@
+/* =======================================================
+   HOME (index.html)
+   - HERO CARRUSEL ... .hero-carousel (lógica en js/home.js)
+   - ESTADISTICAS .... .home-stats
+   El resto del inicio (secciones Courts/Community/Blog/Profile)
+   usa los estilos de css/base.css "4. HOME PAGE AND HERO".
+======================================================= */
+
+/* ---------- HERO CARRUSEL ---------- */
+
+.hero-carousel {
+    position: relative;
+    overflow: hidden;
+    background: var(--prime-black);
+}
+
+/* Todos los slides en la misma celda; solo el activo se ve */
+.hero-carousel .slides {
+    display: grid;
+}
+
+.hero-carousel .slide {
+    grid-area: 1 / 1;
+    position: relative;
+    min-height: 650px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.hero-carousel .slide.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.hero-carousel .slide img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Degradado para que el texto blanco se lea sobre la foto */
+.hero-carousel .slide:not(.slide-text)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0.1) 100%);
+}
+
+.slide-caption {
+    position: absolute;
+    z-index: 2;
+    left: 6%;
+    right: 6%;
+    bottom: 90px;
+    color: #fff;
+}
+
+.slide-label {
+    color: var(--prime-orange);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+}
+
+.slide-caption h2 {
+    margin: 8px 0;
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 1;
+}
+
+.slide-caption p:not(.slide-label) {
+    color: #e6e6e6;
+}
+
+/* Flechas */
+.carousel-arrow {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.35);
+    color: #fff;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.carousel-arrow:hover {
+    border-color: var(--prime-orange);
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.carousel-arrow.prev { left: 2%; }
+.carousel-arrow.next { right: 2%; }
+
+/* Puntitos */
+.carousel-dots {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    bottom: 28px;
+    display: flex;
+    gap: 10px;
+    transform: translateX(-50%);
+}
+
+.carousel-dot {
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.45);
+    cursor: pointer;
+    transition: width 0.3s ease, background 0.3s ease;
+}
+
+.carousel-dot[aria-current="true"] {
+    width: 32px;
+    border-radius: 6px;
+    background: var(--prime-orange);
+}
+
+.carousel-arrow:focus-visible,
+.carousel-dot:focus-visible {
+    outline: 3px solid var(--prime-orange);
+    outline-offset: 3px;
+}
+
+/* ---------- ESTADISTICAS ---------- */
+
+.home-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid #222;
+    border-bottom: 1px solid #222;
+}
+
+.home-stat {
+    padding: 34px 6%;
+    text-align: center;
+}
+
+.home-stat + .home-stat {
+    border-left: 1px solid #222;
+}
+
+.home-stat strong {
+    display: block;
+    color: var(--prime-orange);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+}
+
+.home-stat span {
+    color: var(--prime-gray);
+    font-size: 0.9rem;
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 768px) {
+    .hero-carousel .slide {
+        min-height: 72vh;
+    }
+
+    .slide-caption {
+        bottom: 70px;
+    }
+
+    .carousel-arrow {
+        width: 40px;
+        height: 40px;
+        font-size: 24px;
+    }
+
+    .home-stat {
+        padding: 22px 4%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-carousel .slide,
+    .carousel-dot {
+        transition: none;
+    }
+}

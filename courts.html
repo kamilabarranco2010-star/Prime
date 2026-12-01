@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PRIME - Courts</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/nav.css">
+    <link rel="stylesheet" href="css/courts.css">
+
+    <!-- Leaflet: librería del mapa interactivo -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css"
+    >
+</head>
+
+<body class="courts-page">
+
+    <!-- NAV COMPARTIDO: se llena desde nav.html (js/nav.js) -->
+    <div id="nav"></div>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="courts-hero">
+            <div class="courts-hero-content">
+                <span class="section-label">FIND YOUR SPACE</span>
+
+                <h1>
+                    BOOK YOUR COURT IN
+                    <span>UNDER A MINUTE.</span>
+                </h1>
+
+                <p>
+                    Discover sports spaces near you and get ready to play.
+                    Your next game starts here.
+                </p>
+
+                <a href="#available-courts" class="primary-button">
+                    Explore Courts
+                </a>
+            </div>
+        </section>
+
+        <!-- COURTS AND FILTERS -->
+        <section class="courts-section" id="available-courts">
+
+            <div class="courts-section-heading">
+                <div>
+                    <span class="section-label">YOUR NEXT GAME</span>
+                    <h2>Explore <span>Courts.</span></h2>
+                </div>
+
+                <p>Find a space that matches your sport.</p>
+            </div>
+
+            <div class="court-filters" id="prime-court-filters">
+                <button class="filter-button active" type="button"
+                    data-filter="all" aria-pressed="true">All Sports</button>
+
+                <button class="filter-button" type="button"
+                    data-filter="swimming" aria-pressed="false">Swimming</button>
+
+                <button class="filter-button" type="button"
+                    data-filter="volleyball" aria-pressed="false">Volleyball</button>
+
+                <button class="filter-button" type="button"
+                    data-filter="football" aria-pressed="false">Football</button>
+
+                <button class="filter-button" type="button"
+                    data-filter="basketball" aria-pressed="false">Basketball</button>
+
+                <button class="filter-button" type="button"
+                    data-filter="tennis" aria-pressed="false">Tennis</button>
+
+                <button class="filter-button" type="button"
+                    data-filter="padel" aria-pressed="false">Padel</button>
+            </div>
+
+            <!-- EXISTING COURT CARDS -->
+            <div class="court-grid" id="prime-court-grid">
+
+                <article class="court-card" id="cancha-piscina" data-sport="swimming" data-court-id="0">
+                    <div class="court-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1519315901367-f34ff9154487?auto=format&fit=crop&w=900&q=80"
+                            alt="Swimming pool">
+                        <span class="court-sport">Swimming</span>
+                    </div>
+
+                    <div class="court-info">
+                        <div class="court-rating">★ 4.6</div>
+                        <h3>La Chorrera Municipal Pool</h3>
+                        <p class="court-location">La Chorrera, Panama Oeste</p>
+
+                        <div class="court-card-bottom">
+                            <p class="court-price">$25 <span>/ hour</span></p>
+                            <button type="button" class="court-book-button" data-court="La Chorrera Municipal Pool" data-price="$25 / hour">Book Court ↗</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="court-card" id="cancha-voleibol" data-sport="volleyball" data-court-id="1">
+                    <div class="court-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?auto=format&fit=crop&w=900&q=80"
+                            alt="Volleyball court">
+                        <span class="court-sport">Volleyball</span>
+                    </div>
+
+                    <div class="court-info">
+                        <div class="court-rating">★ 4.7</div>
+                        <h3>La Chorrera Volley Court</h3>
+                        <p class="court-location">La Chorrera, Panama Oeste</p>
+
+                        <div class="court-card-bottom">
+                            <p class="court-price">$40 <span>/ hour</span></p>
+                            <button type="button" class="court-book-button" data-court="La Chorrera Volley Court" data-price="$40 / hour">Book Court ↗</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="court-card" id="cancha-grama" data-sport="football" data-court-id="2">
+                    <div class="court-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1553778263-73a83bab9b0c?auto=format&fit=crop&w=900&q=80"
+                            alt="Football field">
+                        <span class="court-sport">Football</span>
+                    </div>
+
+                    <div class="court-info">
+                        <div class="court-rating">★ 4.8</div>
+                        <h3>La Chorrera Turf Pitch</h3>
+                        <p class="court-location">La Chorrera, Panama Oeste</p>
+
+                        <div class="court-card-bottom">
+                            <p class="court-price">$28 <span>/ hour</span></p>
+                            <button type="button" class="court-book-button" data-court="La Chorrera Turf Pitch" data-price="$28 / hour">Book Court ↗</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="court-card" id="cancha-baloncesto" data-sport="basketball" data-court-id="3">
+                    <div class="court-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=900&q=80"
+                            alt="Basketball court">
+                        <span class="court-sport">Basketball</span>
+                    </div>
+
+                    <div class="court-info">
+                        <div class="court-rating">★ 4.7</div>
+                        <h3>La Chorrera Basketball Court</h3>
+                        <p class="court-location">La Chorrera, Panama Oeste</p>
+
+                        <div class="court-card-bottom">
+                            <p class="court-price">$30 <span>/ hour</span></p>
+                            <button type="button" class="court-book-button" data-court="La Chorrera Basketball Court" data-price="$30 / hour">Book Court ↗</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="court-card" id="cancha-tenis" data-sport="tennis" data-court-id="4">
+                    <div class="court-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1554068865-24cecd4e34b8?auto=format&fit=crop&w=900&q=80"
+                            alt="Tennis court">
+                        <span class="court-sport">Tennis</span>
+                    </div>
+
+                    <div class="court-info">
+                        <div class="court-rating">★ 4.9</div>
+                        <h3>La Chorrera Tennis Court</h3>
+                        <p class="court-location">La Chorrera, Panama Oeste</p>
+
+                        <div class="court-card-bottom">
+                            <p class="court-price">$35 <span>/ hour</span></p>
+                            <button type="button" class="court-book-button" data-court="La Chorrera Tennis Court" data-price="$35 / hour">Book Court ↗</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="court-card" id="cancha-padel" data-sport="padel" data-court-id="5">
+                    <div class="court-image">
+                        <img
+                            src="mapa/assets/fotos/padel.webp"
+                            alt="Padel court">
+                        <span class="court-sport">Padel</span>
+                    </div>
+
+                    <div class="court-info">
+                        <div class="court-rating">★ 4.8</div>
+                        <h3>La Chorrera Padel Court</h3>
+                        <p class="court-location">La Chorrera, Panama Oeste</p>
+
+                        <div class="court-card-bottom">
+                            <p class="court-price">$32 <span>/ hour</span></p>
+                            <button type="button" class="court-book-button" data-court="La Chorrera Padel Court" data-price="$32 / hour">Book Court ↗</button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <p class="courts-note">
+                *Court names, ratings, prices and map pins are demonstration data.
+                Confirm real locations and prices before publishing.
+                Padel photo: "Mejorset Full Panoramic Padel Court" by OCHAPPS,
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via
+                <a href="https://commons.wikimedia.org/w/index.php?curid=178004984">Wikimedia Commons</a>.
+            </p>
+        </section>
+
+        <!-- INTERACTIVE MAP -->
+        <section class="prime-map-section" id="prime-interactive-map">
+
+            <div class="prime-map-heading">
+                <span class="section-label">EXPLORE YOUR AREA</span>
+                <h2>Find your next <span>game.</span></h2>
+                <p>
+                    Explore the map, search for a place, or select a court above
+                    to view its demonstration map pin.
+                </p>
+            </div>
+
+            <div class="prime-map-panel">
+
+                <form class="prime-map-toolbar" id="prime-map-search-form">
+                    <label class="prime-map-sr-only" for="prime-map-search">
+                        Search for a place or address
+                    </label>
+
+                    <input
+                        type="search"
+                        id="prime-map-search"
+                        placeholder="Search a place or address..."
+                        autocomplete="off">
+
+                    <button type="submit">Search</button>
+                    <button type="button" id="prime-map-location">My location</button>
+                    <button type="button" id="prime-map-all">Show courts</button>
+                </form>
+
+                <div id="prime-map" role="application"
+                    aria-label="Interactive map showing demonstration court markers"></div>
+
+                <p class="prime-map-status" id="prime-map-status" aria-live="polite">
+                    Map pins are illustrative and have not been verified.
+                </p>
+            </div>
+
+            <p class="prime-map-attribution">
+                Map data © OpenStreetMap contributors. Search provided by OpenStreetMap Nominatim.
+            </p>
+        </section>
+
+    </main>
+
+
+    <!-- ================= VENTANA: RESERVAR CANCHA (idea de Prime) =================
+         Se abre con cada botón "Book Court". Lógica: js/courts.js "RESERVA" -->
+
+    <dialog id="bookingDialog" class="prime-dialog booking-dialog" aria-labelledby="bookingTitle">
+        <div class="prime-dialog-header">
+            <div>
+                <span class="section-label">BOOK COURT</span>
+                <h2 id="bookingTitle">—</h2>
+                <p class="booking-price" id="bookingPrice"></p>
+            </div>
+            <button type="button" class="prime-dialog-close" data-close aria-label="Close">×</button>
+        </div>
+
+        <form id="bookingForm" class="prime-dialog-form">
+            <label for="bookingName">Full name</label>
+            <input type="text" id="bookingName" autocomplete="name" required>
+
+            <label for="bookingDate">Date</label>
+            <input type="date" id="bookingDate" required>
+
+            <label for="bookingTime">Time</label>
+            <input type="time" id="bookingTime" required>
+
+            <button type="submit" class="primary-button">Confirm booking</button>
+        </form>
+
+        <p class="booking-ok" id="bookingOk" hidden>Booking confirmed! See you on the court. (demo)</p>
+    </dialog>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">PRIME<span>.</span></a>
+                <p>Find your game. Find your people. Play more.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="courts.html">Courts</a>
+                <a href="community.html">Community</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Prime All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Leaflet must load before the map script -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+
+
+    <script src="js/nav.js"></script>
+    <script src="js/courts.js"></script>
+</body>
+</html>

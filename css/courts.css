@@ -1,0 +1,561 @@
+/* ================= COURTS PAGE ================= */
+
+.courts-page {
+    background: #080808;
+    color: #ffffff;
+}
+
+.courts-page .logo {
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: 900;
+    text-decoration: none;
+    letter-spacing: -1px;
+}
+
+.courts-page .logo span {
+    color: #ff5a00;
+}
+
+.courts-page .primary-button {
+    display: inline-block;
+    background: #ff5a00;
+    color: #ffffff;
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.courts-page .primary-button:hover {
+    background: #e64f00;
+    transform: translateY(-2px);
+}
+
+.courts-hero {
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+    padding: 75px 8%;
+    background:
+        radial-gradient(ellipse at 85% 45%, rgba(255, 90, 0, 0.2), transparent 38%),
+        linear-gradient(120deg, #080808 20%, #171717 100%);
+    border-bottom: 1px solid #292929;
+}
+
+.courts-hero-content {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.courts-page .section-label {
+    color: #ff5a00;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.courts-hero h1 {
+    max-width: 750px;
+    margin: 20px 0;
+    font-size: clamp(38px, 6vw, 68px);
+    line-height: 1.05;
+    font-weight: 900;
+}
+
+.courts-hero h1 span {
+    display: block;
+    color: #ff5a00;
+}
+
+.courts-hero p {
+    max-width: 520px;
+    margin-bottom: 30px;
+    color: #bdbdbd;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.courts-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 75px 6%;
+}
+
+.courts-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.courts-section-heading h2 {
+    margin: 12px 0 0;
+    font-size: clamp(30px, 4vw, 44px);
+}
+
+.courts-section-heading h2 span {
+    color: #ff5a00;
+}
+
+.courts-section-heading > p {
+    color: #a8a8a8;
+}
+
+.court-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.court-filters .filter-button {
+    padding: 10px 17px;
+    border: 1px solid #383838;
+    border-radius: 30px;
+    background: #141414;
+    color: #dddddd;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.court-filters .filter-button:hover,
+.court-filters .filter-button.active {
+    background: #ff5a00;
+    border-color: #ff5a00;
+    color: #ffffff;
+}
+
+.court-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.courts-page .court-card {
+    overflow: hidden;
+    background: #141414;
+    border: 1px solid #2c2c2c;
+    border-radius: 12px;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.courts-page .court-card:hover {
+    transform: translateY(-5px);
+    border-color: #ff5a00;
+}
+
+.court-image {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+    background: #222222;
+}
+
+.court-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.court-card:hover .court-image img {
+    transform: scale(1.05);
+}
+
+.court-sport {
+    position: absolute;
+    left: 15px;
+    bottom: 15px;
+    padding: 7px 12px;
+    background: #ff5a00;
+    color: #ffffff;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.court-info {
+    padding: 22px;
+}
+
+.court-rating {
+    margin-bottom: 12px;
+    color: #ff9d00;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.courts-page .court-info h3 {
+    margin: 0 0 12px;
+    color: #ffffff;
+    font-size: 19px;
+    line-height: 1.4;
+}
+
+.court-location {
+    margin-bottom: 22px;
+    color: #a7a7a7;
+    font-size: 13px;
+}
+
+.court-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-top: 18px;
+    border-top: 1px solid #303030;
+}
+
+.court-price {
+    margin: 0;
+    color: #ff5a00;
+    font-size: 24px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.court-price span {
+    color: #a7a7a7;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.court-book-button {
+    display: inline-block;
+    padding: 10px 12px;
+    border-radius: 5px;
+    background: #ff5a00;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background 0.2s ease;
+}
+
+.court-book-button:hover {
+    background: #e64f00;
+}
+
+.courts-note {
+    margin-top: 25px;
+    color: #858585;
+    font-size: 12px;
+}
+
+/* ================= COURTS FOOTER ================= */
+
+.courts-page .site-footer {
+    padding: 40px 6% 20px;
+    background: #111111;
+    border-top: 1px solid #303030;
+}
+
+.courts-page .footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.courts-page .footer-brand p {
+    color: #a7a7a7;
+    font-size: 13px;
+}
+
+.courts-page .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.courts-page .footer-links a {
+    color: #bdbdbd;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.courts-page .footer-links a:hover {
+    color: #ff5a00;
+}
+
+.courts-page .footer-bottom {
+    max-width: 1200px;
+    margin: 25px auto 0;
+    padding-top: 18px;
+    border-top: 1px solid #303030;
+    color: #858585;
+    font-size: 12px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+    .court-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .courts-hero {
+        min-height: 350px;
+        padding: 55px 6%;
+    }
+
+    .courts-section {
+        padding: 50px 5%;
+    }
+
+    .courts-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .court-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .court-image {
+        height: 230px;
+    }
+
+    .courts-page .footer-content {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* ==========================================
+   PRIME INTERACTIVE MAP
+   Styles isolated to the courts page
+   ========================================== */
+
+.courts-page .prime-map-section {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 50px 24px 80px;
+    scroll-margin-top: 30px;
+}
+
+.courts-page .prime-map-heading {
+    margin-bottom: 28px;
+}
+
+.courts-page .prime-map-heading h2 {
+    margin: 12px 0;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+}
+
+.courts-page .prime-map-heading h2 span {
+    color: #ff5a00;
+}
+
+.courts-page .prime-map-heading p {
+    max-width: 650px;
+    color: #777;
+    line-height: 1.7;
+}
+
+.courts-page .prime-map-panel {
+    overflow: hidden;
+    border: 1px solid #e8e8e8;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.07);
+}
+
+.courts-page .prime-map-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 16px;
+    border-bottom: 1px solid #eee;
+    background: #fff;
+}
+
+.courts-page .prime-map-toolbar input {
+    flex: 1 1 240px;
+    min-width: 0;
+    min-height: 46px;
+    padding: 12px 16px;
+    border: 1px solid #ddd;
+    border-radius: 999px;
+    background: #fff;
+    color: #111;
+    font: inherit;
+    outline: none;
+}
+
+.courts-page .prime-map-toolbar input:focus {
+    border-color: #ff5a00;
+    box-shadow: 0 0 0 3px rgba(255, 90, 0, 0.12);
+}
+
+.courts-page .prime-map-toolbar button {
+    min-height: 44px;
+    padding: 11px 18px;
+    border: 1px solid #111;
+    border-radius: 999px;
+    background: #111;
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.courts-page .prime-map-toolbar button:hover {
+    transform: translateY(-1px);
+    background: #ff5a00;
+    border-color: #ff5a00;
+}
+
+.courts-page #prime-map {
+    position: relative;
+    z-index: 0;
+    width: 100%;
+    height: 500px;
+    background: #e8edf0;
+}
+
+.courts-page .prime-map-status {
+    min-height: 42px;
+    padding: 12px 16px;
+    color: #666;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.courts-page .prime-map-attribution {
+    margin-top: 12px;
+    color: #777;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.courts-page .prime-map-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Ensure hidden court cards stay hidden */
+.courts-page .court-grid .court-card[hidden] {
+    display: none !important;
+}
+
+/* Keyboard accessibility for selectable cards */
+.courts-page .court-grid .court-card[role="button"]:focus-visible {
+    outline: 3px solid #ff5a00;
+    outline-offset: 4px;
+}
+
+/* Map popup links */
+.courts-page #prime-map .leaflet-popup-content a {
+    color: #ff5a00;
+    font-weight: 700;
+}
+
+/* Mobile layout */
+@media (max-width: 640px) {
+    .courts-page .prime-map-section {
+        padding: 35px 16px 55px;
+    }
+
+    .courts-page .prime-map-toolbar {
+        padding: 12px;
+    }
+
+    .courts-page .prime-map-toolbar input {
+        flex-basis: 100%;
+    }
+
+    .courts-page .prime-map-toolbar button {
+        flex: 1 1 auto;
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    .courts-page #prime-map {
+        height: 390px;
+    }
+}
+
+/* FIX: COURTS HERO TITLE COLORS */
+.courts-hero h1 {
+    color: #ffffff;
+}
+
+.courts-hero h1 span {
+    color: #ff5a00;
+}
+
+/* EXPLORE COURTS TITLE */
+.courts-section-heading h2 {
+    color: #ffffff;
+}
+
+.courts-section-heading h2 span {
+    color: #ff5a00;
+}
+
+/* PRIME MAP HEADING COLORS */
+.prime-map-heading h2 {
+    color: #ffffff;
+}
+
+.prime-map-heading h2 span {
+    color: #ff5a00;
+}
+
+/* =======================================================
+   RESERVA (ventana "Book Court")
+   HTML: courts.html "VENTANA: RESERVAR CANCHA"
+======================================================= */
+
+/* Ahora es <button>: quitar estilos del navegador. Texto oscuro = contraste 4.5:1 */
+.court-book-button {
+    border: 0;
+    color: #111;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.court-book-button:hover {
+    color: #111;
+}
+
+.booking-price {
+    margin-top: 4px;
+    color: #ff5a00;
+    font-weight: 700;
+}
+
+.booking-ok {
+    margin-top: 20px;
+    padding: 18px;
+    border: 1px solid #ff5a00;
+    border-radius: 12px;
+    font-weight: 700;
+}

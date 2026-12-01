@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PRIME - Your Profile</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/nav.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+
+<body class="profile-page">
+
+    <!-- NAV COMPARTIDO: se llena desde nav.html (js/nav.js) -->
+    <div id="nav"></div>
+
+    <main>
+
+        <!-- ================= HERO ================= -->
+        <section class="profile-hero">
+            <p class="profile-eyebrow"><span></span> YOUR PRIME SPACE</p>
+
+            <h1>YOUR PROGRESS,<br><span>ALWAYS IN VIEW.</span></h1>
+
+            <p>
+                Your sports life, all in one place. Track your activity,
+                celebrate your progress, and get ready for your next match.
+            </p>
+
+            <a href="#profile-dashboard" class="profile-hero-link">
+                EXPLORE YOUR DASHBOARD <span>↓</span>
+            </a>
+        </section>
+
+        <!-- ================= DASHBOARD ================= -->
+        <section class="profile-dashboard" id="profile-dashboard">
+
+            <div class="profile-section-heading">
+                <div>
+                    <p class="profile-eyebrow">YOUR DASHBOARD</p>
+                    <h2>THE PLAYER <span>ZONE.</span></h2>
+                </div>
+
+                <span class="profile-demo-label">DEMO PROFILE</span>
+            </div>
+
+            <!-- PLAYER CARD -->
+            <div class="profile-player-card">
+
+                <div class="profile-player-main">
+                    <div class="profile-avatar">JR</div>
+
+                    <div class="profile-player-details">
+                        <p class="profile-card-tag">ATHLETE PROFILE</p>
+                        <h2>Julia Reyes</h2>
+                        <p class="profile-player-location">
+                            Panama City
+                            <span class="profile-dot">·</span>
+                            Intermediate level
+                        </p>
+                    </div>
+                </div>
+
+                <div class="profile-player-status">
+                    <span class="profile-status-dot"></span>
+                    ACTIVE PLAYER
+                </div>
+
+                <div class="profile-sports">
+                    <p class="profile-card-tag">YOUR SPORTS</p>
+
+                    <div class="profile-sport-tags">
+                        <span>Soccer 5-a-side</span>
+                        <span>Padel</span>
+                        <span>Running</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="profile-stats-grid">
+
+                <article class="profile-stat-card">
+                    <span class="profile-stat-icon">↗</span>
+                    <p>MATCHES PLAYED</p>
+                    <strong>42</strong>
+                    <span class="profile-stat-note">Your game, your progress.</span>
+                </article>
+
+                <article class="profile-stat-card">
+                    <span class="profile-stat-icon">✳</span>
+                    <p>WORKOUTS</p>
+                    <strong>19</strong>
+                    <span class="profile-stat-note">Every session counts.</span>
+                </article>
+
+                <article class="profile-stat-card">
+                    <span class="profile-stat-icon">★</span>
+                    <p>ACHIEVEMENTS</p>
+                    <strong>7</strong>
+                    <span class="profile-stat-note">Keep reaching higher.</span>
+                </article>
+
+            </div>
+
+            <!-- ================= UPCOMING EVENTS ================= -->
+            <div class="profile-upcoming-section">
+
+                <div class="profile-section-heading">
+                    <div>
+                        <p class="profile-eyebrow">SAVE THE DATE</p>
+                        <h2>UP NEXT<span>.</span></h2>
+                    </div>
+
+                    <a href="courts.html" class="profile-view-link">
+                        EXPLORE COURTS <span>↗</span>
+                    </a>
+                </div>
+
+                <div class="profile-events">
+
+                    <article class="profile-event-card">
+                        <div class="profile-event-date">
+                            <strong>18</strong>
+                            <span>JUL</span>
+                        </div>
+
+                        <div class="profile-event-info">
+                            <span class="profile-event-category">SOCCER · TEAM MATCH</span>
+                            <h3>Soccer 5 — Los Halcones</h3>
+                            <p>Estadio Agustín "Muquita" Sánchez</p>
+                            <span class="profile-event-time">◷ 7:00 PM</span>
+                        </div>
+
+                        <div class="profile-event-arrow">↗</div>
+                    </article>
+
+                    <article class="profile-event-card">
+                        <div class="profile-event-date">
+                            <strong>21</strong>
+                            <span>JUL</span>
+                        </div>
+
+                        <div class="profile-event-info">
+                            <span class="profile-event-category">PADEL · COACHING</span>
+                            <h3>Coaching Session — Padel</h3>
+                            <p>Complejo Deportivo de La Feria de La Chorrera</p>
+                            <span class="profile-event-time">◷ 6:30 AM</span>
+                        </div>
+
+                        <div class="profile-event-arrow">↗</div>
+                    </article>
+
+                </div>
+
+                <p class="profile-demo-note">
+                    Sample profile information for demonstration purposes.
+                    Match dates and statistics are illustrative.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- ================= BOTTOM CTA ================= -->
+        <section class="profile-bottom-cta">
+            <p class="profile-eyebrow">YOUR NEXT CHALLENGE AWAITS</p>
+            <h2>DON'T JUST WATCH.<br><span>GET IN THE GAME.</span></h2>
+
+            <a href="courts.html" class="profile-cta-button">
+                FIND YOUR NEXT COURT <span>↗</span>
+            </a>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="profile-footer">
+        <a href="index.html" class="profile-logo">PRIME<span></span></a>
+        <p>Built for the love of the game.</p>
+        <p class="profile-footer-copy">© 2026 Prime ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <script src="js/nav.js"></script>
+</body>
+</html>

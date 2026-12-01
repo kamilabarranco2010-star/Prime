@@ -9,3 +9,5 @@ node_modules/
 # System files
 .DS_Store
 Thumbs.db
+# Capturas de pruebas de Playwright
+.playwright-mcp/

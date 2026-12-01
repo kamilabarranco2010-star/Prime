@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Seguridad: solo se carga código del propio sitio, de los 2 CDN fijados (con SRI) y teselas de OpenFreeMap -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' https://unpkg.com; img-src 'self' data: blob: https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org; worker-src blob:; child-src blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <title>PRIME Map: Courts and Coaches in La Chorrera, Panama</title>
+    <meta name="description" content="3D map of PRIME sports courts, coaches and community groups in La Chorrera, Panamá Oeste. See hours and prices, then get directions with Google Maps or Waze.">
+    <meta name="theme-color" content="#080808">
+
+    <!-- Al compartir el enlace (WhatsApp, redes). Cuando haya dominio: agregar og:url y canonical con la URL completa -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="PRIME Map: Courts and Coaches in La Chorrera">
+    <meta property="og:description" content="Find courts, coaches and community groups in La Chorrera on one 3D map, with directions.">
+    <meta property="og:image" content="mapa/assets/og-mapa.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Floodlit turf court at sunset with a Panama banner">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PRIME Map: Courts and Coaches in La Chorrera">
+    <meta name="twitter:description" content="Find courts, coaches and community groups in La Chorrera on one 3D map, with directions.">
+    <meta name="twitter:image" content="mapa/assets/og-mapa.jpg">
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/nav.css">
+    <!-- Todo lo del mapa vive en la carpeta mapa/ (ver mapa/README.md) -->
+    <link rel="stylesheet" href="mapa/estilos/mapa.css">
+</head>
+
+<body class="mapa-page">
+
+    <!-- NAV COMPARTIDO: se llena desde nav.html (js/nav.js) -->
+    <div id="nav"></div>
+
+    <main>
+
+        <!-- ================= ENCABEZADO ================= -->
+        <header class="mapa-encabezado">
+            <div class="mapa-encabezado-texto">
+                <h1>Find your game in La Chorrera.</h1>
+                <p class="mapa-intro-texto">
+                    Courts, coaches and community groups on one 3D map.
+                    Tap a place for hours, prices and directions.
+                </p>
+            </div>
+            <!-- Las cifras las calcula mapa/componentes/Mapa.js desde lugares.json -->
+            <p class="mapa-resumen">
+                <span><strong data-cuenta="cancha">6</strong> courts</span>
+                <span><strong data-cuenta="entrenador">2</strong> coaches</span>
+                <span><strong data-cuenta="comunidad">2</strong> community spots</span>
+            </p>
+        </header>
+
+
+        <!-- ================= MAPA 3D =================
+             data-tema: "oscuro" o "claro" (solo cambia el mapa, no el resto de PRIME) -->
+        <section id="mapa-seccion" class="mapa-seccion" data-tema="oscuro" aria-labelledby="mapa-panel-titulo">
+
+            <!-- Lienzo del mapa (MapLibre lo llena). data-lenis-prevent: el scroll del mouse hace zoom, no mueve la página -->
+            <div id="mapa-lienzo" class="mapa-lienzo" role="region"
+                aria-label="3D map of PRIME places in La Chorrera. Use the list to choose a place with the keyboard."
+                data-lenis-prevent></div>
+
+            <!-- Mientras carga -->
+            <p class="mapa-cargando" aria-hidden="true">Loading map</p>
+
+            <!-- Saltar la intro de cámara -->
+            <button type="button" class="mapa-saltar" hidden>Skip intro</button>
+
+            <!-- Mensajes cortos (cerca de mí, recorrido, errores) -->
+            <p class="mapa-aviso" role="status" hidden></p>
+
+
+            <!-- ================= PANEL: FILTROS + LISTA ================= -->
+            <aside class="mapa-panel" aria-labelledby="mapa-panel-titulo">
+
+                <!-- Asa de la hoja (solo se ve en celular) -->
+                <button type="button" class="mapa-panel-asa" aria-expanded="false" aria-controls="mapa-lista">
+                    <span class="mapa-panel-asa-linea" aria-hidden="true"></span>
+                    <span>Show list</span>
+                </button>
+
+                <div class="mapa-panel-cabeza">
+                    <h2 id="mapa-panel-titulo">Places</h2>
+                    <span id="mapa-conteo" class="mapa-conteo">10 places</span>
+                </div>
+
+                <!-- FILTROS -->
+                <div class="mapa-filtros">
+                    <label class="sr-only" for="mapa-buscar">Search courts, coaches or sports</label>
+                    <input type="search" id="mapa-buscar" class="mapa-buscar"
+                        placeholder="Search courts, coaches, sports" autocomplete="off">
+
+                    <div class="mapa-chips" role="group" aria-label="Category">
+                        <button type="button" class="mapa-chip" data-categoria="todas" aria-pressed="true">All</button>
+                        <button type="button" class="mapa-chip" data-categoria="cancha" aria-pressed="false">Courts</button>
+                        <button type="button" class="mapa-chip" data-categoria="entrenador" aria-pressed="false">Coaches</button>
+                        <button type="button" class="mapa-chip" data-categoria="comunidad" aria-pressed="false">Community</button>
+                    </div>
+
+                    <label class="sr-only" for="mapa-deporte">Sport</label>
+                    <select id="mapa-deporte" class="mapa-deporte">
+                        <option value="">All sports</option>
+                    </select>
+                </div>
+
+                <!-- LISTA (la llena ListaLugares.js) -->
+                <ul id="mapa-lista" class="mapa-lista" data-lenis-prevent></ul>
+            </aside>
+
+
+            <!-- ================= CONTROLES ================= -->
+            <div class="mapa-controles" role="toolbar" aria-label="Map controls" aria-orientation="vertical">
+                <button type="button" class="mapa-control" data-control="acercar" aria-label="Zoom in" title="Zoom in">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+                <button type="button" class="mapa-control" data-control="alejar" aria-label="Zoom out" title="Zoom out">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+                </button>
+                <button type="button" class="mapa-control" data-control="girar" aria-label="Rotate the map" title="Rotate">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+                </button>
+                <button type="button" class="mapa-control" data-control="modo3d" aria-label="3D view" title="Switch 2D / 3D">
+                    <span class="control-texto">3D</span>
+                </button>
+                <button type="button" class="mapa-control" data-control="todos" aria-label="Show all places" title="Show all places">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+                </button>
+                <button type="button" class="mapa-control" data-control="cerca" aria-label="Near me" title="Near me">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+                </button>
+                <button type="button" class="mapa-control" data-control="tema" aria-label="Light map" title="Light / dark map">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                </button>
+            </div>
+
+
+            <!-- ================= RECORRIDO ================= -->
+            <div class="mapa-recorrido" hidden>
+                <button type="button" class="mapa-recorrido-boton" aria-pressed="false">
+                    <span class="mapa-recorrido-texto">Start tour</span>
+                </button>
+                <span class="mapa-recorrido-barra" aria-hidden="true"><span class="mapa-recorrido-progreso"></span></span>
+            </div>
+
+
+            <!-- ================= TARJETA DEL LUGAR (la llena Tarjeta.js) ================= -->
+            <article class="mapa-tarjeta" hidden aria-labelledby="tarjeta-nombre">
+                <button type="button" class="mapa-tarjeta-cerrar" aria-label="Close place card">×</button>
+                <!-- La foto la crea Tarjeta.js al abrir la tarjeta (con su texto alt) -->
+                <div class="mapa-tarjeta-cuerpo">
+                    <p class="mapa-tarjeta-meta">
+                        <span data-campo="categoria"></span> · <span data-campo="deporte"></span><span data-campo="distancia"></span>
+                    </p>
+                    <h2 id="tarjeta-nombre" data-campo="nombre"></h2>
+                    <p class="mapa-tarjeta-descripcion" data-campo="descripcion"></p>
+
+                    <dl class="mapa-tarjeta-datos">
+                        <div><dt>Address</dt><dd data-campo="direccion"></dd></div>
+                        <div><dt>Hours</dt><dd data-campo="horario"></dd></div>
+                        <div><dt>Phone</dt><dd data-campo="telefono"></dd></div>
+                        <div><dt>Price</dt><dd data-campo="precio"></dd></div>
+                    </dl>
+
+                    <p class="mapa-tarjeta-aviso" data-campo="aviso" hidden></p>
+
+                    <div class="mapa-tarjeta-acciones">
+                        <a class="mapa-boton mapa-boton-principal" data-accion="google" target="_blank" rel="noopener">Directions with Google Maps</a>
+                        <a class="mapa-boton" data-accion="waze" target="_blank" rel="noopener">Directions with Waze</a>
+                        <a class="mapa-boton mapa-boton-prime" data-accion="prime" hidden>Book on PRIME</a>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- ================= CREDITOS ================= -->
+        <section class="mapa-creditos" aria-labelledby="creditos-titulo">
+            <h2 id="creditos-titulo">Map data and photos</h2>
+            <p>
+                Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.
+                Map tiles by <a href="https://openfreemap.org">OpenFreeMap</a>, built with
+                <a href="https://maplibre.org">MapLibre</a>.
+            </p>
+            <p>
+                Places, hours and prices are sample data and their locations are not verified yet.
+                Padel photo: "Mejorset Full Panoramic Padel Court" by OCHAPPS,
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via
+                <a href="https://commons.wikimedia.org/w/index.php?curid=178004984">Wikimedia Commons</a>.
+                Basketball and tennis photos from <a href="https://unsplash.com">Unsplash</a>.
+            </p>
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="mapa-footer">
+        <p>© 2026 Prime All rights reserved.</p>
+        <a href="courts.html">Book a court</a>
+    </footer>
+
+    <noscript>
+        <p class="mapa-noscript">The interactive map needs JavaScript. See all courts on the <a href="courts.html">Courts page</a>.</p>
+    </noscript>
+
+    <script src="js/nav.js"></script>
+    <script type="module" src="mapa/componentes/Mapa.js"></script>
+</body>
+</html>

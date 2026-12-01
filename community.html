@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PRIME - Community</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/nav.css">
+    <link rel="stylesheet" href="css/community.css">
+</head>
+
+<body class="community-page">
+
+    <!-- NAV COMPARTIDO: se llena desde nav.html (js/nav.js) -->
+    <div id="nav"></div>
+
+
+    <main>
+
+        <!-- ================= COMMUNITY HERO ================= -->
+
+        <section class="community-hero">
+
+            <div class="community-hero-content">
+
+                <span class="section-label">MORE THAN A GAME</span>
+
+                <h1>
+                    FIND YOUR
+                    <span>NEXT TEAM.</span>
+                </h1>
+
+                <p>
+                    Create groups, organize matches, and share your progress
+                    with people who train like you. Find your people and
+                    make every game count.
+                </p>
+
+                <a href="#community-groups" class="community-primary-button">
+                    Explore Community ↗
+                </a>
+
+                <div class="community-stats">
+
+                    <div>
+                        <strong>YOUR</strong>
+                        <span>Sports community</span>
+                    </div>
+
+                    <div>
+                        <strong>YOUR</strong>
+                        <span>Next match</span>
+                    </div>
+
+                    <div>
+                        <strong>YOUR</strong>
+                        <span>Team spirit</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="community-hero-visual">
+                <div class="community-visual-card">
+
+                    <span class="community-visual-label">THE NEXT GAME STARTS HERE</span>
+
+                    <div class="community-orbit">
+                        <div class="community-orbit-center">P<span>.</span></div>
+                        <span class="orbit-dot orbit-dot-one">F</span>
+                        <span class="orbit-dot orbit-dot-two">B</span>
+                        <span class="orbit-dot orbit-dot-three">T</span>
+                    </div>
+
+                    <h2>PLAY TOGETHER.</h2>
+                    <p>Connect. Compete. Improve.</p>
+
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ================= COMMUNITY GROUPS ================= -->
+
+        <section class="community-groups-section" id="community-groups">
+
+            <div class="community-section-heading">
+
+                <div>
+                    <span class="section-label">MEET YOUR PEOPLE</span>
+                    <h2>Find your <span>crew.</span></h2>
+                </div>
+
+                <p>
+                    Join a group, meet new teammates, and find your next game.
+                </p>
+
+            </div>
+
+
+            <div class="community-group-grid">
+
+                <!-- ================= GROUP 1 ================= -->
+
+                <article class="community-group-card">
+
+                    <div class="group-card-top">
+
+                        <div class="group-avatar soccer-avatar">
+                            HF
+                        </div>
+
+                        <span class="group-category">SOCCER</span>
+
+                    </div>
+
+                    <div class="group-details">
+
+                        <h3>Los Halcones FC</h3>
+
+                        <p class="group-members">14 members · Soccer 5</p>
+
+                        <p class="group-description">
+                            Looking for 2 players for Saturday's match
+                            in Costa del Este. Intermediate level.
+                        </p>
+
+                    </div>
+
+                    <div class="group-card-footer">
+
+                        <div class="group-engagement">
+                            <span>32 likes</span>
+                            <span>8 comments</span>
+                        </div>
+
+                        <button
+                            class="group-share-button"
+                            type="button"
+                            data-group="Los Halcones FC">
+                            ↗ Share
+                        </button>
+
+                    </div>
+
+                    <div class="group-card-accent"></div>
+
+                </article>
+
+
+                <!-- ================= GROUP 2 ================= -->
+
+                <article class="community-group-card">
+
+                    <div class="group-card-top">
+
+                        <div class="group-avatar padel-avatar">
+                            PD
+                        </div>
+
+                        <span class="group-category">PADEL</span>
+
+                    </div>
+
+                    <div class="group-details">
+
+                        <h3>Padel at Dawn</h3>
+
+                        <p class="group-members">9 members · Padel</p>
+
+                        <p class="group-description">
+                            Recurring group every Tuesday at 6:00 AM
+                            in Albrook. Recommended for beginner level.
+                        </p>
+
+                    </div>
+
+                    <div class="group-card-footer">
+
+                        <div class="group-engagement">
+                            <span>21 likes</span>
+                            <span>5 comments</span>
+                        </div>
+
+                        <button
+                            class="group-share-button"
+                            type="button"
+                            data-group="Padel at Dawn">
+                            ↗ Share
+                        </button>
+
+                    </div>
+
+                    <div class="group-card-accent"></div>
+
+                </article>
+
+            </div>
+
+
+            <!-- ================= PLAYERS + CREATE TEAM (idea de Prime) =================
+                 Cada botón abre un <dialog> de abajo. Lógica en js/community.js -->
+
+            <div class="community-tools">
+
+                <article class="community-tool-card">
+                    <span class="community-tool-number">01</span>
+                    <h3>Find players</h3>
+                    <p>Connect with people who enjoy the same sports as you.</p>
+                    <button type="button" class="community-tool-button" data-open="playersDialog">
+                        Explore players ↗
+                    </button>
+                </article>
+
+                <article class="community-tool-card">
+                    <span class="community-tool-number">02</span>
+                    <h3>Create a team</h3>
+                    <p>Build your team, organize players and share your goals.</p>
+                    <button type="button" class="community-tool-button" data-open="teamDialog">
+                        Get started ↗
+                    </button>
+                </article>
+
+                <article class="community-tool-card">
+                    <span class="community-tool-number">03</span>
+                    <h3>Join a match</h3>
+                    <p>Discover places to play and challenge yourself.</p>
+                    <a href="courts.html" class="community-tool-button">Find a court ↗</a>
+                </article>
+
+            </div>
+
+
+            <!-- ================= JOIN COMMUNITY ================= -->
+
+            <div class="community-cta">
+
+                <div>
+                    <span class="section-label">YOUR NEXT CHAPTER</span>
+                    <h2>Your team is <span>out there.</span></h2>
+                    <p>
+                        Sign in to get started and discover more ways to play.
+                    </p>
+                </div>
+
+                <a href="signin.html" class="community-primary-button">
+                    Join PRIME ↗
+                </a>
+
+            </div>
+
+            <p class="community-note">
+                Group names, member counts and engagement numbers are sample
+                information for this project.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= VENTANA: JUGADORES =================
+         La lista de jugadores está en js/community.js (const players) -->
+
+    <dialog id="playersDialog" class="prime-dialog" aria-labelledby="playersTitle">
+        <div class="prime-dialog-header">
+            <div>
+                <span class="section-label">PRIME COMMUNITY</span>
+                <h2 id="playersTitle">Explore players</h2>
+            </div>
+            <button type="button" class="prime-dialog-close" data-close aria-label="Close">×</button>
+        </div>
+        <p class="prime-dialog-text">Discover athletes and find your next teammate.</p>
+        <div id="playersList" class="players-grid"></div>
+    </dialog>
+
+
+    <!-- ================= VENTANA: CREAR EQUIPO ================= -->
+
+    <dialog id="teamDialog" class="prime-dialog" aria-labelledby="teamTitle">
+        <div class="prime-dialog-header">
+            <div>
+                <span class="section-label">BUILD YOUR TEAM</span>
+                <h2 id="teamTitle">Create a team</h2>
+            </div>
+            <button type="button" class="prime-dialog-close" data-close aria-label="Close">×</button>
+        </div>
+
+        <form id="teamForm" class="prime-dialog-form">
+            <label for="teamName">Team name</label>
+            <input type="text" id="teamName" placeholder="Example: Prime Warriors" required>
+
+            <label for="teamSport">Sport</label>
+            <select id="teamSport" required>
+                <option value="">Select a sport</option>
+                <option>Football</option>
+                <option>Basketball</option>
+                <option>Volleyball</option>
+                <option>Tennis</option>
+                <option>Padel</option>
+                <option>Swimming</option>
+            </select>
+
+            <label for="teamDescription">Team description</label>
+            <textarea id="teamDescription" rows="3" placeholder="Tell us about your team..."></textarea>
+
+            <label for="teamImage">Team photo</label>
+            <input type="file" id="teamImage" accept="image/*">
+            <img id="teamPreview" class="team-preview" alt="Team photo preview" hidden>
+
+            <button type="submit" class="community-primary-button">Create team</button>
+        </form>
+
+        <div id="teamResult" class="team-result" hidden aria-live="polite"></div>
+    </dialog>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="site-footer">
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+                <a href="index.html" class="logo">PRIME<span>.</span></a>
+                <p>Find your game. Find your people. Play more.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="courts.html">Courts</a>
+                <a href="community.html">Community</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Prime All rights reserved.</p>
+        </div>
+
+    </footer>
+
+
+
+    <script src="js/nav.js"></script>
+    <script src="js/community.js"></script>
+</body>
+</html>
