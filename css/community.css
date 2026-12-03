@@ -897,3 +897,164 @@
         padding: 25px !important;
     }
 }
+
+
+/* ===== FINAL OVERRIDE: MATCH THE COURTS DISPLAY TYPE ===== */
+.community-page,
+.community-page main,
+.community-page .community-hero,
+.community-page .community-groups-section,
+.community-page .community-cta,
+.community-page .community-group-card,
+.community-page .community-tool-card,
+.community-page .site-footer {
+    background-color: #000 !important;
+    background-image: none !important;
+}
+
+.community-page .community-hero {
+    min-height: 690px !important;
+    display: flex !important;
+    align-items: center !important;
+    padding: 90px clamp(28px, 8.4vw, 152px) !important;
+}
+
+.community-page .community-hero-content {
+    max-width: 1250px !important;
+}
+
+.community-page .community-hero h1 {
+    font-family: "Anton", Impact, sans-serif !important;
+    font-size: clamp(5rem, 10vw, 10.5rem) !important;
+    font-weight: 400 !important;
+    letter-spacing: -0.025em !important;
+    line-height: .88 !important;
+    text-transform: uppercase !important;
+    margin: 24px 0 28px !important;
+    max-width: 1250px !important;
+}
+
+.community-page .community-hero h1 span {
+    display: block !important;
+    color: #ff5a00 !important;
+    font: inherit !important;
+    margin-top: 0 !important;
+}
+
+.community-page .community-section-heading h2,
+.community-page .community-cta h2,
+.community-page .community-tool-card h3,
+.community-page .group-details h3,
+.community-page .prime-dialog-header h2 {
+    font-family: "Anton", Impact, sans-serif !important;
+    font-weight: 400 !important;
+    letter-spacing: -.01em !important;
+    line-height: .96 !important;
+    text-transform: uppercase !important;
+}
+
+.community-page .community-section-heading h2,
+.community-page .community-cta h2 {
+    font-size: clamp(3.2rem, 6vw, 6rem) !important;
+}
+
+.community-page .community-tool-card h3,
+.community-page .group-details h3,
+.community-page .prime-dialog-header h2 {
+    font-size: clamp(1.6rem, 2.5vw, 2.25rem) !important;
+}
+
+.community-page .section-label,
+.community-page .group-category,
+.community-page .community-tool-number,
+.community-page .player-sport {
+    font-family: "Space Mono", monospace !important;
+}
+
+.community-page p,
+.community-page a,
+.community-page button,
+.community-page input,
+.community-page select,
+.community-page textarea {
+    font-family: "Inter", Arial, sans-serif !important;
+}
+
+.community-page .community-hero-content > p {
+    max-width: 720px !important;
+    font-size: clamp(1rem, 1.45vw, 1.2rem) !important;
+    line-height: 1.75 !important;
+    color: #bdbdbd !important;
+}
+
+.community-page .community-primary-button,
+.community-page .community-tool-button,
+.community-page .group-share-button {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 28px !important;
+    border-radius: 999px !important;
+    background: #ff5a00 !important;
+    color: #fff !important;
+    border: 1px solid #ff5a00 !important;
+    box-shadow: none !important;
+    font-weight: 800 !important;
+}
+
+.community-page .community-stats strong {
+    font-family: "Anton", Impact, sans-serif !important;
+    font-size: 2rem !important;
+    font-weight: 400 !important;
+}
+
+.community-page .community-group-card,
+.community-page .community-tool-card,
+.community-page .community-cta,
+.community-page .player-card,
+.community-page .prime-dialog,
+.community-page .team-result {
+    background: #050505 !important;
+    background-image: none !important;
+    border: 1px solid #292929 !important;
+    box-shadow: none !important;
+}
+
+.community-page .community-group-card:hover,
+.community-page .community-tool-card:hover {
+    border-color: #ff5a00 !important;
+}
+
+.community-page .community-cta {
+    background: #000 !important;
+    border-color: #292929 !important;
+}
+
+.community-page .site-footer {
+    background: #000 !important;
+    background-image: none !important;
+}
+
+/* Smooth reveal for the hero, sections and cards. */
+.community-page .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(34px);
+    transition: opacity .75s ease, transform .75s cubic-bezier(.2,.75,.25,1);
+}
+.community-page .reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.community-page .community-group-card:nth-child(2),
+.community-page .community-tool-card:nth-child(2) { transition-delay: .12s; }
+.community-page .community-tool-card:nth-child(3) { transition-delay: .22s; }
+
+@media (max-width: 700px) {
+    .community-page .community-hero {
+        min-height: 600px !important;
+        padding: 76px 6% !important;
+    }
+    .community-page .community-hero h1 {
+        font-size: clamp(4rem, 15vw, 6rem) !important;
+    }
+}
