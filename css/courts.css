@@ -1073,3 +1073,49 @@ body.courts-page .courts-hero-content::after {
     content: none !important;
     display: none !important;
 }
+
+
+/* Display typography reference: condensed, heavy PRIME-style headlines. */
+body.courts-page .courts-hero h1,
+body.courts-page .courts-section-heading h2,
+body.courts-page .prime-map-heading h2,
+body.courts-page .prime-dialog-header h2 {
+    font-family: "Anton", Impact, sans-serif !important;
+    font-style: normal !important;
+    font-weight: 400 !important;
+    letter-spacing: -0.015em !important;
+    line-height: 0.92 !important;
+    text-transform: uppercase !important;
+}
+
+body.courts-page .courts-hero h1 {
+    max-width: 900px !important;
+    font-size: clamp(4.2rem, 8.4vw, 7.2rem) !important;
+    line-height: 0.88 !important;
+}
+
+body.courts-page .courts-hero h1 span {
+    display: block;
+    font: inherit !important;
+    color: #ff5a00 !important;
+}
+
+body.courts-page .courts-section-heading h2,
+body.courts-page .prime-map-heading h2 {
+    font-size: clamp(3rem, 6vw, 5.2rem) !important;
+}
+
+body.courts-page .court-info h3 {
+    font-family: "Anton", Impact, sans-serif !important;
+    font-size: 1.45rem !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    text-transform: uppercase;
+    line-height: 1.05 !important;
+}
+
+@media (max-width: 600px) {
+    body.courts-page .courts-hero h1 {
+        font-size: clamp(3.6rem, 14vw, 5rem) !important;
+    }
+}
