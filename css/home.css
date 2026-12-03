@@ -1348,3 +1348,71 @@ body.home .footer-bottom p {
         will-change: auto !important;
     }
 }
+
+
+/* =========================================================
+   PRIME — SMOOTH SIDE-TO-SIDE SECTION REVEAL
+   Sections enter gently from alternating directions.
+   No bounce, blur, or separate movement on each text line.
+========================================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+    body.home .home-section-content,
+    body.home .home-section-content > * {
+        opacity: 1;
+        filter: none !important;
+        clip-path: none !important;
+        transition: none !important;
+        animation: none !important;
+    }
+
+    body.home .home-feature .home-section-content,
+    body.home .home-blog .home-section-content {
+        opacity: 0;
+        transform: translate3d(-48px, 0, 0);
+        transition:
+            opacity 1s ease,
+            transform 1.15s cubic-bezier(.22,.61,.36,1);
+        will-change: opacity, transform;
+    }
+
+    body.home .home-community .home-section-content,
+    body.home .home-profile .home-section-content {
+        opacity: 0;
+        transform: translate3d(48px, 0, 0);
+        transition:
+            opacity 1s ease,
+            transform 1.15s cubic-bezier(.22,.61,.36,1);
+        will-change: opacity, transform;
+    }
+
+    body.home .home-section-content.is-visible {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+
+    body.home .home-section-content.is-visible > * {
+        opacity: 1;
+        transform: none;
+        filter: none;
+    }
+
+    /* Keep the hero's original gentle entrance. */
+    body.home .slide-text.hero.active .hero-content > * {
+        opacity: 0;
+        filter: none;
+        animation: primeHeroEntrance .9s cubic-bezier(.19,1,.22,1) forwards;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.home .home-section-content,
+    body.home .home-section-content > *,
+    body.home .slide-text.hero.active .hero-content > * {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        animation: none !important;
+        transition: none !important;
+    }
+}
