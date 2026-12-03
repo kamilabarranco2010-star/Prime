@@ -1,379 +1,750 @@
-/* =======================================================
-   COURTS - JavaScript (antes estaba dentro de courts.html)
-======================================================= */
+
+/* =====================================================
+   PRIME — COURTS JAVASCRIPT
+   Search / Filters / Favorites / Booking / Details
+===================================================== */
+
 (function () {
     "use strict";
 
+
+    /* =================================================
+       ELEMENTS
+    ================================================= */
+
     const filterButtons = Array.from(
-        document.querySelectorAll("#prime-court-filters [data-filter]")
+        document.querySelectorAll(
+            "#prime-court-filters [data-filter]"
+        )
     );
+
+    const courtGrid = document.getElementById("prime-court-grid");
 
     const courtCards = Array.from(
-        document.querySelectorAll("#prime-court-grid [data-court-id]")
+        courtGrid.querySelectorAll(".court-card")
     );
 
-    const mapElement = document.getElementById("prime-map");
-    const statusElement = document.getElementById("prime-map-status");
-    const searchInput = document.getElementById("prime-map-search");
-    const searchForm = document.getElementById("prime-map-search-form");
-    const locationButton = document.getElementById("prime-map-location");
-    const allButton = document.getElementById("prime-map-all");
-    const mapSection = document.getElementById("prime-interactive-map");
+    const searchInput = document.getElementById("court-search");
+    const sortSelect = document.getElementById("court-sort");
 
-    if (!window.L || !mapElement) {
-        statusElement.textContent =
-            "The map could not load. Check your internet connection and try again.";
-        return;
-    }
+    const courtCount = document.getElementById("court-count");
+    const resultsMessage = document.getElementById("results-message");
 
-    /*
-      DEMONSTRATION DATA ONLY:
-      These coordinates are approximate sample pins around La Chorrera.
-      They are NOT verified addresses or confirmed sports facilities.
-      Replace them with confirmed coordinates before publishing.
-    */
-    const courts = [
-        {
-            id: 0, sport: "swimming",
-            name: "La Chorrera Municipal Pool",
-            label: "Swimming", price: "$25/hour",
-            lat: 8.8806, lng: -79.7826
-        },
-        {
-            id: 1, sport: "volleyball",
-            name: "La Chorrera Volley Court",
-            label: "Volleyball", price: "$40/hour",
-            lat: 8.8745, lng: -79.7769
-        },
-        {
-            id: 2, sport: "football",
-            name: "La Chorrera Turf Pitch",
-            label: "Football", price: "$28/hour",
-            lat: 8.8868, lng: -79.7885
-        },
-        {
-            id: 3, sport: "basketball",
-            name: "La Chorrera Basketball Court",
-            label: "Basketball", price: "$30/hour",
-            lat: 8.8830, lng: -79.7750
-        },
-        {
-            id: 4, sport: "tennis",
-            name: "La Chorrera Tennis Court",
-            label: "Tennis", price: "$35/hour",
-            lat: 8.8770, lng: -79.7900
-        },
-        {
-            id: 5, sport: "padel",
-            name: "La Chorrera Padel Court",
-            label: "Padel", price: "$32/hour",
-            lat: 8.8705, lng: -79.7850
-        }
-    ];
+    const favoritesToggle = document.getElementById("show-favorites");
 
-    const map = L.map("prime-map").setView([8.8806, -79.7826], 13);
+    const noResults = document.getElementById("no-results");
+    const resetButton = document.getElementById("reset-filters");
 
-    const streetLayer = L.tileLayer(
-        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-        {
-            maxZoom: 19,
-            attribution: "&copy; OpenStreetMap contributors"
-        }
-    ).addTo(map);
+    const toast = document.getElementById("primeToast");
 
-    const satelliteLayer = L.tileLayer(
-        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-        {
-            maxZoom: 19,
-            attribution: "Tiles &copy; Esri"
-        }
-    );
+    const detailsDialog = document.getElementById("detailsDialog");
+    const bookingDialog = document.getElementById("bookingDialog");
 
-    L.control.layers({
-        "Street map": streetLayer,
-        "Satellite": satelliteLayer
-    }).addTo(map);
+    const bookingForm = document.getElementById("bookingForm");
+    const bookingSuccess = document.getElementById("bookingOk");
 
-    L.control.scale().addTo(map);
+    const bookingDate = document.getElementById("bookingDate");
+    const bookingDuration = document.getElementById("bookingDuration");
 
-    const markerLayer = L.layerGroup().addTo(map);
-    const markerById = new Map();
+
+    /* =================================================
+       STATE
+    ================================================= */
+
     let activeFilter = "all";
-    let userMarker = null;
+    let showingFavorites = false;
 
-    function setStatus(message) {
-        statusElement.textContent = message;
+    let selectedCourt = null;
+    let toastTimeout = null;
+
+    let favorites = new Set();
+
+    const FAVORITES_KEY = "prime_court_favorites";
+
+
+    /* =================================================
+       FAVORITES STORAGE
+    ================================================= */
+
+    function loadFavorites() {
+
+        try {
+
+            const saved = JSON.parse(
+                localStorage.getItem(FAVORITES_KEY) || "[]"
+            );
+
+            if (Array.isArray(saved)) {
+                favorites = new Set(
+                    saved.filter(id =>
+                        courtCards.some(card =>
+                            card.dataset.courtId === String(id)
+                        )
+                    ).map(String)
+                );
+            }
+
+        } catch (error) {
+
+            favorites = new Set();
+
+        }
+
     }
+
+
+    function saveFavorites() {
+
+        try {
+
+            localStorage.setItem(
+                FAVORITES_KEY,
+                JSON.stringify(Array.from(favorites))
+            );
+
+        } catch (error) {
+
+            showToast("Favorites could not be saved in this browser.");
+
+        }
+
+    }
+
+
+    function updateFavoriteButtons() {
+
+        courtCards.forEach(function (card) {
+
+            const id = card.dataset.courtId;
+
+            const button = card.querySelector(".favorite-button");
+
+            const isFavorite = favorites.has(id);
+
+            button.classList.toggle("active", isFavorite);
+
+            button.setAttribute(
+                "aria-pressed",
+                String(isFavorite)
+            );
+
+            button.setAttribute(
+                "aria-label",
+                isFavorite
+                    ? "Remove from favorites"
+                    : "Add to favorites"
+            );
+
+            button.textContent = isFavorite ? "♥" : "♡";
+
+        });
+
+    }
+
+
+    /* =================================================
+       NOTIFICATIONS
+    ================================================= */
+
+    function showToast(message) {
+
+        toast.textContent = message;
+
+        toast.classList.add("show");
+
+        clearTimeout(toastTimeout);
+
+        toastTimeout = window.setTimeout(function () {
+
+            toast.classList.remove("show");
+
+        }, 2600);
+
+    }
+
+
+    /* =================================================
+       SEARCH AND FILTERS
+    ================================================= */
 
     function updateFilters(filter) {
+
         activeFilter = filter;
 
         filterButtons.forEach(function (button) {
-            const active = button.dataset.filter === filter;
-            button.classList.toggle("active", active);
-            button.setAttribute("aria-pressed", String(active));
+
+            const isActive =
+                button.dataset.filter === filter;
+
+            button.classList.toggle("active", isActive);
+
+            button.setAttribute(
+                "aria-pressed",
+                String(isActive)
+            );
+
         });
+
+        renderCourts();
+
+    }
+
+
+    function renderCourts() {
+
+        const searchTerm = searchInput.value
+            .trim()
+            .toLowerCase();
+
+        const sortValue = sortSelect.value;
+
+        let visibleCards = courtCards.filter(function (card) {
+
+            const sport = card.dataset.sport;
+
+            const name = card.dataset.name.toLowerCase();
+
+            const location = card.dataset.location.toLowerCase();
+
+            const description = (
+                card.querySelector(".court-description").textContent
+            ).toLowerCase();
+
+            const matchesSport =
+                activeFilter === "all" ||
+                sport === activeFilter;
+
+            const matchesSearch =
+                name.includes(searchTerm) ||
+                sport.includes(searchTerm) ||
+                location.includes(searchTerm) ||
+                description.includes(searchTerm);
+
+            const matchesFavorite =
+                !showingFavorites ||
+                favorites.has(card.dataset.courtId);
+
+            return (
+                matchesSport &&
+                matchesSearch &&
+                matchesFavorite
+            );
+
+        });
+
+
+        /* SORTING */
+
+        visibleCards.sort(function (a, b) {
+
+            const priceA = Number(a.dataset.price);
+            const priceB = Number(b.dataset.price);
+
+            const ratingA = Number(a.dataset.rating);
+            const ratingB = Number(b.dataset.rating);
+
+            const nameA = a.dataset.name.toLowerCase();
+            const nameB = b.dataset.name.toLowerCase();
+
+            switch (sortValue) {
+
+                case "price-low":
+                    return priceA - priceB;
+
+                case "price-high":
+                    return priceB - priceA;
+
+                case "rating":
+                    return ratingB - ratingA;
+
+                case "name":
+                    return nameA.localeCompare(nameB);
+
+                default:
+                    return (
+                        Number(a.dataset.courtId) -
+                        Number(b.dataset.courtId)
+                    );
+
+            }
+
+        });
+
+
+        /* UPDATE DOM */
+
+        const visibleSet = new Set(visibleCards);
 
         courtCards.forEach(function (card) {
-            const show = filter === "all" || card.dataset.sport === filter;
-            card.hidden = !show;
+
+            card.hidden = !visibleSet.has(card);
+
         });
 
-        renderMarkers();
+        visibleCards.forEach(function (card) {
 
-        const visibleCount = courts.filter(function (court) {
-            return filter === "all" || court.sport === filter;
-        }).length;
+            courtGrid.appendChild(card);
 
-        setStatus(
-            visibleCount + " demonstration map pin(s) shown. " +
-            "Locations and facility details are not verified."
-        );
-    }
-
-    function renderMarkers() {
-        markerLayer.clearLayers();
-        markerById.clear();
-
-        courts.forEach(function (court) {
-            if (activeFilter !== "all" && court.sport !== activeFilter) {
-                return;
-            }
-
-            const marker = L.marker([court.lat, court.lng]);
-
-            marker.bindPopup(
-                "<strong>" + court.name + "</strong>" +
-                "<br>" + court.label +
-                "<br>" + court.price +
-                "<br><small>Sample listing — location not verified.</small>" +
-                '<br><a href="signin.html">Continue to Sign In</a>' +
-                '<br><a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=' +
-                court.lat + "," + court.lng + '">Get directions</a>'
-            );
-
-            marker.addTo(markerLayer);
-            markerById.set(court.id, marker);
-        });
-    }
-
-    function focusCourt(id) {
-        const court = courts.find(function (item) {
-            return item.id === id;
         });
 
-        if (!court) return;
 
-        if (activeFilter !== "all" && activeFilter !== court.sport) {
-            updateFilters(court.sport);
+        /* UPDATE COUNTERS */
+
+        const total = visibleCards.length;
+
+        courtCount.textContent = String(total).padStart(2, "0");
+
+        noResults.hidden = total !== 0;
+
+        let message = "Showing all sports facilities";
+
+        if (showingFavorites) {
+
+            message = "Showing your favorite courts";
+
+        } else if (activeFilter !== "all") {
+
+            message = "Showing " + activeFilter + " facilities";
+
         }
 
-        mapSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (searchTerm) {
 
-        window.setTimeout(function () {
-            map.invalidateSize();
-            map.flyTo([court.lat, court.lng], 16);
+            message += ' matching "' + searchTerm + '"';
 
-            window.setTimeout(function () {
-                const marker = markerById.get(id);
-                if (marker) marker.openPopup();
-            }, 450);
-        }, 300);
+        }
+
+        resultsMessage.textContent =
+            message + " (" + total + ")";
+
     }
+
+
+    /* =================================================
+       FAVORITES TOGGLE
+    ================================================= */
+
+    favoritesToggle.addEventListener("click", function () {
+
+        showingFavorites = !showingFavorites;
+
+        favoritesToggle.classList.toggle(
+            "active",
+            showingFavorites
+        );
+
+        favoritesToggle.setAttribute(
+            "aria-pressed",
+            String(showingFavorites)
+        );
+
+        favoritesToggle.textContent = showingFavorites
+            ? "♥ My Favorites"
+            : "♡ My Favorites";
+
+        renderCourts();
+
+    });
+
+
+    /* =================================================
+       SEARCH EVENTS
+    ================================================= */
+
+    searchInput.addEventListener("input", function () {
+
+        renderCourts();
+
+    });
+
+
+    sortSelect.addEventListener("change", function () {
+
+        renderCourts();
+
+    });
+
 
     filterButtons.forEach(function (button) {
+
         button.addEventListener("click", function () {
+
             updateFilters(button.dataset.filter);
-        });
-    });
 
-    courtCards.forEach(function (card) {
-        card.addEventListener("click", function (event) {
-            if (event.target.closest("a, button")) return;
-            focusCourt(Number(card.dataset.courtId));
         });
 
-        card.setAttribute("tabindex", "0");
-        card.setAttribute("role", "button");
-        card.setAttribute("aria-label", "Show " +
-            card.querySelector("h3").textContent + " on the map");
-
-        card.addEventListener("keydown", function (event) {
-            if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                focusCourt(Number(card.dataset.courtId));
-            }
-        });
     });
 
-    searchForm.addEventListener("submit", async function (event) {
-        event.preventDefault();
 
-        const query = searchInput.value.trim();
+    resetButton.addEventListener("click", function () {
 
-        if (!query) {
-            setStatus("Enter a place or address to search.");
-            searchInput.focus();
-            return;
-        }
+        searchInput.value = "";
 
-        setStatus("Searching for " + query + "...");
+        sortSelect.value = "recommended";
 
-        try {
-            const url = "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" +
-                encodeURIComponent(query + ", Panama");
+        showingFavorites = false;
 
-            const response = await fetch(url);
+        favoritesToggle.classList.remove("active");
 
-            if (!response.ok) throw new Error("Search request failed");
+        favoritesToggle.setAttribute("aria-pressed", "false");
 
-            const results = await response.json();
+        favoritesToggle.textContent = "♡ My Favorites";
 
-            if (!results.length) {
-                setStatus("No results found. Try another place or address.");
-                return;
-            }
-
-            const result = results[0];
-            map.flyTo([Number(result.lat), Number(result.lon)], 15);
-
-            setStatus("Search result: " + result.display_name);
-        } catch (error) {
-            setStatus(
-                "Search is temporarily unavailable. You can still explore the map."
-            );
-        }
-    });
-
-    locationButton.addEventListener("click", function () {
-        if (!navigator.geolocation) {
-            setStatus("Your browser does not support location sharing.");
-            return;
-        }
-
-        setStatus("Waiting for location permission...");
-
-        navigator.geolocation.getCurrentPosition(
-            function (position) {
-                const lat = position.coords.latitude;
-                const lng = position.coords.longitude;
-
-                if (userMarker) map.removeLayer(userMarker);
-
-                userMarker = L.circleMarker([lat, lng], {
-                    radius: 9,
-                    color: "#ffffff",
-                    weight: 3,
-                    fillColor: "#1877f2",
-                    fillOpacity: 1
-                }).addTo(map).bindPopup("Your current location");
-
-                map.flyTo([lat, lng], 15);
-                userMarker.openPopup();
-
-                setStatus("Your location is shown on the map.");
-            },
-            function () {
-                setStatus(
-                    "Location unavailable or permission denied. You can search for a place instead."
-                );
-            },
-            { enableHighAccuracy: true, timeout: 10000 }
-        );
-    });
-
-    allButton.addEventListener("click", function () {
         updateFilters("all");
 
-        const bounds = L.latLngBounds(
-            courts.map(function (court) {
-                return [court.lat, court.lng];
-            })
-        );
+        showToast("Filters have been reset.");
 
-        map.fitBounds(bounds, { padding: [35, 35], maxZoom: 14 });
     });
 
-    renderMarkers();
 
-    /*
-      Leaflet needs a size refresh after the page and layout have loaded.
-    */
-    window.setTimeout(function () {
-        map.invalidateSize();
-    }, 250);
+    /* =================================================
+       FAVORITE BUTTON EVENTS
+    ================================================= */
 
-})();
+    courtCards.forEach(function (card) {
 
-/* =======================================================
-   RESERVA (ventana "Book Court", idea de Prime)
-   Cada botón .court-book-button trae data-court y data-price.
-======================================================= */
-(function () {
-    "use strict";
+        const favoriteButton =
+            card.querySelector(".favorite-button");
 
-    const dialog = document.getElementById("bookingDialog");
-    const form = document.getElementById("bookingForm");
-    const ok = document.getElementById("bookingOk");
+        favoriteButton.addEventListener("click", function () {
 
-    document.querySelectorAll(".court-book-button[data-court]").forEach(function (button) {
-        button.addEventListener("click", function () {
-            document.getElementById("bookingTitle").textContent = button.dataset.court;
-            document.getElementById("bookingPrice").textContent = button.dataset.price;
-            form.reset();
-            form.hidden = false;
-            ok.hidden = true;
-            dialog.showModal();
+            const id = card.dataset.courtId;
+
+            if (favorites.has(id)) {
+
+                favorites.delete(id);
+
+                showToast("Removed from your favorites.");
+
+            } else {
+
+                favorites.add(id);
+
+                showToast("Added to your favorites.");
+
+            }
+
+            saveFavorites();
+
+            updateFavoriteButtons();
+
+            renderCourts();
+
         });
+
     });
 
-    form.addEventListener("submit", function (event) {
-        event.preventDefault();
-        form.hidden = true;
-        ok.hidden = false;
-    });
 
-    dialog.querySelector("[data-close]").addEventListener("click", function () {
-        dialog.close();
-    });
+    /* =================================================
+       FACILITY DETAILS
+    ================================================= */
 
-    dialog.addEventListener("click", function (event) {
-        if (event.target === dialog) dialog.close();
-    });
-})();
+    function openDetails(card) {
 
+        selectedCourt = card;
 
-/* =======================================================
-   COURTS — SCROLL REVEAL ANIMATIONS
-   Leaves filters, map, booking and existing interactions intact.
-======================================================= */
-(function () {
-    "use strict";
-    const selectors = [
-        ".courts-section-heading",
-        ".court-filters",
-        ".court-card",
-        ".courts-note",
-        ".prime-map-heading",
-        ".prime-map-panel"
-    ];
-    const targets = selectors.flatMap(function (selector) {
-        return Array.from(document.querySelectorAll(".courts-page " + selector));
-    });
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        document.getElementById("detailsTitle").textContent =
+            card.dataset.name;
 
-    if (reduceMotion || !("IntersectionObserver" in window)) {
-        targets.forEach(function (target) { target.classList.add("reveal-in"); });
-        return;
+        document.getElementById("detailsDescription").textContent =
+            card.dataset.description;
+
+        document.getElementById("detailsSport").textContent =
+            card.dataset.sport.toUpperCase();
+
+        document.getElementById("detailsLocation").textContent =
+            card.dataset.location;
+
+        document.getElementById("detailsSurface").textContent =
+            card.dataset.surface;
+
+        document.getElementById("detailsCapacity").textContent =
+            card.dataset.capacity;
+
+        document.getElementById("detailsHours").textContent =
+            card.dataset.hours;
+
+        document.getElementById("detailsAmenities").textContent =
+            card.dataset.amenities;
+
+        document.getElementById("detailsPrice").textContent =
+            "$" + Number(card.dataset.price).toFixed(2) + " / hour";
+
+        if (!detailsDialog.open) {
+
+            detailsDialog.showModal();
+
+        }
+
     }
 
-    const observer = new IntersectionObserver(function (entries, currentObserver) {
-        entries.forEach(function (entry) {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add("reveal-in");
-            currentObserver.unobserve(entry.target);
-        });
-    }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
 
-    targets.forEach(function (target) { observer.observe(target); });
+    document.querySelectorAll(".details-button").forEach(
+        function (button) {
+
+            button.addEventListener("click", function () {
+
+                const card = button.closest(".court-card");
+
+                openDetails(card);
+
+            });
+
+        }
+    );
+
+
+    /* =================================================
+       BOOKING SYSTEM
+    ================================================= */
+
+    function openBooking(card) {
+
+        selectedCourt = card;
+
+        const name = card.dataset.name;
+
+        const price = Number(card.dataset.price);
+
+        document.getElementById("bookingTitle").textContent =
+            name;
+
+        document.getElementById("bookingPrice").textContent =
+            "$" + price.toFixed(2) + " per hour";
+
+        bookingForm.reset();
+
+        bookingForm.hidden = false;
+
+        bookingSuccess.hidden = true;
+
+        bookingDate.min = getLocalDate();
+
+        updateBookingTotal();
+
+        if (!bookingDialog.open) {
+
+            bookingDialog.showModal();
+
+        }
+
+    }
+
+
+    /* OPEN BOOKING FROM COURT CARDS */
+
+    document.querySelectorAll(".court-book-button").forEach(
+        function (button) {
+
+            button.addEventListener("click", function () {
+
+                const card = button.closest(".court-card");
+
+                openBooking(card);
+
+            });
+
+        }
+    );
+
+
+    /* OPEN BOOKING FROM DETAILS */
+
+    document.getElementById("detailsBook").addEventListener(
+        "click",
+        function () {
+
+            if (!selectedCourt) return;
+
+            const card = selectedCourt;
+
+            if (detailsDialog.open) {
+
+                detailsDialog.close();
+
+            }
+
+            openBooking(card);
+
+        }
+    );
+
+
+    /* =================================================
+       LOCAL DATE
+    ================================================= */
+
+    function getLocalDate() {
+
+        const now = new Date();
+
+        const year = now.getFullYear();
+
+        const month = String(
+            now.getMonth() + 1
+        ).padStart(2, "0");
+
+        const day = String(
+            now.getDate()
+        ).padStart(2, "0");
+
+        return year + "-" + month + "-" + day;
+
+    }
+
+
+    /* =================================================
+       AUTOMATIC PRICE CALCULATION
+    ================================================= */
+
+    function updateBookingTotal() {
+
+        if (!selectedCourt) return;
+
+        const price = Number(selectedCourt.dataset.price);
+
+        const duration = Number(bookingDuration.value);
+
+        const total = price * duration;
+
+        document.getElementById("bookingTotal").textContent =
+            "$" + total.toFixed(2);
+
+    }
+
+
+    bookingDuration.addEventListener(
+        "change",
+        updateBookingTotal
+    );
+
+
+    /* =================================================
+       BOOKING VALIDATION AND CONFIRMATION
+    ================================================= */
+
+    bookingForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        if (!selectedCourt) {
+
+            showToast("Please select a court first.");
+
+            return;
+
+        }
+
+        if (!bookingForm.reportValidity()) return;
+
+        const name = document.getElementById("bookingName")
+            .value.trim();
+
+        const date = bookingDate.value;
+
+        const time = document.getElementById("bookingTime").value;
+
+        const duration = Number(bookingDuration.value);
+
+        const price = Number(selectedCourt.dataset.price);
+
+        const total = price * duration;
+
+        if (!name || !date || !time) {
+
+            showToast("Please complete all booking fields.");
+
+            return;
+
+        }
+
+        if (date < getLocalDate()) {
+
+            showToast("Please select a valid future date.");
+
+            return;
+
+        }
+
+
+        /* SHOW CONFIRMATION */
+
+        const confirmation =
+            document.getElementById("bookingConfirmation");
+
+        confirmation.textContent =
+            "Facility: " + selectedCourt.dataset.name +
+            " | Date: " + date +
+            " | Time: " + time +
+            " | Duration: " + duration + " hour(s)" +
+            " | Estimated total: $" + total.toFixed(2);
+
+        bookingForm.hidden = true;
+
+        bookingSuccess.hidden = false;
+
+        showToast("Your demonstration booking is ready.");
+
+    });
+
+
+    /* =================================================
+       DIALOG CLOSE BUTTONS
+    ================================================= */
+
+    document.querySelectorAll("[data-close-details]").forEach(
+        function (button) {
+
+            button.addEventListener("click", function () {
+
+                detailsDialog.close();
+
+            });
+
+        }
+    );
+
+
+    document.querySelectorAll("[data-close-booking]").forEach(
+        function (button) {
+
+            button.addEventListener("click", function () {
+
+                bookingDialog.close();
+
+            });
+
+        }
+    );
+
+
+    /* CLOSE WHEN CLICKING OUTSIDE */
+
+    [detailsDialog, bookingDialog].forEach(
+        function (dialog) {
+
+            dialog.addEventListener("click", function (event) {
+
+                if (event.target === dialog) {
+
+                    dialog.close();
+
+                }
+
+            });
+
+        }
+    );
+
+
+    /* =================================================
+       INITIALIZATION
+    ================================================= */
+
+    loadFavorites();
+
+    updateFavoriteButtons();
+
+    renderCourts();
+
 })();
