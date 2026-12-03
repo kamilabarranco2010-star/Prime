@@ -534,3 +534,22 @@ html body main h4 span {
   font-family: inherit !important;
   font-weight: inherit !important;
 }
+
+
+/* FINAL FONT LOCK — heading accents must never fall back to Inter.
+   The base body rule styles every span as Inter; this more-specific
+   heading rule keeps BOTH white and orange title lines in Anton. */
+html body main h1 span:not(.brand-accent),
+html body main h2 span:not(.brand-accent),
+html body main h3 span:not(.brand-accent),
+html body main h4 span:not(.brand-accent),
+html body footer h1 span:not(.brand-accent),
+html body footer h2 span:not(.brand-accent),
+html body footer h3 span:not(.brand-accent),
+html body footer h4 span:not(.brand-accent) {
+  font-family: "Anton", Impact, "Arial Narrow", sans-serif !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  font-stretch: condensed !important;
+  letter-spacing: inherit !important;
+}
