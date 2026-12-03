@@ -98,7 +98,8 @@
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const revealTargets = [
         ...document.querySelectorAll("body.home .home-stats"),
-        ...document.querySelectorAll("body.home .home-section-content")
+        ...document.querySelectorAll("body.home .home-section-content"),
+        ...document.querySelectorAll("body.home footer")
     ];
 
     if (reduceMotion || !("IntersectionObserver" in window)) {
