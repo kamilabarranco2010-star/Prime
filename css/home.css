@@ -1058,3 +1058,76 @@ body.home .footer-bottom p {
         transition: none;
     }
 }
+
+
+/* =========================================================
+   PRIME — REVEAL MOTION
+   Smooth, confident movement below the hero. No glow,
+   no decorative graphics, and respects reduced-motion.
+========================================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+    body.home .home-stats .home-stat,
+    body.home .home-section-content > * {
+        opacity: 0;
+        transform: translate3d(0, 26px, 0);
+        transition:
+            opacity .75s cubic-bezier(.2,.7,.2,1),
+            transform .85s cubic-bezier(.2,.7,.2,1);
+        will-change: opacity, transform;
+    }
+
+    body.home .home-stats .home-stat:nth-child(2) { transition-delay: .10s; }
+    body.home .home-stats .home-stat:nth-child(3) { transition-delay: .20s; }
+
+    body.home .home-section-content > .hero-label { transition-delay: .04s; }
+    body.home .home-section-content > h2 { transition-delay: .13s; }
+    body.home .home-section-content > p { transition-delay: .22s; }
+    body.home .home-section-content > .btn { transition-delay: .30s; }
+
+    body.home .home-stats.is-visible .home-stat,
+    body.home .home-section-content.is-visible > * {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+
+    body.home .home-section-content > h2 {
+        clip-path: inset(0 0 100% 0);
+        transition:
+            opacity .7s cubic-bezier(.2,.7,.2,1) .12s,
+            transform .8s cubic-bezier(.2,.7,.2,1) .12s,
+            clip-path .9s cubic-bezier(.2,.7,.2,1) .12s;
+    }
+
+    body.home .home-section-content.is-visible > h2 {
+        clip-path: inset(0 0 0 0);
+    }
+
+    body.home .home-section-content > .btn {
+        transition:
+            opacity .7s ease .3s,
+            transform .7s cubic-bezier(.2,.7,.2,1) .3s,
+            background .2s ease,
+            border-color .2s ease;
+    }
+
+    body.home .home-section-content > .btn:hover {
+        transform: translateY(-3px);
+    }
+
+    body.home .home-stat strong {
+        display: inline-block;
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.home .home-stats .home-stat,
+    body.home .home-section-content > * {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+        transition: none !important;
+        will-change: auto !important;
+    }
+}
