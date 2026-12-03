@@ -471,3 +471,15 @@ html body.scoreboard-page .impact-section .impact-heading h1 span {
   color: #ff6600 !important;
   -webkit-text-fill-color: #ff6600 !important;
 }
+
+
+/* SCOREBOARD supporting copy: use the same readable body type as Courts */
+html body.scoreboard-page .impact-section .impact-heading p.impact-description {
+  font-family: "Inter", Arial, sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  letter-spacing: normal !important;
+  line-height: 1.7 !important;
+  text-transform: none !important;
+}
