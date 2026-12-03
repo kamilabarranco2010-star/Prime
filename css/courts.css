@@ -1124,5 +1124,5 @@ body.courts-page .court-info h3 {
 /* Give the white and orange hero headline lines a clear 1 cm gap. */
 body.courts-page .courts-hero h1 span {
     display: block;
-    margin-top: 1cm !important;
+    margin-top: 2cm !important;
 }
