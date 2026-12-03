@@ -565,7 +565,7 @@
    PRIME COURTS — MATCH THE HOME PAGE VISUAL IDENTITY
    Anton headings, Space Mono labels, black canvas and PRIME orange.
 ========================================================= */
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap');
+/* Fonts are loaded in courts.html <head> to avoid a late @import. */
 
 .courts-page {
     background: #0a0a0a !important;
@@ -1005,4 +1005,71 @@
         align-items: flex-start;
         flex-wrap: wrap;
     }
+}
+
+
+/* FINAL PRIME CONSISTENCY FIX: exact type + pure black background */
+html:has(body.courts-page),
+body.courts-page,
+body.courts-page main,
+body.courts-page .courts-hero,
+body.courts-page .courts-section,
+body.courts-page .prime-map-section,
+body.courts-page .prime-map-panel,
+body.courts-page .prime-map-toolbar,
+body.courts-page .prime-map-status,
+body.courts-page .site-footer {
+    background: #000 !important;
+    background-image: none !important;
+}
+
+body.courts-page {
+    color: #fff !important;
+    font-family: "Inter", Arial, sans-serif !important;
+}
+
+/* Same display font used by the PRIME home hero. */
+body.courts-page .courts-hero h1,
+body.courts-page .courts-section-heading h2,
+body.courts-page .prime-map-heading h2,
+body.courts-page .prime-dialog-header h2,
+body.courts-page .footer-brand .logo {
+    font-family: "Anton", sans-serif !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    text-transform: uppercase;
+}
+
+body.courts-page .section-label,
+body.courts-page .court-sport,
+body.courts-page .court-rating {
+    font-family: "Space Mono", monospace !important;
+}
+
+body.courts-page p,
+body.courts-page a,
+body.courts-page button,
+body.courts-page input,
+body.courts-page .court-info h3,
+body.courts-page .court-price span,
+body.courts-page .footer-links {
+    font-family: "Inter", Arial, sans-serif !important;
+}
+
+/* No orange glow, gradient, or decorative light behind the opening title. */
+body.courts-page .courts-hero,
+body.courts-page .courts-hero::before,
+body.courts-page .courts-hero::after,
+body.courts-page .courts-hero-content::before,
+body.courts-page .courts-hero-content::after {
+    background: #000 !important;
+    background-image: none !important;
+    box-shadow: none !important;
+}
+body.courts-page .courts-hero::before,
+body.courts-page .courts-hero::after,
+body.courts-page .courts-hero-content::before,
+body.courts-page .courts-hero-content::after {
+    content: none !important;
+    display: none !important;
 }
