@@ -1519,3 +1519,100 @@ body.home .footer-bottom p {
         transition: none !important;
     }
 }
+
+
+/* =========================================================
+   PRIME — BOUNCY ENTRANCE ANIMATIONS
+   Hero entrance + stats + sections below the numbers.
+========================================================= */
+@media (prefers-reduced-motion: no-preference) {
+    /* Hero: each main element enters with a light bounce. */
+    body.home .slide-text.hero.active .hero-content > * {
+        opacity: 0;
+        animation: primeHeroBounce .85s cubic-bezier(.34, 1.56, .64, 1) forwards !important;
+    }
+
+    body.home .slide-text.hero.active .hero-content > *:nth-child(1) { animation-delay: .08s !important; }
+    body.home .slide-text.hero.active .hero-content > *:nth-child(2) { animation-delay: .18s !important; }
+    body.home .slide-text.hero.active .hero-content > *:nth-child(3) { animation-delay: .30s !important; }
+    body.home .slide-text.hero.active .hero-content > *:nth-child(4) { animation-delay: .42s !important; }
+
+    @keyframes primeHeroBounce {
+        0%   { opacity: 0; transform: translate3d(0, 38px, 0) scale(.97); }
+        68%  { opacity: 1; transform: translate3d(0, -7px, 0) scale(1.01); }
+        84%  { transform: translate3d(0, 3px, 0) scale(1); }
+        100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    /* The three number blocks bounce into view one after another. */
+    body.home .home-stats .home-stat {
+        opacity: 0;
+        transform: translate3d(0, 34px, 0) scale(.96) !important;
+        transition:
+            opacity .65s ease,
+            transform .85s cubic-bezier(.34, 1.56, .64, 1) !important;
+        transition-delay: 0s !important;
+    }
+
+    body.home .home-stats.is-visible .home-stat {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1) !important;
+    }
+
+    body.home .home-stats.is-visible .home-stat:nth-child(2) {
+        transition-delay: .14s !important;
+    }
+
+    body.home .home-stats.is-visible .home-stat:nth-child(3) {
+        transition-delay: .28s !important;
+    }
+
+    /* Sections directly below the numbers also enter with a soft bounce. */
+    body.home .home-feature .home-section-content,
+    body.home .home-blog .home-section-content {
+        opacity: 0;
+        transform: translate3d(-76px, 24px, 0) scale(.97) !important;
+        transition:
+            opacity .7s ease,
+            transform 1s cubic-bezier(.34, 1.56, .64, 1) !important;
+    }
+
+    body.home .home-community .home-section-content,
+    body.home .home-profile .home-section-content {
+        opacity: 0;
+        transform: translate3d(76px, 24px, 0) scale(.97) !important;
+        transition:
+            opacity .7s ease,
+            transform 1s cubic-bezier(.34, 1.56, .64, 1) !important;
+    }
+
+    body.home .home-section-content.is-visible {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1) !important;
+    }
+
+    body.home footer {
+        opacity: 0;
+        transform: translate3d(0, 32px, 0) scale(.985);
+        transition:
+            opacity .7s ease,
+            transform .9s cubic-bezier(.34, 1.56, .64, 1);
+    }
+
+    body.home footer.is-visible {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.home .slide-text.hero.active .hero-content > *,
+    body.home .home-stats .home-stat,
+    body.home .home-section-content,
+    body.home footer {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+    }
+}
