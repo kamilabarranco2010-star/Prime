@@ -1240,3 +1240,42 @@ body.home .footer-bottom p {
         animation: none !important;
     }
 }
+
+
+/* PRIME — alternate the whole content block as each section enters.
+   Courts left, Community right, Blog left, Profile right. */
+@media (prefers-reduced-motion: no-preference) {
+    body.home .home-feature .home-section-content,
+    body.home .home-blog .home-section-content {
+        opacity: 0;
+        transform: translate3d(-110px, 0, 0);
+        transition:
+            opacity .9s cubic-bezier(.19,1,.22,1),
+            transform 1.05s cubic-bezier(.19,1,.22,1);
+        will-change: opacity, transform;
+    }
+
+    body.home .home-community .home-section-content,
+    body.home .home-profile .home-section-content {
+        opacity: 0;
+        transform: translate3d(110px, 0, 0);
+        transition:
+            opacity .9s cubic-bezier(.19,1,.22,1),
+            transform 1.05s cubic-bezier(.19,1,.22,1);
+        will-change: opacity, transform;
+    }
+
+    body.home .home-section-content.is-visible {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.home .home-section-content {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        will-change: auto !important;
+    }
+}
