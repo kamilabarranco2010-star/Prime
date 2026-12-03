@@ -387,3 +387,45 @@ html body .mapa-encabezado h1 span {
   font-weight: inherit !important;
   letter-spacing: inherit !important;
 }
+
+
+/* =========================================================
+   FIX DEFINITIVO: oversized FIRST-PAGE HERO TITLES.
+   Page-scoped selectors intentionally outrank each page's old h1 rules.
+   Only the giant intro headline and its colored line are affected.
+========================================================= */
+html body.blog-page .blog-hero h1,
+html body.community-page .community-hero h1,
+html body.contact-page .contact-hero h1,
+html body.courts-page .courts-hero h1,
+html body.profile-page .profile-hero h1,
+html body.scoreboard-page .impact-section .impact-heading h1,
+html body.signin-page .signin-hero-content h1,
+html body.mapa-page .mapa-encabezado h1,
+html body.home .hero-content h1 {
+  font-family: "Anton", Impact, "Arial Narrow", sans-serif !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-stretch: condensed !important;
+  letter-spacing: -0.02em !important;
+  text-transform: uppercase !important;
+}
+
+/* The orange second line must use Anton too (global span styles used to override it). */
+html body.blog-page .blog-hero h1 span,
+html body.community-page .community-hero h1 span,
+html body.contact-page .contact-hero h1 span,
+html body.courts-page .courts-hero h1 span,
+html body.profile-page .profile-hero h1 span,
+html body.scoreboard-page .impact-section .impact-heading h1 span,
+html body.signin-page .signin-hero-content h1 span,
+html body.mapa-page .mapa-encabezado h1 span,
+html body.home .hero-content h1 span {
+  font-family: "Anton", Impact, "Arial Narrow", sans-serif !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-stretch: condensed !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* Preserve each page's own font size, color, alignment and responsive layout. */
