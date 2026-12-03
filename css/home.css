@@ -294,3 +294,241 @@ body .footer-bottom p {
     grid-column: 1 / -1;
   }
 }
+
+/* =======================================================
+   HOME LOWER SECTIONS — COURTS / COMMUNITY / BLOG / PROFILE
+   These rules intentionally do not affect the hero carousel
+   or the statistics strip.
+======================================================= */
+
+/* On the Home page, keep the shared navigation in the document
+   flow so it does not cover section content while scrolling. */
+body.home #nav {
+    position: relative;
+    top: auto;
+}
+
+/* Consistent section rhythm and centered content width */
+body.home main > .home-feature,
+body.home main > .home-community,
+body.home main > .home-blog,
+body.home main > .home-profile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 370px;
+    padding: 82px 6%;
+    border-bottom: 1px solid #202020;
+    background: #080808;
+}
+
+body.home main > .home-community,
+body.home main > .home-profile {
+    background: #0b0b0b;
+}
+
+body.home .home-section-content {
+    width: min(1100px, 100%);
+    margin: 0 auto;
+}
+
+body.home .home-section-content .hero-label {
+    margin-bottom: 18px;
+    color: #ff5a00;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+
+body.home .home-section-content h2 {
+    max-width: 680px;
+    margin: 0 0 12px;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(2.25rem, 4.2vw, 3.6rem);
+    font-weight: 900;
+    line-height: 1.04;
+    letter-spacing: -1.8px;
+}
+
+body.home .home-section-content p {
+    max-width: 570px;
+    margin: 0 0 22px;
+    color: #a7a7a7;
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+body.home .home-section-content .btn {
+    margin-top: 4px;
+    padding: 14px 25px;
+    background: #ff5a00;
+    border: 1px solid #ff5a00;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+body.home .home-section-content .btn:hover {
+    background: #e95000;
+    border-color: #e95000;
+    transform: translateY(-2px);
+}
+
+/* Footer: clear four-column layout with a separate bottom row */
+body.home footer {
+    display: grid;
+    grid-template-columns: minmax(240px, 2fr) repeat(3, minmax(120px, 1fr));
+    align-items: start;
+    gap: 38px;
+    padding: 64px 6% 24px;
+    border-top: 1px solid #242424;
+    background: #050505;
+    text-align: left;
+}
+
+body.home .footer-brand {
+    min-width: 0;
+}
+
+body.home .footer-brand h2 {
+    margin: 0 0 14px;
+    color: #fff;
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+body.home .footer-brand h2 span::after {
+    content: ".";
+    color: #ff5a00;
+}
+
+body.home .footer-brand p {
+    max-width: 270px;
+    margin: 0 0 22px;
+    color: #929292;
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+body.home .socials {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+body.home .socials a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #303030;
+    border-radius: 50%;
+    color: #ddd;
+    font-size: 11px;
+    font-weight: 700;
+    transition: border-color .2s ease, color .2s ease, background .2s ease;
+}
+
+body.home .socials a:hover {
+    border-color: #ff5a00;
+    background: rgba(255, 90, 0, .08);
+    color: #ff5a00;
+}
+
+body.home .footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+    min-width: 0;
+}
+
+body.home .footer-links h3 {
+    margin: 3px 0 7px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+body.home .footer-links a {
+    color: #929292;
+    font-size: 13px;
+    line-height: 1.5;
+    transition: color .2s ease;
+}
+
+body.home .footer-links a:hover {
+    color: #ff5a00;
+}
+
+body.home .footer-bottom {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin-top: 10px;
+    padding-top: 22px;
+    border-top: 1px solid #202020;
+}
+
+body.home .footer-bottom p {
+    margin: 0;
+    color: #666;
+    font-size: 12px;
+}
+
+/* Tablet and phone layout */
+@media (max-width: 900px) {
+    body.home main > .home-feature,
+    body.home main > .home-community,
+    body.home main > .home-blog,
+    body.home main > .home-profile {
+        min-height: 330px;
+        padding: 68px 5%;
+    }
+
+    body.home footer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 34px 26px;
+        padding: 50px 5% 22px;
+    }
+
+    body.home .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 520px) {
+    body.home main > .home-feature,
+    body.home main > .home-community,
+    body.home main > .home-blog,
+    body.home main > .home-profile {
+        min-height: 300px;
+        padding: 58px 6%;
+    }
+
+    body.home .home-section-content h2 {
+        font-size: clamp(2rem, 9vw, 2.8rem);
+        letter-spacing: -1px;
+    }
+
+    body.home .home-section-content p {
+        font-size: 14px;
+    }
+
+    body.home footer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px 18px;
+        padding: 42px 6% 20px;
+    }
+
+    body.home .footer-links {
+        gap: 11px;
+    }
+
+    body.home .footer-bottom {
+        margin-top: 2px;
+    }
+}
