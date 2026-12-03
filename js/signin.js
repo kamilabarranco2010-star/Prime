@@ -107,7 +107,7 @@
       say(socialStatus, "Redirecting to " + button.dataset.provider + "…");
       const { error } = await client.auth.signInWithOAuth({
         provider,
-        options: { redirectTo: new URL("profile.html", window.location.href).href }
+        options: { redirectTo: "https://kamilabarranco2010-star.github.io/Prime/?prime_google=success" }
       });
       if (error) say(socialStatus, error.message, true);
     });
