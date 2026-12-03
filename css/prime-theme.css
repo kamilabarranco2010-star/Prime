@@ -429,3 +429,35 @@ html body.home .hero-content h1 span {
 }
 
 /* Preserve each page's own font size, color, alignment and responsive layout. */
+
+
+/* COURTS: compact two-line hero lockup, matching the PRIME reference */
+html body.courts-page .courts-hero h1 {
+  font-family: "Anton", Impact, "Arial Narrow", sans-serif !important;
+  font-size: clamp(4.2rem, 8.4vw, 7.2rem) !important;
+  line-height: .88 !important;
+  letter-spacing: -.02em !important;
+}
+html body.courts-page .courts-hero h1 span {
+  display: block !important;
+  margin-top: 0 !important;
+  font: inherit !important;
+}
+
+/* SCOREBOARD: same large condensed display style as the PRIME reference */
+html body.scoreboard-page .impact-section .impact-heading {
+  max-width: 100% !important;
+}
+html body.scoreboard-page .impact-section .impact-heading h1,
+html body.scoreboard-page .impact-section .impact-heading h1 span {
+  font-family: "Anton", Impact, "Arial Narrow", sans-serif !important;
+  font-size: clamp(4.4rem, 9.5vw, 8.6rem) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  letter-spacing: -.02em !important;
+  line-height: .86 !important;
+  text-transform: uppercase !important;
+}
+html body.scoreboard-page .impact-section .impact-heading h1 span {
+  display: inline !important;
+}
