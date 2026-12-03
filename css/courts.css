@@ -559,3 +559,570 @@
     border-radius: 12px;
     font-weight: 700;
 }
+
+
+/* =========================================================
+   PRIME COURTS — MATCH THE HOME PAGE VISUAL IDENTITY
+   Anton headings, Space Mono labels, black canvas and PRIME orange.
+========================================================= */
+/* Fonts are loaded in courts.html <head> to avoid a late @import. */
+
+.courts-page {
+    background: #0a0a0a !important;
+    color: #f5f5f5;
+    font-family: "Inter", sans-serif;
+}
+
+.courts-page main,
+.courts-page .courts-hero,
+.courts-page .courts-section,
+.courts-page .prime-map-section {
+    background: #0a0a0a !important;
+}
+
+.courts-page .courts-hero {
+    min-height: 590px;
+    padding: clamp(80px, 10vw, 140px) clamp(28px, 8.5vw, 132px);
+    border: 0;
+    background-image: none !important;
+}
+
+.courts-hero-content {
+    max-width: 1200px;
+}
+
+.courts-page .section-label {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: #ff5a00 !important;
+    font-family: "Space Mono", monospace;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+}
+
+.courts-hero h1 {
+    max-width: 900px;
+    margin: 0 0 22px;
+    color: #f7f7f7 !important;
+    font-family: "Anton", sans-serif;
+    font-size: clamp(3.6rem, 7vw, 6.6rem);
+    font-weight: 400;
+    line-height: .96;
+    letter-spacing: .005em;
+    text-transform: uppercase;
+}
+
+.courts-hero h1 span {
+    display: block;
+    color: #ff5a00 !important;
+}
+
+.courts-hero p {
+    max-width: 500px;
+    margin: 0 0 30px;
+    color: #aaa;
+    font-size: 1rem;
+    line-height: 1.75;
+}
+
+.courts-page .primary-button,
+.courts-page .court-book-button,
+.courts-page .prime-map-toolbar button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 13px 24px;
+    border: 1px solid #ff5a00;
+    border-radius: 999px;
+    background: #ff5a00 !important;
+    color: #fff !important;
+    font-family: "Inter", sans-serif;
+    font-size: .76rem;
+    font-weight: 800;
+    letter-spacing: .035em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease, transform .25s ease;
+}
+
+.courts-page .primary-button:hover,
+.courts-page .court-book-button:hover,
+.courts-page .prime-map-toolbar button:hover {
+    background: #e95000 !important;
+    border-color: #e95000;
+    color: #fff !important;
+    transform: translateY(-3px);
+}
+
+.courts-page .courts-section {
+    max-width: none;
+    padding: 75px clamp(28px, 8.5vw, 132px) 90px;
+}
+
+.courts-section-heading {
+    align-items: end;
+    margin-bottom: 34px;
+}
+
+.courts-section-heading h2,
+.prime-map-heading h2 {
+    margin: 0;
+    color: #f7f7f7 !important;
+    font-family: "Anton", sans-serif;
+    font-size: clamp(3rem, 5.6vw, 5rem);
+    font-weight: 400;
+    line-height: .98;
+    text-transform: uppercase;
+}
+
+.courts-section-heading h2 span,
+.prime-map-heading h2 span {
+    color: #ff5a00 !important;
+}
+
+.courts-section-heading > p,
+.prime-map-heading p {
+    color: #aaa;
+    font-size: .95rem;
+    line-height: 1.7;
+}
+
+.court-filters {
+    gap: 10px;
+    margin-bottom: 38px;
+}
+
+.courts-page .court-filters .filter-button {
+    min-height: 42px;
+    padding: 10px 19px;
+    border: 1px solid #303030;
+    border-radius: 999px;
+    background: transparent;
+    color: #c9c9c9;
+    font-family: "Inter", sans-serif;
+    font-size: .78rem;
+    font-weight: 700;
+    transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.courts-page .court-filters .filter-button:hover {
+    border-color: #ff5a00;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.courts-page .court-filters .filter-button.active {
+    border-color: #ff5a00;
+    background: #ff5a00;
+    color: #fff;
+}
+
+.court-grid {
+    gap: 24px;
+}
+
+.courts-page .court-card {
+    overflow: hidden;
+    border: 1px solid #252525;
+    border-radius: 8px;
+    background: #0a0a0a;
+    transition: border-color .3s ease, transform .35s cubic-bezier(.2,.8,.2,1);
+}
+
+.courts-page .court-card:hover {
+    border-color: #ff5a00;
+    transform: translateY(-7px);
+}
+
+.court-image {
+    height: 230px;
+    background: #141414;
+}
+
+.court-image img {
+    transition: transform .65s cubic-bezier(.2,.8,.2,1);
+}
+
+.court-card:hover .court-image img {
+    transform: scale(1.07);
+}
+
+.courts-page .court-sport {
+    left: 16px;
+    bottom: 16px;
+    padding: 8px 13px;
+    border-radius: 999px;
+    background: #ff5a00;
+    color: #fff;
+    font-family: "Space Mono", monospace;
+    font-size: .65rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.court-info {
+    padding: 23px;
+}
+
+.courts-page .court-rating {
+    color: #ff5a00;
+    font-family: "Space Mono", monospace;
+    font-size: .78rem;
+}
+
+.courts-page .court-info h3 {
+    color: #f5f5f5;
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.courts-page .court-location {
+    color: #999;
+    font-size: .82rem;
+}
+
+.court-card-bottom {
+    border-top: 1px solid #252525;
+}
+
+.courts-page .court-price {
+    color: #ff5a00;
+    font-family: "Anton", sans-serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+}
+
+.courts-page .court-price span {
+    color: #999;
+    font-family: "Inter", sans-serif;
+}
+
+.courts-page .court-book-button {
+    min-height: 40px;
+    padding: 10px 16px;
+    font-size: .68rem;
+}
+
+.courts-page .courts-note,
+.courts-page .prime-map-attribution {
+    color: #777;
+}
+
+.courts-page .prime-map-section {
+    padding: 75px clamp(28px, 8.5vw, 132px) 90px;
+}
+
+.prime-map-heading {
+    margin-bottom: 30px;
+}
+
+.prime-map-heading p {
+    max-width: 550px;
+    margin-top: 15px;
+}
+
+.courts-page .prime-map-panel {
+    overflow: hidden;
+    border: 1px solid #292929;
+    border-radius: 8px;
+    background: #0a0a0a;
+}
+
+.courts-page .prime-map-toolbar {
+    gap: 10px;
+    padding: 18px;
+    border: 0;
+    background: #0a0a0a;
+}
+
+.courts-page .prime-map-toolbar input {
+    min-height: 46px;
+    border: 1px solid #333;
+    border-radius: 999px;
+    background: #141414;
+    color: #fff;
+    font-family: "Inter", sans-serif;
+}
+
+.courts-page .prime-map-toolbar input::placeholder {
+    color: #888;
+}
+
+.courts-page .prime-map-toolbar input:focus {
+    border-color: #ff5a00;
+    box-shadow: 0 0 0 3px rgba(255,90,0,.13);
+}
+
+.courts-page .prime-map-toolbar button {
+    min-height: 44px;
+    padding: 11px 18px;
+    font-size: .7rem;
+}
+
+.courts-page .prime-map-status {
+    color: #999;
+    background: #0a0a0a;
+}
+
+.courts-page .site-footer {
+    padding: 48px clamp(28px, 8.5vw, 132px) 22px;
+    border-top: 1px solid #222;
+    background: #0a0a0a !important;
+}
+
+.courts-page .footer-brand .logo {
+    font-family: "Anton", sans-serif;
+    font-weight: 400;
+    letter-spacing: .02em;
+}
+
+.courts-page .footer-links a {
+    color: #aaa;
+    transition: color .2s ease;
+}
+
+.courts-page .footer-links a:hover {
+    color: #ff5a00;
+}
+
+.courts-page .footer-bottom {
+    border-top: 1px solid #222;
+    color: #777;
+}
+
+/* Booking window follows the same black/orange identity. */
+.courts-page .prime-dialog {
+    border: 1px solid #303030;
+    border-radius: 10px;
+    background: #0a0a0a;
+    color: #f5f5f5;
+}
+
+.courts-page .prime-dialog-header h2 {
+    font-family: "Anton", sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+}
+
+.courts-page .prime-dialog-form input {
+    border: 1px solid #333;
+    border-radius: 6px;
+    background: #141414;
+    color: #fff;
+}
+
+.courts-page .booking-ok {
+    border-color: #ff5a00;
+    color: #fff;
+}
+
+/* Entrance and scroll animations. */
+@keyframes courtsHeroEnter {
+    0% { opacity: 0; transform: translate3d(0, 42px, 0) scale(.97); }
+    70% { opacity: 1; transform: translate3d(0, -6px, 0) scale(1.01); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .courts-hero-content > * {
+        opacity: 0;
+        animation: courtsHeroEnter .85s cubic-bezier(.34,1.56,.64,1) forwards;
+    }
+    .courts-hero-content > *:nth-child(1) { animation-delay: .08s; }
+    .courts-hero-content > *:nth-child(2) { animation-delay: .2s; }
+    .courts-hero-content > *:nth-child(3) { animation-delay: .32s; }
+    .courts-hero-content > *:nth-child(4) { animation-delay: .44s; }
+
+    .courts-page .courts-section-heading,
+    .courts-page .court-filters,
+    .courts-page .prime-map-heading,
+    .courts-page .prime-map-panel,
+    .courts-page .courts-note {
+        opacity: 0;
+        transform: translateY(28px);
+        transition: opacity .7s ease, transform .8s cubic-bezier(.34,1.56,.64,1);
+    }
+
+    .courts-page .court-card {
+        opacity: 0;
+        transform: translateY(34px) scale(.97);
+        transition: opacity .65s ease, transform .8s cubic-bezier(.34,1.56,.64,1), border-color .3s ease;
+    }
+
+    .courts-page .reveal-in {
+        opacity: 1 !important;
+        transform: translateY(0) scale(1) !important;
+    }
+
+    .courts-page .court-card.reveal-in:nth-child(3n + 2) { transition-delay: .1s; }
+    .courts-page .court-card.reveal-in:nth-child(3n + 3) { transition-delay: .2s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .courts-page *,
+    .courts-page *::before,
+    .courts-page *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+@media (max-width: 800px) {
+    .courts-page .courts-hero {
+        min-height: 500px;
+        padding: 75px 7%;
+    }
+    .courts-page .courts-section,
+    .courts-page .prime-map-section {
+        padding: 60px 7%;
+    }
+    .courts-page .courts-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .courts-page .court-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .courts-page .courts-hero h1 {
+        font-size: clamp(3rem, 13vw, 4.2rem);
+    }
+    .courts-page .court-grid {
+        grid-template-columns: 1fr;
+    }
+    .courts-page .court-image {
+        height: 220px;
+    }
+    .courts-page .court-card-bottom {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+}
+
+
+/* FINAL PRIME CONSISTENCY FIX: exact type + pure black background */
+html:has(body.courts-page),
+body.courts-page,
+body.courts-page main,
+body.courts-page .courts-hero,
+body.courts-page .courts-section,
+body.courts-page .prime-map-section,
+body.courts-page .prime-map-panel,
+body.courts-page .prime-map-toolbar,
+body.courts-page .prime-map-status,
+body.courts-page .site-footer {
+    background: #000 !important;
+    background-image: none !important;
+}
+
+body.courts-page {
+    color: #fff !important;
+    font-family: "Inter", Arial, sans-serif !important;
+}
+
+/* Same display font used by the PRIME home hero. */
+body.courts-page .courts-hero h1,
+body.courts-page .courts-section-heading h2,
+body.courts-page .prime-map-heading h2,
+body.courts-page .prime-dialog-header h2,
+body.courts-page .footer-brand .logo {
+    font-family: "Anton", sans-serif !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    text-transform: uppercase;
+}
+
+body.courts-page .section-label,
+body.courts-page .court-sport,
+body.courts-page .court-rating {
+    font-family: "Space Mono", monospace !important;
+}
+
+body.courts-page p,
+body.courts-page a,
+body.courts-page button,
+body.courts-page input,
+body.courts-page .court-info h3,
+body.courts-page .court-price span,
+body.courts-page .footer-links {
+    font-family: "Inter", Arial, sans-serif !important;
+}
+
+/* No orange glow, gradient, or decorative light behind the opening title. */
+body.courts-page .courts-hero,
+body.courts-page .courts-hero::before,
+body.courts-page .courts-hero::after,
+body.courts-page .courts-hero-content::before,
+body.courts-page .courts-hero-content::after {
+    background: #000 !important;
+    background-image: none !important;
+    box-shadow: none !important;
+}
+body.courts-page .courts-hero::before,
+body.courts-page .courts-hero::after,
+body.courts-page .courts-hero-content::before,
+body.courts-page .courts-hero-content::after {
+    content: none !important;
+    display: none !important;
+}
+
+
+/* Display typography reference: condensed, heavy PRIME-style headlines. */
+body.courts-page .courts-hero h1,
+body.courts-page .courts-section-heading h2,
+body.courts-page .prime-map-heading h2,
+body.courts-page .prime-dialog-header h2 {
+    font-family: "Anton", Impact, sans-serif !important;
+    font-style: normal !important;
+    font-weight: 400 !important;
+    letter-spacing: -0.015em !important;
+    line-height: 0.92 !important;
+    text-transform: uppercase !important;
+}
+
+body.courts-page .courts-hero h1 {
+    max-width: 900px !important;
+    font-size: clamp(4.2rem, 8.4vw, 7.2rem) !important;
+    line-height: 0.88 !important;
+}
+
+body.courts-page .courts-hero h1 span {
+    display: block;
+    font: inherit !important;
+    color: #ff5a00 !important;
+}
+
+body.courts-page .courts-section-heading h2,
+body.courts-page .prime-map-heading h2 {
+    font-size: clamp(3rem, 6vw, 5.2rem) !important;
+}
+
+body.courts-page .court-info h3 {
+    font-family: "Anton", Impact, sans-serif !important;
+    font-size: 1.45rem !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    text-transform: uppercase;
+    line-height: 1.05 !important;
+}
+
+@media (max-width: 600px) {
+    body.courts-page .courts-hero h1 {
+        font-size: clamp(3.6rem, 14vw, 5rem) !important;
+    }
+}
+
+
+/* Give the white and orange hero headline lines a clear 1 cm gap. */
+body.courts-page .courts-hero h1 span {
+    display: block;
+    margin-top: 2cm !important;
+}

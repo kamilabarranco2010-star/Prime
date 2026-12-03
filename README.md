@@ -99,4 +99,4 @@ The project was developed through teamwork, with each member responsible for a s
 
 To develop a sports platform that helps people discover sports facilities, connect with coaches, and become part of an active sports community in La Chorrera, Panama.
 
-**PRIME — Connect, Train and Play.**
+**PRIME — Connect, Train, and Play.**

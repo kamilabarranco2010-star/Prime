@@ -341,3 +341,39 @@
         if (event.target === dialog) dialog.close();
     });
 })();
+
+
+/* =======================================================
+   COURTS — SCROLL REVEAL ANIMATIONS
+   Leaves filters, map, booking and existing interactions intact.
+======================================================= */
+(function () {
+    "use strict";
+    const selectors = [
+        ".courts-section-heading",
+        ".court-filters",
+        ".court-card",
+        ".courts-note",
+        ".prime-map-heading",
+        ".prime-map-panel"
+    ];
+    const targets = selectors.flatMap(function (selector) {
+        return Array.from(document.querySelectorAll(".courts-page " + selector));
+    });
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+        targets.forEach(function (target) { target.classList.add("reveal-in"); });
+        return;
+    }
+
+    const observer = new IntersectionObserver(function (entries, currentObserver) {
+        entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("reveal-in");
+            currentObserver.unobserve(entry.target);
+        });
+    }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+
+    targets.forEach(function (target) { observer.observe(target); });
+})();

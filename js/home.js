@@ -85,3 +85,80 @@
     show(0);
     start();
 })();
+
+
+/* =======================================================
+   PRIME — LOWER HOMEPAGE MOTION
+   Scroll reveals + count-up statistics.
+   Runs independently from the hero carousel.
+======================================================= */
+(function () {
+    "use strict";
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const revealTargets = [
+        ...document.querySelectorAll("body.home .home-stats"),
+        ...document.querySelectorAll("body.home .home-section-content"),
+        ...document.querySelectorAll("body.home footer")
+    ];
+
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+        revealTargets.forEach(function (target) {
+            target.classList.add("is-visible");
+        });
+        return;
+    }
+
+    const observer = new IntersectionObserver(function (entries, currentObserver) {
+        entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+
+            entry.target.classList.add("is-visible");
+
+            if (entry.target.classList.contains("home-stats")) {
+                entry.target.querySelectorAll(".home-stat strong").forEach(animateCounter);
+            }
+
+            currentObserver.unobserve(entry.target);
+        });
+    }, {
+        threshold: 0.18,
+        rootMargin: "0px 0px -45px 0px"
+    });
+
+    revealTargets.forEach(function (target) {
+        observer.observe(target);
+    });
+
+    function animateCounter(element) {
+        if (element.dataset.counted === "true") return;
+
+        const original = element.textContent.trim();
+        const match = original.match(/^([+]?)(\d+)(.*)$/);
+        if (!match) return;
+
+        element.dataset.counted = "true";
+
+        const prefix = match[1];
+        const finalValue = Number(match[2]);
+        const suffix = match[3];
+        const duration = 1250;
+        const startTime = performance.now();
+
+        function frame(now) {
+            const progress = Math.min((now - startTime) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 4);
+            const currentValue = Math.round(finalValue * eased);
+
+            element.textContent = prefix + currentValue + suffix;
+
+            if (progress < 1) {
+                requestAnimationFrame(frame);
+            } else {
+                element.textContent = original;
+            }
+        }
+
+        requestAnimationFrame(frame);
+    }
+})();

@@ -105,7 +105,7 @@
                             <span>Remember me</span>
                         </label>
 
-                        <a href="#signin-help">Forgot password?</a>
+                        <a href="#" id="forgotPasswordLink">Forgot password?</a>
                     </div>
 
                     <button type="submit" class="signin-submit">
@@ -136,7 +136,7 @@
 
                     <p class="signin-signup">
                         New to PRIME?
-                        <a href="#create-account-info">Create an account</a>
+                        <a href="#create-account-info" id="toggleSignup">Create an account</a>
                     </p>
 
                 </form>
@@ -162,9 +162,7 @@
 
                     <div class="signin-faq-answer">
                         <p>
-                            Account creation is not connected yet in this demo.
-                            A registration form and account service will need to
-                            be set up before users can create real accounts.
+                            Create an account with your email and password. Confirm your email address before signing in if verification is enabled.
                         </p>
                     </div>
                 </article>
@@ -177,10 +175,7 @@
 
                     <div class="signin-faq-answer">
                         <p>
-                            This page is currently a front-end demonstration.
-                            It does not authenticate users or store account
-                            credentials. Real accounts require secure
-                            authentication and server-side protection.
+                            PRIME uses Supabase Authentication. Passwords are handled by Supabase and are never stored in this page code.
                         </p>
                     </div>
                 </article>
@@ -193,9 +188,7 @@
 
                     <div class="signin-faq-answer">
                         <p>
-                            The buttons are visual placeholders for now.
-                            Google or Apple sign-in must be connected to the
-                            corresponding authentication provider before use.
+                            Google and Apple sign-in require each provider to be enabled and configured in the PRIME Supabase project.
                         </p>
                     </div>
                 </article>
@@ -208,9 +201,7 @@
 
                     <div class="signin-faq-answer">
                         <p>
-                            Password recovery is not connected yet. Once
-                            authentication is implemented, users will be able
-                            to request a secure password reset.
+                            Select “Forgot password?”, enter your account email, and use the secure reset link sent to your inbox.
                         </p>
                     </div>
                 </article>
@@ -223,8 +214,7 @@
             <p class="signin-eyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
             <h2>READY TO JOIN<br><span>THE GAME?</span></h2>
             <p>
-                PRIME's account registration is coming soon.
-                In the meantime, explore courts and discover the community.
+                Create your PRIME account to connect with athletes, discover courts, and join the community.
             </p>
 
             <a href="community.html" class="signin-community-button">
@@ -242,6 +232,7 @@
     </footer>
 
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/nav.js"></script>
     <script src="js/signin.js"></script>
 </body>
