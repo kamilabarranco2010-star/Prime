@@ -1,534 +1,111 @@
-/* =======================================================
-   HOME (index.html)
-   - HERO CARRUSEL ... .hero-carousel (lógica en js/home.js)
-   - ESTADISTICAS .... .home-stats
-   El resto del inicio (secciones Courts/Community/Blog/Profile)
-   usa los estilos de css/base.css "4. HOME PAGE AND HERO".
-======================================================= */
+/* =========================================================
+   PRIME — HOME PAGE
+   HERO CAROUSEL: .hero-carousel (logic in js/home.js)
+   STATISTICS: .home-stats
+   Other home sections use css/base.css
+========================================================= */
 
-/* ---------- HERO CARRUSEL ---------- */
+/* ---------- TYPOGRAPHY ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap');
 
-.hero-carousel {
-    position: relative;
-    overflow: hidden;
-    background: var(--prime-black);
+/* =========================================================
+   HERO CAROUSEL
+========================================================= */
+.hero-carousel{position:relative;overflow:hidden;background:#000}
+.hero-carousel .slides{display:grid}
+.hero-carousel .slide{grid-area:1/1;position:relative;min-height:650px;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s ease}
+.hero-carousel .slide.active{opacity:1;visibility:visible}
+
+/* =========================================================
+   FIRST SLIDE — CONNECT, TRAIN AND PLAY
+========================================================= */
+.hero-carousel .slide.slide-text{display:flex;align-items:center;justify-content:flex-start;min-height:760px;background:#000!important;overflow:hidden}
+.hero-carousel .slide-text .hero-content{position:relative;z-index:2;width:70%;max-width:1100px;margin-left:16%;margin-right:auto;padding:50px 0;display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+.hero-carousel .slide-text .hero-label{font-family:"Space Mono",monospace;font-size:11px;font-weight:700;letter-spacing:3px;color:#ff5a00!important;margin-bottom:12px}
+.hero-carousel .slide-text .hero-content h1{font-family:"Anton",sans-serif!important;font-size:clamp(76px,8vw,100px);font-weight:400;line-height:.90;letter-spacing:-1px;text-transform:uppercase;color:#fff;max-width:850px;margin:8px 0 30px}
+.hero-carousel .slide-text .hero-content h1 span{color:#ff5a00!important}
+.hero-carousel .slide-text .hero-content p{max-width:310px;color:#fff;font-size:14px;line-height:1.6;margin-bottom:30px}
+.hero-carousel .slide-text .hero-content .hero-buttons{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:0}
+.hero-carousel .slide-text .hero-content .hero-buttons a{width:auto;padding:14px 25px;background:#ff5a00!important;border:1px solid #ff5a00!important;color:#fff!important;transition:background .25s ease,border-color .25s ease,transform .25s ease}
+.hero-carousel .slide-text .hero-content .hero-buttons a:hover{background:#e64f00!important;border-color:#e64f00!important;color:#fff!important;transform:translateY(-2px)}
+.hero-carousel .slide-text::before,.hero-carousel .slide-text::after{content:none!important;display:none!important}
+
+/* =========================================================
+   PHOTOGRAPH SLIDES
+========================================================= */
+.hero-carousel .slide img{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover}
+.hero-carousel .slide:not(.slide-text)::after{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.30) 0%,rgba(0,0,0,.08) 35%,rgba(0,0,0,.35) 65%,rgba(0,0,0,.75) 100%);pointer-events:none}
+
+/* =========================================================
+   TEXT OVER PHOTOGRAPHS
+========================================================= */
+.slide-caption{position:absolute;z-index:2;left:6%;right:6%;bottom:90px;color:#fff}
+.slide-label{color:#ff5a00;font-size:.78rem;font-weight:800;letter-spacing:.2em}
+.slide-caption h2{margin:8px 0;font-family:"Anton",sans-serif;font-size:clamp(2rem,5vw,4rem);line-height:1;color:#fff}
+.slide-caption p:not(.slide-label){color:#e6e6e6}
+
+/* =========================================================
+   CAROUSEL ARROWS
+========================================================= */
+.carousel-arrow{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:48px;height:48px;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(0,0,0,.35);color:#fff;font-size:30px;line-height:1;cursor:pointer;transition:background .2s ease,border-color .2s ease}
+.carousel-arrow:hover{border-color:#ff5a00;background:rgba(0,0,0,.6)}
+.carousel-arrow.prev{left:2%}
+.carousel-arrow.next{right:2%}
+
+/* =========================================================
+   CAROUSEL DOTS
+========================================================= */
+.carousel-dots{position:absolute;z-index:3;left:50%;bottom:28px;display:flex;gap:10px;transform:translateX(-50%)}
+.carousel-dot{width:12px;height:12px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer;transition:width .3s ease,background .3s ease}
+.carousel-dot[aria-current="true"]{width:32px;border-radius:6px;background:#ff5a00}
+.carousel-arrow:focus-visible,.carousel-dot:focus-visible{outline:3px solid #ff5a00;outline-offset:3px}
+
+/* =========================================================
+   HOME STATISTICS
+========================================================= */
+.home-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #222;border-bottom:1px solid #222}
+.home-stat{padding:34px 6%;text-align:center}
+.home-stat+.home-stat{border-left:1px solid #222}
+.home-stat strong{display:block;color:#ff5a00;font-size:clamp(2rem,4vw,3rem);font-weight:900}
+.home-stat span{color:var(--prime-gray);font-size:.9rem}
+
+/* =========================================================
+   TABLET
+========================================================= */
+@media(max-width:1024px){
+ .hero-carousel .slide-text .hero-content{width:76%;margin-left:12%}
+ .hero-carousel .slide-text .hero-content h1{font-size:clamp(65px,8vw,85px)}
 }
 
-/* Todos los slides en la misma celda; solo el activo se ve */
-.hero-carousel .slides {
-    display: grid;
+/* =========================================================
+   MOBILE
+========================================================= */
+@media(max-width:768px){
+ .hero-carousel .slide{min-height:72vh}
+ .hero-carousel .slide-text{min-height:72vh}
+ .hero-carousel .slide-text .hero-content{width:84%;margin:0 auto;padding:45px 0}
+ .hero-carousel .slide-text .hero-content h1{font-size:clamp(48px,10vw,70px);line-height:.95;margin-bottom:24px}
+ .hero-carousel .slide-text .hero-content p{max-width:290px;font-size:13px}
+ .hero-carousel .slide-text .hero-content .hero-buttons{flex-direction:column;align-items:flex-start}
+ .slide-caption{bottom:70px}
+ .carousel-arrow{width:40px;height:40px;font-size:24px}
+ .home-stat{padding:22px 4%}
 }
 
-.hero-carousel .slide {
-    grid-area: 1 / 1;
-    position: relative;
-    min-height: 650px;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.8s ease, visibility 0.8s ease;
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+@media(max-width:480px){
+ .hero-carousel .slide-text .hero-content h1{font-size:clamp(43px,11vw,58px)}
+ .hero-carousel .slide-text .hero-label{font-size:10px;letter-spacing:2px}
+ .home-stats{grid-template-columns:repeat(3,1fr)}
+ .home-stat strong{font-size:1.7rem}
+ .home-stat span{font-size:.72rem}
 }
 
-.hero-carousel .slide.active {
-    opacity: 1;
-    visibility: visible;
-}
-
-.hero-carousel .slide img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-/* Degradado para que el texto blanco se lea sobre la foto */
-.hero-carousel .slide:not(.slide-text)::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0.1) 100%);
-}
-
-.slide-caption {
-    position: absolute;
-    z-index: 2;
-    left: 6%;
-    right: 6%;
-    bottom: 90px;
-    color: #fff;
-}
-
-.slide-label {
-    color: var(--prime-orange);
-    font-size: 0.78rem;
-    font-weight: 800;
-    letter-spacing: 0.2em;
-}
-
-.slide-caption h2 {
-    margin: 8px 0;
-    font-size: clamp(2rem, 5vw, 4rem);
-    line-height: 1;
-}
-
-.slide-caption p:not(.slide-label) {
-    color: #e6e6e6;
-}
-
-/* Flechas */
-.carousel-arrow {
-    position: absolute;
-    z-index: 3;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 48px;
-    height: 48px;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    border-radius: 50%;
-    background: rgba(0, 0, 0, 0.35);
-    color: #fff;
-    font-size: 30px;
-    line-height: 1;
-    cursor: pointer;
-    transition: background 0.2s ease, border-color 0.2s ease;
-}
-
-.carousel-arrow:hover {
-    border-color: var(--prime-orange);
-    background: rgba(0, 0, 0, 0.6);
-}
-
-.carousel-arrow.prev { left: 2%; }
-.carousel-arrow.next { right: 2%; }
-
-/* Puntitos */
-.carousel-dots {
-    position: absolute;
-    z-index: 3;
-    left: 50%;
-    bottom: 28px;
-    display: flex;
-    gap: 10px;
-    transform: translateX(-50%);
-}
-
-.carousel-dot {
-    width: 12px;
-    height: 12px;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.45);
-    cursor: pointer;
-    transition: width 0.3s ease, background 0.3s ease;
-}
-
-.carousel-dot[aria-current="true"] {
-    width: 32px;
-    border-radius: 6px;
-    background: var(--prime-orange);
-}
-
-.carousel-arrow:focus-visible,
-.carousel-dot:focus-visible {
-    outline: 3px solid var(--prime-orange);
-    outline-offset: 3px;
-}
-
-/* ---------- ESTADISTICAS ---------- */
-
-.home-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    border-top: 1px solid #222;
-    border-bottom: 1px solid #222;
-}
-
-.home-stat {
-    padding: 34px 6%;
-    text-align: center;
-}
-
-.home-stat + .home-stat {
-    border-left: 1px solid #222;
-}
-
-.home-stat strong {
-    display: block;
-    color: var(--prime-orange);
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 900;
-}
-
-.home-stat span {
-    color: var(--prime-gray);
-    font-size: 0.9rem;
-}
-
-/* ---------- Celular ---------- */
-@media (max-width: 768px) {
-    .hero-carousel .slide {
-        min-height: 72vh;
-    }
-
-    .slide-caption {
-        bottom: 70px;
-    }
-
-    .carousel-arrow {
-        width: 40px;
-        height: 40px;
-        font-size: 24px;
-    }
-
-    .home-stat {
-        padding: 22px 4%;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .hero-carousel .slide,
-    .carousel-dot {
-        transition: none;
-    }
-}
-/* ===== FOOTER ===== */
-body footer {
-  background: #0a0a0a;
-  border-top: 1px solid #1c1c1c;
-  padding: 48px max(24px, calc((100% - 1100px) / 2)) 24px;
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: 40px;
-  align-items: start;
-  color: #8a8a8a;
-  text-align: left;
-}
-
-/* Marca */
-body .footer-brand h2 {
-  margin: 0 0 14px;
-  font-family: "Arial Black", Impact, sans-serif;
-  font-size: 28px;
-  letter-spacing: 1px;
-  color: #fff;
-}
-body .footer-brand h2 span::after {
-  content: ".";
-  color: #ff5a00;
-}
-body .footer-brand p {
-  max-width: 240px;
-  margin: 0 0 22px;
-  font-size: 13px;
-  line-height: 1.7;
-  color: #8a8a8a;
-}
-
-/* Redes */
-body .socials {
-  display: flex;
-  gap: 10px;
-}
-body .socials a {
-  width: 30px;
-  height: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #2a2a2a;
-  border-radius: 50%;
-  font-size: 10px;
-  font-weight: 700;
-  color: #fff;
-  text-decoration: none;
-  transition: border-color 0.2s, color 0.2s;
-}
-body .socials a:hover {
-  border-color: #ff5a00;
-  color: #ff5a00;
-}
-
-/* Columnas de enlaces */
-body .footer-links {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-body .footer-links h3 {
-  margin: 0 0 8px;
-  font-family: "Arial Black", Impact, sans-serif;
-  font-size: 11px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: #fff;
-}
-body .footer-links a {
-  font-size: 13px;
-  color: #8a8a8a;
-  text-decoration: none;
-  transition: color 0.2s;
-}
-body .footer-links a:hover {
-  color: #fff;
-}
-
-/* Parte inferior */
-body .footer-bottom {
-  grid-column: 1 / -1;
-  border-top: 1px solid #1c1c1c;
-  padding-top: 20px;
-}
-body .footer-bottom p {
-  margin: 0;
-  font-size: 12px;
-  color: #5f5f5f;
-}
-
-/* Responsive */
-@media (max-width: 800px) {
-  body footer {
-    grid-template-columns: 1fr 1fr;
-  }
-  body .footer-brand {
-    grid-column: 1 / -1;
-  }
-}
-
-/* =======================================================
-   HOME LOWER SECTIONS — COURTS / COMMUNITY / BLOG / PROFILE
-   These rules intentionally do not affect the hero carousel
-   or the statistics strip.
-======================================================= */
-
-/* On the Home page, keep the shared navigation in the document
-   flow so it does not cover section content while scrolling. */
-body.home #nav {
-    position: relative;
-    top: auto;
-}
-
-/* Consistent section rhythm and centered content width */
-body.home main > .home-feature,
-body.home main > .home-community,
-body.home main > .home-blog,
-body.home main > .home-profile {
-    position: relative;
-    display: flex;
-    align-items: center;
-    min-height: 370px;
-    padding: 82px 6%;
-    border-bottom: 1px solid #202020;
-    background: #080808;
-}
-
-body.home main > .home-community,
-body.home main > .home-profile {
-    background: #0b0b0b;
-}
-
-body.home .home-section-content {
-    width: min(1100px, 100%);
-    margin: 0 auto;
-}
-
-body.home .home-section-content .hero-label {
-    margin-bottom: 18px;
-    color: #ff5a00;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 2.5px;
-}
-
-body.home .home-section-content h2 {
-    max-width: 680px;
-    margin: 0 0 12px;
-    color: #fff;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: clamp(2.25rem, 4.2vw, 3.6rem);
-    font-weight: 900;
-    line-height: 1.04;
-    letter-spacing: -1.8px;
-}
-
-body.home .home-section-content p {
-    max-width: 570px;
-    margin: 0 0 22px;
-    color: #a7a7a7;
-    font-size: 15px;
-    line-height: 1.75;
-}
-
-body.home .home-section-content .btn {
-    margin-top: 4px;
-    padding: 14px 25px;
-    background: #ff5a00;
-    border: 1px solid #ff5a00;
-    color: #fff;
-    font-size: 13px;
-    font-weight: 800;
-}
-
-body.home .home-section-content .btn:hover {
-    background: #e95000;
-    border-color: #e95000;
-    transform: translateY(-2px);
-}
-
-/* Footer: clear four-column layout with a separate bottom row */
-body.home footer {
-    display: grid;
-    grid-template-columns: minmax(240px, 2fr) repeat(3, minmax(120px, 1fr));
-    align-items: start;
-    gap: 38px;
-    padding: 64px 6% 24px;
-    border-top: 1px solid #242424;
-    background: #050505;
-    text-align: left;
-}
-
-body.home .footer-brand {
-    min-width: 0;
-}
-
-body.home .footer-brand h2 {
-    margin: 0 0 14px;
-    color: #fff;
-    font-size: 30px;
-    font-weight: 900;
-    letter-spacing: -1px;
-}
-
-body.home .footer-brand h2 span::after {
-    content: ".";
-    color: #ff5a00;
-}
-
-body.home .footer-brand p {
-    max-width: 270px;
-    margin: 0 0 22px;
-    color: #929292;
-    font-size: 14px;
-    line-height: 1.75;
-}
-
-body.home .socials {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-body.home .socials a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border: 1px solid #303030;
-    border-radius: 50%;
-    color: #ddd;
-    font-size: 11px;
-    font-weight: 700;
-    transition: border-color .2s ease, color .2s ease, background .2s ease;
-}
-
-body.home .socials a:hover {
-    border-color: #ff5a00;
-    background: rgba(255, 90, 0, .08);
-    color: #ff5a00;
-}
-
-body.home .footer-links {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 13px;
-    min-width: 0;
-}
-
-body.home .footer-links h3 {
-    margin: 3px 0 7px;
-    color: #fff;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-}
-
-body.home .footer-links a {
-    color: #929292;
-    font-size: 13px;
-    line-height: 1.5;
-    transition: color .2s ease;
-}
-
-body.home .footer-links a:hover {
-    color: #ff5a00;
-}
-
-body.home .footer-bottom {
-    grid-column: 1 / -1;
-    width: 100%;
-    margin-top: 10px;
-    padding-top: 22px;
-    border-top: 1px solid #202020;
-}
-
-body.home .footer-bottom p {
-    margin: 0;
-    color: #666;
-    font-size: 12px;
-}
-
-/* Tablet and phone layout */
-@media (max-width: 900px) {
-    body.home main > .home-feature,
-    body.home main > .home-community,
-    body.home main > .home-blog,
-    body.home main > .home-profile {
-        min-height: 330px;
-        padding: 68px 5%;
-    }
-
-    body.home footer {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 34px 26px;
-        padding: 50px 5% 22px;
-    }
-
-    body.home .footer-brand {
-        grid-column: 1 / -1;
-    }
-}
-
-@media (max-width: 520px) {
-    body.home main > .home-feature,
-    body.home main > .home-community,
-    body.home main > .home-blog,
-    body.home main > .home-profile {
-        min-height: 300px;
-        padding: 58px 6%;
-    }
-
-    body.home .home-section-content h2 {
-        font-size: clamp(2rem, 9vw, 2.8rem);
-        letter-spacing: -1px;
-    }
-
-    body.home .home-section-content p {
-        font-size: 14px;
-    }
-
-    body.home footer {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 30px 18px;
-        padding: 42px 6% 20px;
-    }
-
-    body.home .footer-links {
-        gap: 11px;
-    }
-
-    body.home .footer-bottom {
-        margin-top: 2px;
-    }
+/* =========================================================
+   ACCESSIBILITY — REDUCED MOTION
+========================================================= */
+@media(prefers-reduced-motion:reduce){
+ .hero-carousel .slide,.carousel-dot,.carousel-arrow{transition:none}
 }
