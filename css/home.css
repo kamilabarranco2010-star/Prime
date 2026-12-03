@@ -1279,3 +1279,72 @@ body.home .footer-bottom p {
         will-change: auto !important;
     }
 }
+
+
+/* =========================================================
+   PRIME — SOFT FADE REVEAL
+   Replaces directional movement and staggered slide effects.
+   Content fades in gently with a subtle focus transition.
+========================================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+    body.home .home-stats .home-stat,
+    body.home .home-section-content,
+    body.home .home-section-content > * {
+        opacity: 0;
+        transform: none !important;
+        filter: blur(7px);
+        clip-path: none !important;
+        transition:
+            opacity 1s ease,
+            filter 1s ease;
+        transition-delay: 0s !important;
+        will-change: opacity, filter;
+    }
+
+    body.home .home-stats .home-stat:nth-child(2),
+    body.home .home-stats .home-stat:nth-child(3),
+    body.home .home-section-content > .hero-label,
+    body.home .home-section-content > h2,
+    body.home .home-section-content > p,
+    body.home .home-section-content > .btn {
+        transition-delay: 0s !important;
+    }
+
+    body.home .home-stats.is-visible .home-stat,
+    body.home .home-section-content.is-visible,
+    body.home .home-section-content.is-visible > * {
+        opacity: 1;
+        transform: none !important;
+        filter: blur(0);
+    }
+
+    /* Hero text also appears softly, without bouncing or rising. */
+    body.home .slide-text.hero.active .hero-content > * {
+        opacity: 1;
+        transform: none !important;
+        filter: none;
+        animation: primeHeroSoftFade .85s ease both;
+        animation-delay: 0s !important;
+    }
+
+    @keyframes primeHeroSoftFade {
+        from { opacity: 0; filter: blur(6px); }
+        to   { opacity: 1; filter: blur(0); }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.home .home-stats .home-stat,
+    body.home .home-section-content,
+    body.home .home-section-content > *,
+    body.home .slide-text.hero.active .hero-content > * {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        clip-path: none !important;
+        animation: none !important;
+        transition: none !important;
+        will-change: auto !important;
+    }
+}
