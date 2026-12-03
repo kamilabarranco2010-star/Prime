@@ -1119,3 +1119,10 @@ body.courts-page .court-info h3 {
         font-size: clamp(3.6rem, 14vw, 5rem) !important;
     }
 }
+
+
+/* Give the white and orange hero headline lines a clear 1 cm gap. */
+body.courts-page .courts-hero h1 span {
+    display: block;
+    margin-top: 1cm !important;
+}
