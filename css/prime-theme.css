@@ -483,3 +483,54 @@ html body.scoreboard-page .impact-section .impact-heading p.impact-description {
   line-height: 1.7 !important;
   text-transform: none !important;
 }
+
+
+/* =========================================================
+   PRIME DISPLAY TYPOGRAPHY — ALL SECTION HEADINGS
+   Applies below the hero as well as at the top of each page.
+   Body copy, labels, controls and descriptions remain Inter.
+========================================================= */
+html body main h1,
+html body main h2,
+html body main h3,
+html body main h4,
+html body footer h2,
+html body footer h3 {
+  font-family: "Anton", Impact, "Arial Narrow", sans-serif !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  font-stretch: condensed !important;
+  letter-spacing: -0.015em !important;
+}
+
+html body main h1,
+html body main h2 {
+  line-height: .92 !important;
+}
+
+html body main h3,
+html body main h4,
+html body footer h2,
+html body footer h3 {
+  line-height: 1.05 !important;
+}
+
+/* PRIME split-title convention: first line white, emphasized second line orange */
+html body main h1,
+html body main h2 {
+  color: #ffffff;
+}
+
+html body main h1 span,
+html body main h2 span {
+  font-family: inherit !important;
+  font-weight: inherit !important;
+  color: #ff6600 !important;
+  -webkit-text-fill-color: #ff6600 !important;
+}
+
+html body main h3 span,
+html body main h4 span {
+  font-family: inherit !important;
+  font-weight: inherit !important;
+}
