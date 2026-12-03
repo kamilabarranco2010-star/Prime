@@ -1,11 +1,14 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>PRIME - Blog</title>
+    <meta name="description" content="Explore sports articles, training guides and personalized activity plans with PRIME.">
+
+    <title>PRIME - The Sports Journal</title>
+
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/nav.css">
     <link rel="stylesheet" href="css/blog.css">
@@ -13,18 +16,13 @@
 
 <body class="blog-page">
 
-    <!-- NAV COMPARTIDO: se llena desde nav.html (js/nav.js) -->
     <div id="nav"></div>
-
 
     <main>
 
-        <!-- ================= BLOG HERO ================= -->
-
+        <!-- HERO -->
         <section class="blog-hero">
-
             <div class="blog-hero-content">
-
                 <span class="section-label">THE PRIME JOURNAL</span>
 
                 <h1>
@@ -33,543 +31,584 @@
                 </h1>
 
                 <p>
-                    Training tips, healthy habits, and stories that bring
-                    athletes together. Everything you need to keep moving
-                    forward.
+                    Discover sports knowledge, training ideas, healthy habits
+                    and inspiration to make every experience count.
                 </p>
 
-                <a href="#blog-articles" class="blog-primary-button">
-                    Explore Articles ↓
-                </a>
+                <div class="hero-actions">
+                    <a href="#blog-articles" class="blog-primary-button">
+                        EXPLORE ARTICLES ↘
+                    </a>
 
+                    <a href="#training" class="blog-outline-button">
+                        BUILD YOUR PLAN
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div>
+                        <strong>06+</strong>
+                        <span>SPORTS GUIDES</span>
+                    </div>
+                    <div>
+                        <strong>04</strong>
+                        <span>TRAINING ROUTINES</span>
+                    </div>
+                    <div>
+                        <strong>01</strong>
+                        <span>YOUR NEXT STEP</span>
+                    </div>
+                </div>
             </div>
 
             <div class="blog-hero-decoration">
-                <span class="blog-decoration-number">01</span>
-                <div class="blog-decoration-line"></div>
-                <span class="blog-decoration-text">TRAIN SMARTER. PLAY BETTER.</span>
+                <span>01</span>
+                <div></div>
+                <span>TRAIN SMARTER. PLAY BETTER.</span>
             </div>
-
         </section>
 
 
-        <!-- ================= FEATURED ARTICLES ================= -->
-
+        <!-- ARTICLES -->
         <section class="blog-section" id="blog-articles">
 
             <div class="blog-section-heading">
-
                 <div>
                     <span class="section-label">FRESH FROM PRIME</span>
                     <h2>Ideas that move <span>you.</span></h2>
+                    <p>Knowledge is part of every great game.</p>
                 </div>
 
-                <p>
-                    Discover new ways to train, recover, and connect through sports.
-                </p>
+                <div class="saved-counter">
+                    <span>♡</span>
+                    <strong id="savedCount">0</strong>
+                    <small>SAVED ARTICLES</small>
+                </div>
+            </div>
+
+            <!-- SEARCH AND FILTERS -->
+            <div class="blog-toolbar">
+
+                <div class="blog-search">
+                    <span>⌕</span>
+                    <input
+                        type="search"
+                        id="articleSearch"
+                        placeholder="Search articles, topics or ideas..."
+                        aria-label="Search articles">
+                    <button type="button" id="clearSearch" aria-label="Clear search">
+                        ×
+                    </button>
+                </div>
+
+                <div class="blog-filters" aria-label="Article categories">
+                    <button class="filter-btn active" data-filter="all">
+                        All
+                    </button>
+                    <button class="filter-btn" data-filter="training">
+                        Training
+                    </button>
+                    <button class="filter-btn" data-filter="health">
+                        Healthy habits
+                    </button>
+                    <button class="filter-btn" data-filter="community">
+                        Community
+                    </button>
+                    <button class="filter-btn" data-filter="sports">
+                        Sports
+                    </button>
+                    <button class="filter-btn" data-filter="saved">
+                        ♡ Saved
+                    </button>
+                </div>
 
             </div>
 
+            <div class="blog-results-info">
+                <p id="resultsCount" aria-live="polite">Showing all articles</p>
+            </div>
 
-            <div class="blog-grid">
+            <!-- ARTICLE GRID -->
+            <div class="blog-grid" id="blogGrid">
 
-                <!-- ARTICLE 1 -->
-
-                <article class="blog-card">
-
-                    <a href="#article-1" class="blog-image-link">
-                        <div class="blog-image">
-                            <img
-                                src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80"
-                                alt="Athlete training at the gym">
-
-                            <span class="blog-category">TRAINING</span>
-                        </div>
-                    </a>
-
-                    <div class="blog-card-content">
-
-                        <p class="blog-meta">JUL 28, 2026 · BY COACH RICARDO</p>
-
-                        <h3 id="article-1">
-                            4 routines to boost your endurance
-                        </h3>
-
-                        <p class="blog-excerpt">
-                            Discover ways to build stamina, improve consistency,
-                            and feel more prepared for your next training session.
-                        </p>
-
-                        <a href="#article-1" class="blog-read-more">
-                            Read Article <span>↗</span>
-                        </a>
-
+                <article class="blog-card" data-article="endurance" data-category="training">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80"
+                             alt="Athlete training at the gym" loading="lazy">
+                        <span class="blog-category">TRAINING</span>
+                        <button class="save-article" data-save="endurance" aria-label="Save article">♡</button>
                     </div>
-
+                    <div class="blog-card-content">
+                        <p class="blog-meta">TRAINING GUIDE · 5 MIN READ</p>
+                        <h3>4 ways to build your endurance</h3>
+                        <p class="blog-excerpt">
+                            Explore simple ways to develop stamina, improve consistency
+                            and feel more prepared for your next activity.
+                        </p>
+                        <button class="blog-read-more" data-read="endurance">
+                            READ ARTICLE <span>↗</span>
+                        </button>
+                    </div>
                 </article>
 
-
-                <!-- ARTICLE 2 -->
-
-                <article class="blog-card">
-
-                    <a href="#article-2" class="blog-image-link">
-                        <div class="blog-image">
-                            <img
-                                src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80"
-                                alt="Fitness training equipment">
-
-                            <span class="blog-category">HEALTH</span>
-                        </div>
-                    </a>
-
-                    <div class="blog-card-content">
-
-                        <p class="blog-meta">JUL 22, 2026 · BY COACH DANIEL</p>
-
-                        <h3 id="article-2">
-                            How to recover after a hard workout
-                        </h3>
-
-                        <p class="blog-excerpt">
-                            Learn why rest, hydration, and balanced nutrition
-                            are important parts of a healthy training routine.
-                        </p>
-
-                        <a href="#article-2" class="blog-read-more">
-                            Read Article <span>↗</span>
-                        </a>
-
+                <article class="blog-card" data-article="recovery" data-category="health">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80"
+                             alt="Fitness training equipment" loading="lazy">
+                        <span class="blog-category">HEALTH</span>
+                        <button class="save-article" data-save="recovery" aria-label="Save article">♡</button>
                     </div>
-
+                    <div class="blog-card-content">
+                        <p class="blog-meta">HEALTHY HABITS · 4 MIN READ</p>
+                        <h3>Why recovery matters</h3>
+                        <p class="blog-excerpt">
+                            Understand the importance of rest, hydration and
+                            balanced habits after physical activity.
+                        </p>
+                        <button class="blog-read-more" data-read="recovery">
+                            READ ARTICLE <span>↗</span>
+                        </button>
+                    </div>
                 </article>
 
-
-                <!-- ARTICLE 3 -->
-
-                <article class="blog-card">
-
-                    <a href="#article-3" class="blog-image-link">
-                        <div class="blog-image">
-                            <img
-                                src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80"
-                                alt="Friends spending time together">
-
-                            <span class="blog-category">COMMUNITY</span>
-                        </div>
-                    </a>
-
-                    <div class="blog-card-content">
-
-                        <p class="blog-meta">JUL 15, 2026 · BY PRIME TEAM</p>
-
-                        <h3 id="article-3">
-                            Why training with a team makes a difference
-                        </h3>
-
-                        <p class="blog-excerpt">
-                            Explore how teamwork can encourage communication,
-                            motivation, and a stronger sense of belonging.
-                        </p>
-
-                        <a href="#article-3" class="blog-read-more">
-                            Read Article <span>↗</span>
-                        </a>
-
+                <article class="blog-card" data-article="teamwork" data-category="community">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80"
+                             alt="Friends spending time together" loading="lazy">
+                        <span class="blog-category">COMMUNITY</span>
+                        <button class="save-article" data-save="teamwork" aria-label="Save article">♡</button>
                     </div>
-
+                    <div class="blog-card-content">
+                        <p class="blog-meta">COMMUNITY GUIDE · 4 MIN READ</p>
+                        <h3>The power of playing together</h3>
+                        <p class="blog-excerpt">
+                            Discover how team activities encourage communication,
+                            cooperation and a sense of belonging.
+                        </p>
+                        <button class="blog-read-more" data-read="teamwork">
+                            READ ARTICLE <span>↗</span>
+                        </button>
+                    </div>
                 </article>
 
-
-                <!-- ARTICLE 4 -->
-
-                <article class="blog-card">
-
-                    <a href="#article-4" class="blog-image-link">
-                        <div class="blog-image">
-                            <img
-                                src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1200&q=80"
-                                alt="Football on a sports field">
-
-                            <span class="blog-category">SPORTS</span>
-                        </div>
-                    </a>
-
-                    <div class="blog-card-content">
-
-                        <p class="blog-meta">JUL 10, 2026 · BY COACH RICARDO</p>
-
-                        <h3 id="article-4">
-                            How to prepare for your next match
-                        </h3>
-
-                        <p class="blog-excerpt">
-                            Build a simple pre-game routine to help you feel
-                            organized, focused, and ready to play.
-                        </p>
-
-                        <a href="#article-4" class="blog-read-more">
-                            Read Article <span>↗</span>
-                        </a>
-
+                <article class="blog-card" data-article="match" data-category="sports">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1200&q=80"
+                             alt="Football on a sports field" loading="lazy">
+                        <span class="blog-category">SPORTS</span>
+                        <button class="save-article" data-save="match" aria-label="Save article">♡</button>
                     </div>
-
+                    <div class="blog-card-content">
+                        <p class="blog-meta">SPORTS GUIDE · 5 MIN READ</p>
+                        <h3>Get ready for your next match</h3>
+                        <p class="blog-excerpt">
+                            Learn how preparation, communication and organization
+                            can make your sports experience better.
+                        </p>
+                        <button class="blog-read-more" data-read="match">
+                            READ ARTICLE <span>↗</span>
+                        </button>
+                    </div>
                 </article>
 
-
-                <!-- ARTICLE 5 -->
-
-                <article class="blog-card">
-
-                    <a href="#article-5" class="blog-image-link">
-                        <div class="blog-image">
-                            <img
-                                src="https://images.unsplash.com/photo-1554068865-24cecd4e34b8?auto=format&fit=crop&w=1200&q=80"
-                                alt="Tennis court">
-
-                            <span class="blog-category">TRAINING</span>
-                        </div>
-                    </a>
-
-                    <div class="blog-card-content">
-
-                        <p class="blog-meta">JUL 4, 2026 · BY COACH LAURA</p>
-
-                        <h3 id="article-5">
-                            5 tips to improve your game
-                        </h3>
-
-                        <p class="blog-excerpt">
-                            Focus on practice, patience, technique, and
-                            learning from every game you play.
-                        </p>
-
-                        <a href="#article-5" class="blog-read-more">
-                            Read Article <span>↗</span>
-                        </a>
-
+                <article class="blog-card" data-article="skills" data-category="training">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1554068865-24cecd4e34b8?auto=format&fit=crop&w=1200&q=80"
+                             alt="Tennis court" loading="lazy">
+                        <span class="blog-category">TRAINING</span>
+                        <button class="save-article" data-save="skills" aria-label="Save article">♡</button>
                     </div>
-
+                    <div class="blog-card-content">
+                        <p class="blog-meta">SKILLS GUIDE · 4 MIN READ</p>
+                        <h3>Small habits that improve your game</h3>
+                        <p class="blog-excerpt">
+                            Learn how practice, patience and feedback can help
+                            you develop sports skills over time.
+                        </p>
+                        <button class="blog-read-more" data-read="skills">
+                            READ ARTICLE <span>↗</span>
+                        </button>
+                    </div>
                 </article>
 
-
-                <!-- ARTICLE 6 -->
-
-                <article class="blog-card">
-
-                    <a href="#article-6" class="blog-image-link">
-                        <div class="blog-image">
-                            <img
-                                src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=80"
-                                alt="Person exercising on a mat">
-
-                            <span class="blog-category">HEALTH</span>
-                        </div>
-                    </a>
-
-                    <div class="blog-card-content">
-
-                        <p class="blog-meta">JUN 28, 2026 · BY PRIME TEAM</p>
-
-                        <h3 id="article-6">
-                            Build a better training routine
-                        </h3>
-
-                        <p class="blog-excerpt">
-                            Create realistic habits, find a schedule that
-                            works for you, and make time for recovery.
-                        </p>
-
-                        <a href="#article-6" class="blog-read-more">
-                            Read Article <span>↗</span>
-                        </a>
-
+                <article class="blog-card" data-article="consistency" data-category="health">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=80"
+                             alt="Person exercising on a mat" loading="lazy">
+                        <span class="blog-category">HEALTH</span>
+                        <button class="save-article" data-save="consistency" aria-label="Save article">♡</button>
                     </div>
-
+                    <div class="blog-card-content">
+                        <p class="blog-meta">HEALTHY HABITS · 5 MIN READ</p>
+                        <h3>Build a routine that works for you</h3>
+                        <p class="blog-excerpt">
+                            Discover how realistic goals, flexibility and
+                            enjoyable activities can support consistency.
+                        </p>
+                        <button class="blog-read-more" data-read="consistency">
+                            READ ARTICLE <span>↗</span>
+                        </button>
+                    </div>
                 </article>
 
             </div>
 
-            <p class="blog-note">
-                Article dates and author names are sample information for this project.
-                The article previews are introductory summaries.
-            </p>
+            <div id="noArticles" class="empty-state" hidden>
+                <span>⌕</span>
+                <h3>No articles found</h3>
+                <p>Try another search or select a different category.</p>
+                <button type="button" id="resetFilters" class="training-primary-btn">
+                    SHOW ALL ARTICLES
+                </button>
+            </div>
 
         </section>
 
 
+        <!-- ARTICLE MODAL -->
+        <dialog id="articleDialog" class="prime-modal">
+            <div class="modal-topbar">
+                <span class="section-label">THE PRIME JOURNAL</span>
+                <button type="button" class="modal-close" data-close="articleDialog"
+                        aria-label="Close article">×</button>
+            </div>
 
-        <!-- ================= TRAINING PLATFORM (idea de Prime) =================
-             Rutinas + plan personalizado guardado en el navegador.
-             Lógica: js/blog.js  |  Estilos: css/blog.css "TRAINING PLATFORM" -->
+            <div class="article-modal-content">
+                <span class="modal-category" id="modalCategory">TRAINING</span>
+                <h2 id="modalTitle">Article title</h2>
+                <p class="modal-meta" id="modalMeta"></p>
+                <div class="modal-divider"></div>
+                <div id="modalBody" class="article-body"></div>
+                <button type="button" id="modalSaveBtn" class="training-primary-btn">
+                    SAVE ARTICLE ♡
+                </button>
+            </div>
+        </dialog>
 
+
+        <!-- TRAINING CENTER -->
         <section class="training-section" id="training">
-        <div id="trainingPlatform" class="training-platform">
 
-            <div class="training-platform-heading">
-                <div>
-                    <p class="subtitle">PRIME PERFORMANCE</p>
-                    <h2>BUILD YOUR<br><span>TRAINING PLAN.</span></h2>
-                    <p>Find a routine that fits your goals and your lifestyle.</p>
-                </div>
-            </div>
+            <div class="training-platform">
 
-            <!-- PLATFORM NAVIGATION -->
-
-            <div class="training-tabs">
-                <button type="button" class="training-tab active"
-                    data-view="routinesView">
-                    VIEW ROUTINES
-                </button>
-
-                <button type="button" class="training-tab"
-                    data-view="customizeView">
-                    CUSTOMIZE PLAN
-                </button>
-            </div>
-
-            <!-- ROUTINES VIEW -->
-
-            <div id="routinesView" class="training-view">
-
-                <div class="routine-intro">
-                    <p class="subtitle">CHOOSE YOUR ROUTINE</p>
-                    <h3>FIND YOUR PACE.</h3>
-                    <p>Explore four training plans designed for different fitness goals.</p>
-                </div>
-
-                <div class="routine-grid">
-
-                    <article class="routine-card">
-                        <span class="routine-level">BEGINNER</span>
-                        <h3>START STRONG</h3>
-                        <p>Build a consistent foundation and improve your stamina.</p>
-                        <div class="routine-time">
-                            <strong>20 MIN</strong>
-                            <span>PER SESSION</span>
-                        </div>
-                        <button type="button" class="routine-select"
-                            data-routine="start">
-                            VIEW ROUTINE ↗
-                        </button>
-                    </article>
-
-                    <article class="routine-card">
-                        <span class="routine-level">INTERMEDIATE</span>
-                        <h3>ENDURANCE BUILDER</h3>
-                        <p>Develop your endurance with balanced cardio intervals.</p>
-                        <div class="routine-time">
-                            <strong>30 MIN</strong>
-                            <span>PER SESSION</span>
-                        </div>
-                        <button type="button" class="routine-select"
-                            data-routine="endurance">
-                            VIEW ROUTINE ↗
-                        </button>
-                    </article>
-
-                    <article class="routine-card">
-                        <span class="routine-level">INTERMEDIATE</span>
-                        <h3>POWER & AGILITY</h3>
-                        <p>Work on coordination, movement and overall strength.</p>
-                        <div class="routine-time">
-                            <strong>35 MIN</strong>
-                            <span>PER SESSION</span>
-                        </div>
-                        <button type="button" class="routine-select"
-                            data-routine="power">
-                            VIEW ROUTINE ↗
-                        </button>
-                    </article>
-
-                    <article class="routine-card">
-                        <span class="routine-level">LOW IMPACT</span>
-                        <h3>ACTIVE BALANCE</h3>
-                        <p>A gentler plan focused on mobility and steady movement.</p>
-                        <div class="routine-time">
-                            <strong>25 MIN</strong>
-                            <span>PER SESSION</span>
-                        </div>
-                        <button type="button" class="routine-select"
-                            data-routine="balance">
-                            VIEW ROUTINE ↗
-                        </button>
-                    </article>
-
-                </div>
-
-                <!-- ROUTINE DETAILS -->
-
-                <div id="routineDetails" class="routine-details" hidden>
-                    <button type="button" id="closeRoutineDetails"
-                        class="details-back">
-                        ← BACK TO ROUTINES
-                    </button>
-
-                    <p class="subtitle">YOUR SELECTED ROUTINE</p>
-                    <h3 id="routineDetailTitle"></h3>
-                    <p id="routineDetailDescription"></p>
-
-                    <div class="routine-detail-meta">
-                        <span id="routineDetailTime"></span>
-                        <span id="routineDetailLevel"></span>
+                <div class="training-platform-heading">
+                    <div>
+                        <p class="subtitle">PRIME PERFORMANCE</p>
+                        <h2>BUILD YOUR<br><span>TRAINING PLAN.</span></h2>
+                        <p>
+                            Explore activity ideas and create a flexible plan
+                            based on your preferences.
+                        </p>
                     </div>
 
-                    <h4>YOUR TRAINING SESSION</h4>
-                    <div id="routineExerciseList"></div>
+                    <div class="training-heading-mark">P<span>.</span></div>
+                </div>
 
-                    <button type="button" id="useRoutineBtn"
-                        class="training-primary-btn">
-                        CUSTOMIZE THIS ROUTINE ↗
+                <div class="training-tabs">
+                    <button type="button" class="training-tab active"
+                            data-view="routinesView">
+                        EXPLORE ROUTINES
+                    </button>
+                    <button type="button" class="training-tab"
+                            data-view="customizeView">
+                        CREATE MY PLAN
+                    </button>
+                    <button type="button" class="training-tab"
+                            data-view="myPlanView">
+                        MY SAVED PLAN
                     </button>
                 </div>
 
-            </div>
 
-            <!-- CUSTOMIZE VIEW -->
+                <!-- ROUTINES -->
+                <div id="routinesView" class="training-view">
 
-            <div id="customizeView" class="training-view" hidden>
+                    <div class="routine-intro">
+                        <p class="subtitle">FIND YOUR STARTING POINT</p>
+                        <h3>MOVE AT YOUR OWN PACE.</h3>
+                        <p>
+                            Four activity ideas designed around different
+                            preferences and movement styles.
+                        </p>
+                    </div>
 
-                <div class="routine-intro">
-                    <p class="subtitle">MAKE IT YOURS</p>
-                    <h3>CUSTOMIZE YOUR TRAINING.</h3>
-                    <p>Adjust your plan according to your preferences and goals.</p>
+                    <div class="routine-grid">
+
+                        <article class="routine-card">
+                            <span class="routine-number">01</span>
+                            <span class="routine-level">BEGINNER FRIENDLY</span>
+                            <h3>START STRONG</h3>
+                            <p>Easy movement ideas to help you establish a comfortable activity habit.</p>
+                            <div class="routine-time">
+                                <strong>20 MIN</strong>
+                                <span>EXAMPLE SESSION</span>
+                            </div>
+                            <button class="routine-select" data-routine="start" type="button">
+                                EXPLORE ROUTINE ↗
+                            </button>
+                        </article>
+
+                        <article class="routine-card">
+                            <span class="routine-number">02</span>
+                            <span class="routine-level">CARDIO & MOVEMENT</span>
+                            <h3>ENDURANCE BUILDER</h3>
+                            <p>Balanced movement intervals with comfortable recovery periods.</p>
+                            <div class="routine-time">
+                                <strong>30 MIN</strong>
+                                <span>EXAMPLE SESSION</span>
+                            </div>
+                            <button class="routine-select" data-routine="endurance" type="button">
+                                EXPLORE ROUTINE ↗
+                            </button>
+                        </article>
+
+                        <article class="routine-card">
+                            <span class="routine-number">03</span>
+                            <span class="routine-level">COORDINATION</span>
+                            <h3>POWER & AGILITY</h3>
+                            <p>Controlled body movements, coordination and mobility activities.</p>
+                            <div class="routine-time">
+                                <strong>25 MIN</strong>
+                                <span>EXAMPLE SESSION</span>
+                            </div>
+                            <button class="routine-select" data-routine="power" type="button">
+                                EXPLORE ROUTINE ↗
+                            </button>
+                        </article>
+
+                        <article class="routine-card">
+                            <span class="routine-number">04</span>
+                            <span class="routine-level">LOW IMPACT</span>
+                            <h3>ACTIVE BALANCE</h3>
+                            <p>Gentle movement focused on balance, flexibility and mobility.</p>
+                            <div class="routine-time">
+                                <strong>20 MIN</strong>
+                                <span>EXAMPLE SESSION</span>
+                            </div>
+                            <button class="routine-select" data-routine="balance" type="button">
+                                EXPLORE ROUTINE ↗
+                            </button>
+                        </article>
+
+                    </div>
+
+                    <p class="training-disclaimer">
+                        These are general activity examples, not individualized
+                        medical or fitness prescriptions. Adapt movements to your
+                        comfort and take breaks when needed.
+                    </p>
+
                 </div>
 
-                <form id="customPlanForm">
 
-                    <div class="custom-form-grid">
-
-                        <!-- HEALTH STATUS -->
-
-                        <div class="custom-field">
-                            <label for="healthStatus">01. HEALTH STATUS</label>
-                            <select id="healthStatus" required>
-                                <option value="">Select an option</option>
-                                <option>No known limitations</option>
-                                <option>Prefer low-impact activities</option>
-                                <option>Need adapted activities</option>
-                                <option>Prefer not to say</option>
-                            </select>
-                            <small>Choose the option that best reflects your activity preferences.</small>
-                        </div>
-
-                        <!-- BUDGET -->
-
-                        <div class="custom-field">
-                            <label for="trainingBudget">02. BUDGET</label>
-                            <select id="trainingBudget" required>
-                                <option value="">Select your budget</option>
-                                <option value="Economy">Economy</option>
-                                <option value="Standard">Standard</option>
-                                <option value="Premium">Premium</option>
-                            </select>
-                            <small>Choose the budget that works best for you.</small>
-                        </div>
-
-                        <!-- SCHEDULE -->
-
-                        <div class="custom-field">
-                            <label>03. SCHEDULE & AVAILABILITY</label>
-
-                            <div class="schedule-options">
-                                <label><input type="checkbox" name="trainingDays" value="Monday"> Monday</label>
-                                <label><input type="checkbox" name="trainingDays" value="Tuesday"> Tuesday</label>
-                                <label><input type="checkbox" name="trainingDays" value="Wednesday"> Wednesday</label>
-                                <label><input type="checkbox" name="trainingDays" value="Thursday"> Thursday</label>
-                                <label><input type="checkbox" name="trainingDays" value="Friday"> Friday</label>
-                                <label><input type="checkbox" name="trainingDays" value="Saturday"> Saturday</label>
-                                <label><input type="checkbox" name="trainingDays" value="Sunday"> Sunday</label>
-                            </div>
-
-                            <label for="trainingTime" class="sub-label">
-                                Preferred time
-                            </label>
-                            <select id="trainingTime" required>
-                                <option value="">Choose a time</option>
-                                <option>Morning</option>
-                                <option>Afternoon</option>
-                                <option>Evening</option>
-                            </select>
-                        </div>
-
-                        <!-- GOALS -->
-
-                        <div class="custom-field">
-                            <label>04. YOUR GOALS</label>
-
-                            <div class="goal-options">
-                                <label><input type="checkbox" name="trainingGoals" value="Endurance"> Endurance</label>
-                                <label><input type="checkbox" name="trainingGoals" value="Strength"> Strength</label>
-                                <label><input type="checkbox" name="trainingGoals" value="Flexibility"> Flexibility</label>
-                                <label><input type="checkbox" name="trainingGoals" value="General fitness"> General fitness</label>
-                                <label><input type="checkbox" name="trainingGoals" value="Coordination"> Coordination</label>
-                            </div>
-                        </div>
-
+                <!-- ROUTINE DETAILS MODAL -->
+                <dialog id="routineDialog" class="prime-modal routine-modal">
+                    <div class="modal-topbar">
+                        <span class="section-label">PRIME PERFORMANCE</span>
+                        <button type="button" class="modal-close" data-close="routineDialog"
+                                aria-label="Close routine">×</button>
                     </div>
 
-                    <!-- NOTES -->
+                    <div class="routine-modal-content">
+                        <p class="subtitle">YOUR SELECTED ROUTINE</p>
+                        <h2 id="routineDetailTitle"></h2>
+                        <p id="routineDetailDescription"></p>
 
-                    <div class="custom-field notes-field">
-                        <label for="trainingNotes">05. NOTES</label>
-                        <textarea id="trainingNotes"
-                            placeholder="Tell us about your preferences or anything you would like to include..."></textarea>
+                        <div class="routine-detail-meta">
+                            <span id="routineDetailTime"></span>
+                            <span id="routineDetailLevel"></span>
+                        </div>
+
+                        <h3>SESSION OVERVIEW</h3>
+                        <div id="routineExerciseList"></div>
+
+                        <p class="training-disclaimer">
+                            Adjust the session to your comfort. Pause or stop
+                            if an activity causes discomfort.
+                        </p>
+
+                        <button type="button" id="useRoutineBtn"
+                                class="training-primary-btn">
+                            USE THIS ROUTINE ↗
+                        </button>
+                    </div>
+                </dialog>
+
+
+                <!-- CUSTOM PLAN -->
+                <div id="customizeView" class="training-view" hidden>
+
+                    <div class="routine-intro">
+                        <p class="subtitle">YOUR PREFERENCES</p>
+                        <h3>MAKE YOUR OWN PLAN.</h3>
+                        <p>
+                            Tell PRIME what activities and schedules you prefer.
+                            Your choices will be saved in this browser.
+                        </p>
                     </div>
 
-                    <div class="save-plan-area">
-                        <p>Your preferences will be saved in this browser.</p>
-                        <button type="submit" class="training-primary-btn">
-                            SAVE MY PLAN <span>↗</span>
+                    <form id="customPlanForm">
+
+                        <div class="custom-form-grid">
+
+                            <div class="custom-field">
+                                <label for="activityLevel">01. ACTIVITY EXPERIENCE</label>
+                                <select id="activityLevel" required>
+                                    <option value="">Select an option</option>
+                                    <option>New to regular activity</option>
+                                    <option>Some experience</option>
+                                    <option>Regularly active</option>
+                                    <option>Prefer not to say</option>
+                                </select>
+                                <small>Choose the option that best describes your experience.</small>
+                            </div>
+
+                            <div class="custom-field">
+                                <label for="activityPreference">02. PREFERRED ACTIVITY</label>
+                                <select id="activityPreference" required>
+                                    <option value="">Select an activity</option>
+                                    <option>Walking</option>
+                                    <option>Football</option>
+                                    <option>Basketball</option>
+                                    <option>Tennis</option>
+                                    <option>Padel</option>
+                                    <option>Swimming</option>
+                                    <option>Mobility and stretching</option>
+                                    <option>Other activities</option>
+                                </select>
+                                <small>Choose something you enjoy.</small>
+                            </div>
+
+                            <div class="custom-field">
+                                <label>03. DAYS AVAILABLE</label>
+                                <div class="schedule-options">
+                                    <label><input type="checkbox" name="trainingDays" value="Monday"> Monday</label>
+                                    <label><input type="checkbox" name="trainingDays" value="Tuesday"> Tuesday</label>
+                                    <label><input type="checkbox" name="trainingDays" value="Wednesday"> Wednesday</label>
+                                    <label><input type="checkbox" name="trainingDays" value="Thursday"> Thursday</label>
+                                    <label><input type="checkbox" name="trainingDays" value="Friday"> Friday</label>
+                                    <label><input type="checkbox" name="trainingDays" value="Saturday"> Saturday</label>
+                                    <label><input type="checkbox" name="trainingDays" value="Sunday"> Sunday</label>
+                                </div>
+                                <small>Select the days that fit your schedule.</small>
+                            </div>
+
+                            <div class="custom-field">
+                                <label>04. YOUR INTERESTS</label>
+                                <div class="goal-options">
+                                    <label><input type="checkbox" name="trainingGoals" value="Coordination"> Coordination</label>
+                                    <label><input type="checkbox" name="trainingGoals" value="Teamwork"> Teamwork</label>
+                                    <label><input type="checkbox" name="trainingGoals" value="Flexibility"> Flexibility</label>
+                                    <label><input type="checkbox" name="trainingGoals" value="Enjoyable movement"> Enjoyable movement</label>
+                                    <label><input type="checkbox" name="trainingGoals" value="Sports skills"> Sports skills</label>
+                                </div>
+                                <small>Select one or more interests.</small>
+                            </div>
+
+                            <div class="custom-field">
+                                <label for="trainingTime">05. PREFERRED TIME</label>
+                                <select id="trainingTime" required>
+                                    <option value="">Choose a time</option>
+                                    <option>Morning</option>
+                                    <option>Afternoon</option>
+                                    <option>Evening</option>
+                                    <option>Flexible</option>
+                                </select>
+                            </div>
+
+                            <div class="custom-field">
+                                <label for="trainingFrequency">06. PREFERRED FREQUENCY</label>
+                                <select id="trainingFrequency" required>
+                                    <option value="">Choose an option</option>
+                                    <option>Whenever my schedule allows</option>
+                                    <option>1–2 days per week</option>
+                                    <option>3–4 days per week</option>
+                                    <option>Flexible schedule</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="custom-field notes-field">
+                            <label for="trainingNotes">07. ADDITIONAL NOTES</label>
+                            <textarea id="trainingNotes"
+                                maxlength="500"
+                                placeholder="Write down your favorite activities or other preferences..."></textarea>
+                            <small><span id="notesCount">0</span>/500 characters</small>
+                        </div>
+
+                        <div class="save-plan-area">
+                            <p>Your preferences are stored locally in this browser.</p>
+                            <button type="submit" class="training-primary-btn">
+                                SAVE MY PLAN ↗
+                            </button>
+                        </div>
+
+                    </form>
+
+                    <div id="savedPlanMessage" class="saved-plan-message"
+                         role="status" hidden>
+                        <strong>✓ YOUR PLAN HAS BEEN SAVED!</strong>
+                        <p>Your preferences are ready to view.</p>
+                        <button type="button" id="viewSavedPlanBtn">
+                            VIEW MY PLAN ↗
                         </button>
                     </div>
 
-                </form>
+                </div>
 
-                <div id="savedPlanMessage" class="saved-plan-message" hidden>
-                    <strong>YOUR PLAN HAS BEEN SAVED!</strong>
-                    <p>Your training preferences are stored in this browser.</p>
+
+                <!-- MY PLAN -->
+                <div id="myPlanView" class="training-view" hidden>
+
+                    <div class="routine-intro">
+                        <p class="subtitle">YOUR PERSONAL SPACE</p>
+                        <h3>MY SAVED PLAN.</h3>
+                        <p>Review the preferences you have saved on this device.</p>
+                    </div>
+
+                    <div id="myPlanContent" class="my-plan-content">
+                        <div class="empty-plan">
+                            <span>＋</span>
+                            <h3>No saved plan yet.</h3>
+                            <p>Create your first plan to see your preferences here.</p>
+                            <button type="button" id="createFirstPlan"
+                                    class="training-primary-btn">
+                                CREATE MY PLAN
+                            </button>
+                        </div>
+                    </div>
+
                 </div>
 
             </div>
-
-        </div>
         </section>
 
-        <!-- ================= BLOG CTA ================= -->
 
+        <!-- BOTTOM CTA -->
         <section class="blog-cta">
-
             <div>
-                <span class="section-label">YOUR JOURNEY STARTS HERE</span>
-
-                <h2>
-                    Keep moving.
-                    <span>Keep growing.</span>
-                </h2>
-
+                <span class="section-label">YOUR NEXT MOVE STARTS HERE</span>
+                <h2>Keep moving.<br><span>Keep growing.</span></h2>
                 <p>
-                    Find courts, connect with athletes, and make your next move with Prime
+                    Explore sports spaces, connect with other athletes
+                    and discover your next opportunity with PRIME.
                 </p>
             </div>
 
             <a href="courts.html" class="blog-primary-button">
-                Find Your Court ↗
+                FIND YOUR COURT ↗
             </a>
-
         </section>
 
     </main>
 
 
-    <!-- ================= FOOTER ================= -->
-
+    <!-- FOOTER -->
     <footer class="site-footer">
-
         <div class="footer-content">
-
             <div class="footer-brand">
-                <a href="index.html" class="logo">PRIME<span></span></a>
+                <a href="index.html" class="logo">PRIME<span>.</span></a>
                 <p>Find your game. Find your people. Play more.</p>
             </div>
 
@@ -577,18 +616,20 @@
                 <a href="index.html">Home</a>
                 <a href="courts.html">Courts</a>
                 <a href="community.html">Community</a>
-                <a href="contact.html">Contact</a>
+                <a href="blog.html">Blog</a>
+                <a href="profile.html">Profile</a>
             </div>
-
         </div>
 
         <div class="footer-bottom">
-            <p>© 2026 Prime All rights reserved.</p>
+            <p>© 2026 PRIME. All rights reserved.</p>
+            <p>TRAIN SMARTER. PLAY BETTER.</p>
         </div>
-
     </footer>
+
 
     <script src="js/nav.js"></script>
     <script src="js/blog.js"></script>
+
 </body>
 </html>
