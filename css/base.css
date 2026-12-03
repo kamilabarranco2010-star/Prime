@@ -1273,3 +1273,160 @@ tr:hover td {
         padding: 20px;
     }
 }
+
+
+/* =====================================================
+   PRIME GLOBAL VISUAL SYSTEM — shared by every page
+   Reference: black canvas, condensed headings, orange pill CTAs
+===================================================== */
+
+:root {
+    --prime-black: #080808;
+    --prime-orange: #ff5a00;
+    --prime-orange-hover: #ff762b;
+    --prime-font-body: Arial, Helvetica, sans-serif;
+    --prime-font-display: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+}
+
+/* One typography system across all pages */
+html,
+body,
+body *,
+body *::before,
+body *::after {
+    font-family: var(--prime-font-body) !important;
+}
+
+body h1,
+body h2,
+body h3,
+body h4,
+body .logo,
+body .section-title,
+body .hero-title {
+    font-family: var(--prime-font-display) !important;
+    letter-spacing: .015em;
+}
+
+/* Solid black page canvas: remove orange glow / gradient backgrounds */
+html,
+body,
+body.home,
+body.home-page,
+body.blog-page,
+body.community-page,
+body.contact-page,
+body.courts-page,
+body.profile-page,
+body.scoreboard-page,
+body.signin-page,
+body.mapa-page {
+    background-color: #080808 !important;
+    background-image: none !important;
+    color: #fff;
+}
+
+body[class] main > section,
+body[class] main > header,
+body[class] .hero,
+body[class] .blog-hero,
+body[class] .community-hero,
+body[class] .contact-hero,
+body[class] .courts-hero,
+body[class] .profile-hero,
+body[class] .signin-hero,
+body[class] .impact-section,
+body[class] .mapa-encabezado {
+    background-color: #080808 !important;
+    background-image: none !important;
+}
+
+/* Remove decorative orange glow layers used by individual page heroes */
+body[class] .hero::before,
+body[class] .hero::after,
+body[class] .blog-hero::before,
+body[class] .blog-hero::after,
+body[class] .community-hero::before,
+body[class] .community-hero::after,
+body[class] .contact-hero::before,
+body[class] .contact-hero::after,
+body[class] .profile-hero::before,
+body[class] .profile-hero::after,
+body[class] .signin-hero::before,
+body[class] .signin-hero::after {
+    background-image: none !important;
+    box-shadow: none !important;
+}
+
+/* Shared PRIME pill button style */
+body[class] .btn,
+body[class] .button,
+body[class] [class*="primary-button"],
+body[class] [class*="submit"],
+body[class] [class*="cta"],
+body[class] .court-button,
+body[class] .community-button,
+body[class] .blog-primary-button,
+body[class] .blog-outline-button,
+body[class] .profile-view-link,
+body[class] .profile-hero-link,
+body[class] .signin-social,
+body[class] button:not(.mapa-panel-asa):not(.mapa-saltar),
+body[class] input[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 13px 26px;
+    border: 1px solid #ff5a00 !important;
+    border-radius: 999px !important;
+    background: #ff5a00 !important;
+    color: #fff !important;
+    font-family: var(--prime-font-body) !important;
+    font-size: .95rem;
+    font-weight: 900 !important;
+    letter-spacing: .02em;
+    text-decoration: none;
+    text-transform: uppercase;
+    box-shadow: none !important;
+    transition: background .2s ease, transform .2s ease, border-color .2s ease;
+}
+
+body[class] .btn:hover,
+body[class] .button:hover,
+body[class] [class*="primary-button"]:hover,
+body[class] [class*="submit"]:hover,
+body[class] [class*="cta"]:hover,
+body[class] .court-button:hover,
+body[class] .community-button:hover,
+body[class] .blog-primary-button:hover,
+body[class] .blog-outline-button:hover,
+body[class] .profile-view-link:hover,
+body[class] .profile-hero-link:hover,
+body[class] .signin-social:hover,
+body[class] button:not(.mapa-panel-asa):not(.mapa-saltar):hover,
+body[class] input[type="submit"]:hover {
+    background: #ff762b !important;
+    border-color: #ff762b !important;
+    color: #fff !important;
+    transform: translateY(-2px);
+    box-shadow: none !important;
+}
+
+/* Secondary / utility controls keep the same pill silhouette */
+body[class] .btn-secondary {
+    border-color: #ff5a00 !important;
+    background: #ff5a00 !important;
+    color: #fff !important;
+}
+
+/* Keep cards and content panels readable on the black canvas */
+body[class] .card,
+body[class] .court-card,
+body[class] .profile-card,
+body[class] .matches-card,
+body[class] .signin-card {
+    background-color: #171717;
+    color: #fff;
+}
