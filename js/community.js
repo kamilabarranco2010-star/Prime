@@ -125,3 +125,32 @@
         teamResult.hidden = true;
     });
 })();
+
+
+    /* ---------- PRIME SCROLL REVEALS ---------- */
+    const revealItems = document.querySelectorAll(
+        ".community-section-heading, .community-group-card, .community-tool-card, .community-cta, .community-note"
+    );
+
+    revealItems.forEach(function (item) {
+        item.classList.add("reveal-on-scroll");
+    });
+
+    if ("IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver(function (entries, observer) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealItems.forEach(function (item) {
+            revealObserver.observe(item);
+        });
+    } else {
+        revealItems.forEach(function (item) {
+            item.classList.add("is-visible");
+        });
+    }
