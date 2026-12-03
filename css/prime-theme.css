@@ -461,3 +461,13 @@ html body.scoreboard-page .impact-section .impact-heading h1 span {
 html body.scoreboard-page .impact-section .impact-heading h1 span {
   display: inline !important;
 }
+
+
+/* SCOREBOARD title colors: first line white, second line PRIME orange */
+html body.scoreboard-page .impact-section .impact-heading h1 {
+  color: #ffffff !important;
+}
+html body.scoreboard-page .impact-section .impact-heading h1 span {
+  color: #ff6600 !important;
+  -webkit-text-fill-color: #ff6600 !important;
+}
