@@ -101,3 +101,38 @@ body a.court-action:hover, body button.court-action:hover {
 body .socials a {
   font-family: var(--prime-body-font) !important;
 }
+
+
+/* Training routine cards: neutral charcoal surface, no orange glow */
+body .routine-card {
+  background: #141414 !important;
+}
+
+/* Card-level actions are intentionally compact; not hero-sized CTAs */
+body .routine-card .routine-select,
+body .filter-btn,
+body .training-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  max-width: 100%;
+  min-height: 34px;
+  padding: 8px 15px !important;
+  border: 1px solid var(--prime-orange) !important;
+  border-radius: 999px !important;
+  background: var(--prime-orange) !important;
+  color: #fff !important;
+  font-family: var(--prime-body-font) !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: .035em;
+  line-height: 1.2;
+  box-shadow: none !important;
+}
+body .routine-card .routine-select:hover,
+body .filter-btn:hover,
+body .training-primary-btn:hover {
+  background: var(--prime-orange-hover) !important;
+  border-color: var(--prime-orange-hover) !important;
+}
