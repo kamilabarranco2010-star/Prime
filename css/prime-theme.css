@@ -1,0 +1,138 @@
+/* PRIME shared visual system — loaded after each page stylesheet */
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --prime-black: #080808;
+  --prime-orange: #ff5a00;
+  --prime-orange-hover: #ff762b;
+  --prime-heading-font: 'Anton', Impact, sans-serif;
+  --prime-body-font: 'Inter', Arial, sans-serif;
+}
+
+/* Two consistent typefaces: display headings + readable body text */
+html, body {
+  background: var(--prime-black) !important;
+  color: #f5f5f5;
+  font-family: var(--prime-body-font) !important;
+}
+body, body p, body li, body label, body input, body textarea, body select,
+body small, body span:not(.brand-accent), body a, body button {
+  font-family: var(--prime-body-font) !important;
+}
+body h1, body h2, body h3, body h4, body h5, body h6,
+body .section-title, body .hero-title, body .impact-heading,
+body .impact-heading h1, body .testimonials-heading h3 {
+  font-family: var(--prime-heading-font) !important;
+  font-weight: 400;
+  letter-spacing: .015em;
+  text-transform: uppercase;
+}
+
+/* One consistent PRIME wordmark treatment wherever the text logo appears */
+body .logo, body .nav-logo, body .navbar-brand, body .brand-name,
+body .footer-brand h2, body .footer-logo {
+  font-family: var(--prime-heading-font) !important;
+  font-weight: 400 !important;
+  letter-spacing: .09em !important;
+  text-transform: uppercase;
+}
+
+/* Solid black canvas and clean hero panels; keep actual photographic backgrounds intact */
+body,
+body.home, body.blog-page, body.community-page, body.contact-page,
+body.courts-page, body.profile-page, body.scoreboard-page,
+body.signin-page, body.mapa-page {
+  background-color: var(--prime-black) !important;
+}
+body .blog-hero, body .community-hero, body .contact-hero,
+body .courts-hero, body .profile-hero, body .signin-hero,
+body .impact-section, body .mapa-encabezado {
+  background-color: var(--prime-black) !important;
+  background-image: none !important;
+}
+/* CTA panels should not become giant orange blobs */
+body .blog-cta, body .community-cta, body .contact-bottom-cta,
+body .contact-page .contact-cta, body .profile-bottom-cta {
+  background-color: var(--prime-black) !important;
+  background-image: none !important;
+  color: #f5f5f5;
+}
+
+/* Compact pill buttons ONLY for controls that are explicitly small/action-style.
+   Large hero and section CTAs retain their page-specific shape and sizing. */
+body a.community-tool-button,
+body a.btn-small, body button.btn-small,
+body a.button-small, body button.button-small,
+body a.card-action, body button.card-action,
+body a.routine-action, body button.routine-action,
+body a.court-action, body button.court-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 8px 16px !important;
+  border: 1px solid var(--prime-orange) !important;
+  border-radius: 999px !important;
+  background: var(--prime-orange) !important;
+  color: #fff !important;
+  font-family: var(--prime-body-font) !important;
+  font-size: 12px !important;
+  line-height: 1.2;
+  font-weight: 800 !important;
+  letter-spacing: .035em;
+  text-decoration: none;
+  text-transform: uppercase;
+  box-shadow: none !important;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+body a.community-tool-button:hover,
+body a.btn-small:hover, body button.btn-small:hover,
+body a.button-small:hover, body button.button-small:hover,
+body a.card-action:hover, body button.card-action:hover,
+body a.routine-action:hover, body button.routine-action:hover,
+body a.court-action:hover, body button.court-action:hover {
+  background: var(--prime-orange-hover) !important;
+  border-color: var(--prime-orange-hover) !important;
+  transform: translateY(-1px);
+}
+
+/* Small icon links stay small and never inherit the CTA treatment */
+body .socials a {
+  font-family: var(--prime-body-font) !important;
+}
+
+
+/* Training routine cards: neutral charcoal surface, no orange glow */
+body .routine-card {
+  background: #141414 !important;
+}
+
+/* Card-level actions are intentionally compact; not hero-sized CTAs */
+body .routine-card .routine-select,
+body .filter-btn,
+body .training-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  max-width: 100%;
+  min-height: 34px;
+  padding: 8px 15px !important;
+  border: 1px solid var(--prime-orange) !important;
+  border-radius: 999px !important;
+  background: var(--prime-orange) !important;
+  color: #fff !important;
+  font-family: var(--prime-body-font) !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: .035em;
+  line-height: 1.2;
+  box-shadow: none !important;
+}
+body .routine-card .routine-select:hover,
+body .filter-btn:hover,
+body .training-primary-btn:hover {
+  background: var(--prime-orange-hover) !important;
+  border-color: var(--prime-orange-hover) !important;
+}
