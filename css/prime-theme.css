@@ -250,3 +250,55 @@ body .profile-player-card {
   background-color: var(--prime-black) !important;
   background-image: none !important;
 }
+
+
+/* =========================================================
+   PRIME HEADLINE STANDARD — exact display face from COURTS
+   All page titles share Anton with the Courts headline styling.
+========================================================= */
+body h1,
+body h2,
+body h3,
+body h4,
+body h5,
+body h6,
+body .hero-title,
+body .section-title,
+body .impact-heading,
+body .impact-heading h1,
+body .blog-hero h1,
+body .community-hero h1,
+body .contact-hero h1,
+body .profile-hero h1,
+body .signin-hero-content h1,
+body .mapa-encabezado h1,
+body .courts-hero h1 {
+  font-family: "Anton", Impact, sans-serif !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.015em !important;
+  text-transform: uppercase !important;
+}
+
+/* Keep the Courts title's compact, strong line rhythm across hero headings */
+body .hero-title,
+body .impact-heading,
+body .blog-hero h1,
+body .community-hero h1,
+body .contact-hero h1,
+body .profile-hero h1,
+body .signin-hero-content h1,
+body .mapa-encabezado h1,
+body .courts-hero h1 {
+  line-height: .92 !important;
+}
+
+/* Inline title accents inherit the same font rather than introducing a new face */
+body h1 span,
+body h2 span,
+body h3 span,
+body .hero-title span,
+body .section-title span {
+  font-family: inherit !important;
+  font-weight: inherit !important;
+}
