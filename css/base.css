@@ -1430,3 +1430,20 @@ body[class] .signin-card {
     background-color: #171717;
     color: #fff;
 }
+
+
+/* Final global overrides: headings use the same condensed display face everywhere */
+body[class] h1,
+body[class] h2,
+body[class] h3,
+body[class] h4,
+body[class] .logo {
+    font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif !important;
+}
+
+/* Any page-level section/header must stay on the clean black canvas */
+body[class] main section,
+body[class] main header {
+    background-color: #080808 !important;
+    background-image: none !important;
+}
