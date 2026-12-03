@@ -1131,3 +1131,112 @@ body.home .footer-bottom p {
         will-change: auto !important;
     }
 }
+
+
+/* =========================================================
+   PRIME — DIRECTIONAL ENTRANCES
+   Alternating left/right reveals for the lower sections.
+   Hero also gets a subtle entrance on initial page load.
+========================================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Remove the previous vertical-only reveal direction. */
+    body.home .home-section-content > * {
+        clip-path: none;
+        transition:
+            opacity .8s cubic-bezier(.19,1,.22,1),
+            transform .95s cubic-bezier(.19,1,.22,1);
+    }
+
+    /* Courts enters from the left. */
+    body.home .home-feature .home-section-content > * {
+        opacity: 0;
+        transform: translate3d(-76px, 0, 0);
+    }
+
+    /* Community enters from the right. */
+    body.home .home-community .home-section-content > * {
+        opacity: 0;
+        transform: translate3d(76px, 0, 0);
+    }
+
+    /* Blog enters from the left, with a slightly softer distance. */
+    body.home .home-blog .home-section-content > * {
+        opacity: 0;
+        transform: translate3d(-58px, 0, 0);
+    }
+
+    /* Profile enters from the right. */
+    body.home .home-profile .home-section-content > * {
+        opacity: 0;
+        transform: translate3d(58px, 0, 0);
+    }
+
+    body.home .home-section-content > .hero-label {
+        transition-delay: .04s;
+    }
+
+    body.home .home-section-content > h2 {
+        transition-delay: .14s;
+    }
+
+    body.home .home-section-content > p {
+        transition-delay: .25s;
+    }
+
+    body.home .home-section-content > .btn {
+        transition-delay: .36s;
+    }
+
+    body.home .home-section-content.is-visible > * {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+
+    /* First impression when the visitor opens PRIME. */
+    body.home .slide-text.hero.active .hero-content > * {
+        opacity: 0;
+        animation: primeHeroEntrance .9s cubic-bezier(.19,1,.22,1) forwards;
+    }
+
+    body.home .slide-text.hero.active .hero-content > :nth-child(1) {
+        animation-delay: .12s;
+    }
+
+    body.home .slide-text.hero.active .hero-content > :nth-child(2) {
+        animation-delay: .25s;
+    }
+
+    body.home .slide-text.hero.active .hero-content > :nth-child(3) {
+        animation-delay: .39s;
+    }
+
+    body.home .slide-text.hero.active .hero-content > :nth-child(4) {
+        animation-delay: .52s;
+    }
+
+    @keyframes primeHeroEntrance {
+        from {
+            opacity: 0;
+            transform: translate3d(0, 30px, 0);
+        }
+        to {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.home .home-section-content > * {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+    }
+
+    body.home .slide-text.hero.active .hero-content > * {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+    }
+}
