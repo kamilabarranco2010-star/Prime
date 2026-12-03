@@ -348,3 +348,42 @@ html body .hero-title,
 html body .impact-heading h1 {
   line-height: .9 !important;
 }
+
+
+/* =========================================================
+   PRIME — ONE DISPLAY STYLE FOR THE BIG INTRO HEADLINES
+   Targets only the oversized first headline/hero area on each page.
+   Keeps each page's layout and responsive font size intact.
+========================================================= */
+html body .hero-content h1,
+html body .hero-carousel .slide-text .hero-content h1,
+html body .blog-hero h1,
+html body .community-hero h1,
+html body .contact-hero h1,
+html body .courts-hero h1,
+html body .profile-hero h1,
+html body .impact-heading h1,
+html body .signin-hero-content h1,
+html body .mapa-encabezado h1 {
+  font-family: "Anton", Impact, "Arial Narrow", sans-serif !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-stretch: condensed !important;
+  letter-spacing: -0.025em !important;
+  text-transform: uppercase !important;
+  line-height: 0.9 !important;
+}
+
+html body .hero-content h1 span,
+html body .blog-hero h1 span,
+html body .community-hero h1 span,
+html body .contact-hero h1 span,
+html body .courts-hero h1 span,
+html body .profile-hero h1 span,
+html body .impact-heading h1 span,
+html body .signin-hero-content h1 span,
+html body .mapa-encabezado h1 span {
+  font-family: inherit !important;
+  font-weight: inherit !important;
+  letter-spacing: inherit !important;
+}
