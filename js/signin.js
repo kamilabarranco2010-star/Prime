@@ -107,83 +107,13 @@
       say(socialStatus, "Redirecting to " + button.dataset.provider + "…");
       const { error } = await client.auth.signInWithOAuth({
         provider,
-        options: { redirectTo: new URL("signin.html?prime_google=success", window.location.href).href }
+        options: { redirectTo: new URL("index.html?prime_google=success", window.location.href).href }
       });
       if (error) say(socialStatus, error.message, true);
     });
   });
 
-  const showPrimeWelcome = () => {
-    if (document.getElementById("primeWelcomeOverlay")) return;
-
-    const style = document.createElement("style");
-    style.textContent = `
-      #primeWelcomeOverlay {
-        position: fixed; inset: 0; z-index: 99999; display: grid; place-items: center;
-        padding: 24px; background: rgba(0,0,0,.94); backdrop-filter: blur(9px);
-        animation: primeWelcomeFade .35s ease both;
-      }
-      #primeWelcomeOverlay .prime-welcome-card {
-        width: min(560px, 100%); padding: 52px 28px; text-align: center;
-        background: #080808; border: 1px solid #ff5a00; border-radius: 14px;
-        box-shadow: 0 24px 90px rgba(0,0,0,.55);
-        animation: primeWelcomePop .65s cubic-bezier(.2,1.4,.4,1) both;
-      }
-      #primeWelcomeOverlay .prime-welcome-mark {
-        width: 54px; height: 54px; margin: 0 auto 22px; display: grid; place-items: center;
-        border-radius: 50%; color: #080808; background: #ff5a00; font-size: 28px; font-weight: 900;
-      }
-      #primeWelcomeOverlay .prime-welcome-kicker {
-        margin: 0 0 13px; color: #ff8a4a; font: 700 10px/1.5 'Space Mono', monospace;
-        letter-spacing: 2px;
-      }
-      #primeWelcomeOverlay h2 {
-        margin: 0; color: #fff; font: 900 clamp(38px,8vw,66px)/.95 Anton, Impact, sans-serif;
-      }
-      #primeWelcomeOverlay h2 span { display: block; margin-top: 8px; color: #ff5a00; }
-      #primeWelcomeOverlay .prime-welcome-copy {
-        margin: 22px 0 0; color: #b8b8b8; font: 400 13px/1.8 Inter, Arial, sans-serif;
-      }
-      #primeWelcomeOverlay .prime-welcome-loading {
-        width: 100px; height: 3px; margin: 28px auto 0; overflow: hidden; background: #292929;
-      }
-      #primeWelcomeOverlay .prime-welcome-loading::after {
-        content: ''; display: block; width: 45%; height: 100%; background: #ff5a00;
-        animation: primeWelcomeLoad 2.5s ease-in-out forwards;
-      }
-      @keyframes primeWelcomeFade { from { opacity: 0 } to { opacity: 1 } }
-      @keyframes primeWelcomePop { from { opacity: 0; transform: translateY(24px) scale(.94) } to { opacity: 1; transform: translateY(0) scale(1) } }
-      @keyframes primeWelcomeLoad { from { transform: translateX(-110%) } to { transform: translateX(230%) } }
-      @media (prefers-reduced-motion: reduce) {
-        #primeWelcomeOverlay, #primeWelcomeOverlay .prime-welcome-card,
-        #primeWelcomeOverlay .prime-welcome-loading::after { animation: none; }
-      }`;
-    document.head.appendChild(style);
-
-    const overlay = document.createElement("div");
-    overlay.id = "primeWelcomeOverlay";
-    overlay.setAttribute("role", "status");
-    overlay.setAttribute("aria-live", "polite");
-    overlay.innerHTML = `
-      <div class="prime-welcome-card">
-        <div class="prime-welcome-mark">✓</div>
-        <p class="prime-welcome-kicker">GOOGLE SIGN-IN SUCCESSFUL</p>
-        <h2>CONGRATULATIONS!<span>YOU ARE PRIME.</span></h2>
-        <p class="prime-welcome-copy">Welcome to the game. Your journey starts now.</p>
-        <div class="prime-welcome-loading"></div>
-      </div>`;
-    document.body.appendChild(overlay);
-    window.setTimeout(() => { window.location.href = "index.html"; }, 2800);
-  };
-
-  const googleCallback = new URLSearchParams(window.location.search).get("prime_google") === "success";
-
   client?.auth.onAuthStateChange((event, session) => {
-    if (event === "SIGNED_IN" && session && googleCallback) {
-      window.history.replaceState({}, document.title, window.location.pathname);
-      showPrimeWelcome();
-    }
-
     if (event === "PASSWORD_RECOVERY") {
       const nextPassword = window.prompt("Enter your new password (at least 8 characters):");
       if (!nextPassword) return;
