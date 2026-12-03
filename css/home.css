@@ -449,3 +449,280 @@
         transition: none;
     }
 }
+
+/* =========================================================
+   PRIME HOME — LOWER SECTIONS REDESIGN
+   Editorial sports photography, spacious layouts and depth.
+   Keeps the existing HTML, copy, links and carousel intact.
+========================================================= */
+
+.home-stats {
+    position: relative;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 42px 8%;
+    background: #080808;
+    border-top: 1px solid #202020;
+    border-bottom: 1px solid #202020;
+}
+
+.home-stat {
+    position: relative;
+    display: flex;
+    min-height: 128px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 24px;
+}
+
+.home-stat strong {
+    font-family: "Anton", sans-serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 1px;
+    transition: transform .35s ease, color .35s ease;
+}
+
+.home-stat:hover strong {
+    color: #ff762b;
+    transform: translateY(-5px);
+}
+
+.home-stat span {
+    margin-top: 12px;
+    color: #aaa;
+    font-size: .78rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.home-stat + .home-stat {
+    border-left: 1px solid #292929;
+}
+
+/* Shared full-width feature panels */
+.home-feature,
+.home-community,
+.home-blog,
+.home-profile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 590px;
+    padding: 100px 8%;
+    overflow: hidden;
+    isolation: isolate;
+    background-color: #090909;
+    background-size: cover;
+    background-position: center;
+    border-bottom: 1px solid #202020;
+}
+
+.home-feature::before,
+.home-community::before,
+.home-blog::before,
+.home-profile::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(90deg,
+        rgba(0,0,0,.96) 0%,
+        rgba(0,0,0,.86) 36%,
+        rgba(0,0,0,.42) 68%,
+        rgba(0,0,0,.20) 100%);
+    transition: opacity .45s ease;
+}
+
+.home-feature::after,
+.home-community::after,
+.home-blog::after,
+.home-profile::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(0,0,0,.72), transparent 42%);
+    pointer-events: none;
+}
+
+.home-feature {
+    background-image: url("../imagenes/Imagen.6.jpeg");
+    background-position: center 42%;
+}
+
+.home-community {
+    justify-content: flex-end;
+    background-image: url("../imagenes/Image.7.jpeg");
+    background-position: center 45%;
+}
+
+.home-community::before {
+    background: linear-gradient(270deg,
+        rgba(0,0,0,.96) 0%,
+        rgba(0,0,0,.86) 36%,
+        rgba(0,0,0,.42) 68%,
+        rgba(0,0,0,.20) 100%);
+}
+
+.home-blog {
+    background-image: url("../imagenes/Imagen.8.jpeg");
+    background-position: center 40%;
+}
+
+.home-profile {
+    justify-content: flex-end;
+    background-image: url("../imagenes/Imagen.5.jpeg");
+    background-position: center 50%;
+}
+
+.home-profile::before {
+    background: linear-gradient(270deg,
+        rgba(0,0,0,.97) 0%,
+        rgba(0,0,0,.88) 38%,
+        rgba(0,0,0,.48) 70%,
+        rgba(0,0,0,.18) 100%);
+}
+
+.home-section-content {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 610px);
+    padding: 12px 0;
+}
+
+.home-section-content .hero-label {
+    margin-bottom: 22px;
+    font-family: "Space Mono", monospace;
+    font-size: .72rem;
+    letter-spacing: .24em;
+}
+
+.home-section-content h2 {
+    max-width: 620px;
+    margin: 0 0 20px;
+    color: #fff;
+    font-family: "Anton", sans-serif;
+    font-size: clamp(3.4rem, 6.6vw, 6.2rem);
+    font-weight: 400;
+    line-height: .94;
+    letter-spacing: -.015em;
+    text-transform: uppercase;
+}
+
+.home-section-content p {
+    max-width: 440px;
+    margin: 0;
+    color: #d0d0d0;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.home-section-content .btn {
+    min-height: 50px;
+    margin-top: 32px;
+    padding: 15px 29px;
+    border-radius: 3px;
+    background: #ff5a00;
+    border-color: #ff5a00;
+    font-size: .78rem;
+    letter-spacing: .06em;
+    transition: transform .3s ease, background .3s ease, box-shadow .3s ease;
+}
+
+.home-section-content .btn:hover {
+    transform: translateY(-4px);
+    background: #ff762b;
+    box-shadow: 0 12px 32px rgba(255,90,0,.25);
+}
+
+/* Fine orange accent line for a more intentional editorial layout */
+.home-section-content::before {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 3px;
+    margin-bottom: 25px;
+    background: #ff5a00;
+}
+
+@media (max-width: 900px) {
+    .home-feature,
+    .home-community,
+    .home-blog,
+    .home-profile {
+        min-height: 530px;
+        padding: 85px 7%;
+    }
+
+    .home-section-content h2 {
+        font-size: clamp(3rem, 8vw, 5rem);
+    }
+}
+
+@media (max-width: 700px) {
+    .home-stats {
+        padding: 22px 3%;
+    }
+
+    .home-stat {
+        min-height: 100px;
+        padding: 12px 6px;
+    }
+
+    .home-stat strong {
+        font-size: clamp(1.8rem, 7vw, 2.6rem);
+    }
+
+    .home-stat span {
+        margin-top: 8px;
+        font-size: .58rem;
+        letter-spacing: .04em;
+        text-align: center;
+    }
+
+    .home-feature,
+    .home-community,
+    .home-blog,
+    .home-profile {
+        min-height: 500px;
+        justify-content: flex-start;
+        padding: 75px 7%;
+        background-position: center;
+    }
+
+    .home-feature::before,
+    .home-community::before,
+    .home-blog::before,
+    .home-profile::before {
+        background: linear-gradient(90deg,
+            rgba(0,0,0,.94) 0%,
+            rgba(0,0,0,.78) 58%,
+            rgba(0,0,0,.48) 100%);
+    }
+
+    .home-section-content {
+        width: 100%;
+    }
+
+    .home-section-content h2 {
+        font-size: clamp(2.8rem, 12vw, 4.2rem);
+    }
+
+    .home-section-content p {
+        max-width: 340px;
+        font-size: .92rem;
+    }
+
+    .home-section-content .btn {
+        margin-top: 26px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-stat strong,
+    .home-section-content .btn {
+        transition: none;
+    }
+}
