@@ -3,14 +3,6 @@
    Sección Impact de Prime: estadísticas + testimonios
 ======================================================= */
 
-.impact-section { padding: 100px 60px; }
-
-.impact-section h1 {
-    font-size: 55px;
-    font-weight: 900;
-    text-transform: uppercase;
-}
-
 .impact-section {
     background: #ffffff;
     padding: 110px 7%;
@@ -22,9 +14,11 @@
     margin: auto;
 }
 
+/* ---------- Encabezado ---------- */
 .impact-heading {
-    margin-bottom: 55px;
+    margin: 0 auto 55px 0;
     max-width: 750px;
+    text-align: left;
 }
 
 .impact-section .subtitle {
@@ -40,7 +34,9 @@
     font-size: clamp(40px, 5vw, 65px);
     line-height: 1.05;
     font-weight: 900;
-    margin-bottom: 20px;
+    text-transform: uppercase;
+    text-align: left;
+    margin: 0 0 20px;
 }
 
 .impact-section .impact-heading h1 span {
@@ -52,20 +48,24 @@
     font-size: 16px;
     line-height: 1.7;
     max-width: 500px;
+    margin: 0 auto 0 0;
 }
 
+/* ---------- Estadísticas ---------- */
 .impact-stats-card {
+    width: 100%;
+    min-height: 220px;
     background: #080808;
     border: 1px solid #252525;
-    border-radius: 8px;
-    padding: 45px 35px;
+    border-radius: 16px;
+    padding: 38px 45px;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
 }
 
 .impact-section .stat {
-    padding: 10px 25px;
+    padding: 12px 28px;
     border-right: 1px solid #333;
     transition: 0.3s ease;
 }
@@ -88,7 +88,7 @@
 
 .impact-section .stat h3 {
     color: #ff6600;
-    font-size: clamp(38px, 4vw, 55px);
+    font-size: clamp(42px, 4vw, 58px);
     font-weight: 900;
     margin: 22px 0 8px;
     transition: 0.3s ease;
@@ -100,17 +100,18 @@
     margin: 0;
 }
 
+/* ---------- Testimonios ---------- */
 .impact-testimonials {
-    margin-top: 85px;
+    margin-top: 65px;
 }
 
 .testimonials-heading {
-    margin-bottom: 30px;
+    margin-bottom: 22px;
 }
 
 .testimonials-heading h3 {
     color: #111;
-    font-size: 32px;
+    font-size: 25px;
     font-weight: 900;
     margin-top: 8px;
 }
@@ -118,14 +119,14 @@
 .testimonial-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
+    gap: 18px;
 }
 
 .testimonial {
-    background: #f7f7f7;
+    background: #fafafa;
     border: 1px solid #e8e8e8;
-    border-radius: 6px;
-    padding: 30px;
+    border-radius: 10px;
+    padding: 22px;
     position: relative;
     transition: 0.3s ease;
 }
@@ -137,124 +138,13 @@
 
 .quote-mark {
     color: #ff6600;
-    font-size: 55px;
+    font-size: 38px;
     font-weight: 900;
     line-height: 1;
 }
 
 .testimonial > p {
     color: #555;
-    font-size: 14px;
-    line-height: 1.8;
-    min-height: 100px;
-    margin: 15px 0 25px;
-}
-
-.testimonial-author {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    border-top: 1px solid #ddd;
-    padding-top: 18px;
-}
-
-.testimonial-author strong {
-    color: #111;
-    font-size: 14px;
-}
-
-.testimonial-author span {
-    color: #888;
-    font-size: 12px;
-}
-
-@media (max-width: 900px) {
-.impact-stats-card {
-        grid-template-columns: repeat(2, 1fr);
-        row-gap: 30px;
-    }
-
-.impact-section .stat:nth-child(2) {
-        border-right: none;
-    }
-
-.testimonial-grid {
-        grid-template-columns: 1fr;
-    }
-
-}
-
-@media (max-width: 550px) {
-.impact-section {
-        padding: 75px 22px;
-    }
-
-.impact-stats-card {
-        padding: 25px 15px;
-    }
-
-.impact-section .stat {
-        padding: 15px;
-    }
-
-.testimonials-heading h3 {
-        font-size: 26px;
-    }
-
-}
-
-.impact-heading {
-    margin-left: auto;
-    text-align: left;
-    max-width: 750px;
-}
-
-.impact-description {
-    margin-left: auto;
-}
-
-.impact-stats-card {
-    width: 100%;
-    min-height: 220px;
-    border-radius: 16px;
-    padding: 38px 45px;
-}
-
-.impact-section .stat {
-    padding: 12px 28px;
-}
-
-.impact-section .stat h3 {
-    font-size: clamp(42px, 4vw, 58px);
-}
-
-.impact-testimonials {
-    margin-top: 65px;
-}
-
-.testimonials-heading {
-    margin-bottom: 22px;
-}
-
-.testimonials-heading h3 {
-    font-size: 25px;
-}
-
-.testimonial-grid {
-    gap: 18px;
-}
-
-.testimonial {
-    padding: 22px;
-    border-radius: 10px;
-    background: #fafafa;
-}
-
-.quote-mark {
-    font-size: 38px;
-}
-
-.testimonial > p {
     font-size: 12px;
     line-height: 1.7;
     min-height: 75px;
@@ -262,59 +152,168 @@
 }
 
 .testimonial-author {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    border-top: 1px solid #ddd;
     padding-top: 12px;
 }
 
 .testimonial-author strong {
+    color: #111;
     font-size: 12px;
 }
 
 .testimonial-author span {
+    color: #888;
     font-size: 11px;
 }
 
-@media (max-width: 550px) {
-.impact-heading {
-        text-align: left;
-        margin-left: 0;
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    .impact-stats-card {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 30px;
     }
 
-.impact-description {
-        margin-left: 0;
+    .impact-section .stat:nth-child(2) {
+        border-right: none;
     }
 
-}
-
-.impact-heading {
-    margin-left: 0;
-    margin-right: auto;
-    text-align: left;
-}
-
-.impact-description {
-    margin-left: 0;
-    margin-right: auto;
-}
-
-.impact-section .impact-heading h1 {
-    text-align: left;
-    margin-left: 0;
+    .testimonial-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width: 768px) {
-.impact-section { padding: 70px 18px; }
+    .impact-section {
+        padding: 70px 18px;
+    }
 
-.impact-section .impact-heading h1 { font-size: 38px; }
+    .impact-section .impact-heading h1 {
+        font-size: 38px;
+    }
 
-.impact-section .impact-stats-card { grid-template-columns: repeat(2, 1fr); }
+    .impact-section .stat {
+        padding: 12px 18px;
+        border-right: none;
+    }
+}
 
-.impact-section .stat { padding: 12px 18px; border-right: none; }
-
+@media (max-width: 550px) {
+    .impact-stats-card {
+        padding: 25px 15px;
+    }
 }
 
 @media (max-width: 480px) {
-.impact-section .impact-heading h1 { font-size: 32px; }
+    .impact-section .impact-heading h1 {
+        font-size: 32px;
+    }
 
-.impact-section .stat h3 { font-size: 34px; }
+    .impact-section .stat h3 {
+        font-size: 34px;
+    }
+}
+/* ===== FOOTER ===== */
+body footer {
+  background: #0a0a0a;
+  border-top: 1px solid #1c1c1c;
+  padding: 48px max(24px, calc((100% - 1100px) / 2)) 24px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+  color: #8a8a8a;
+  text-align: left;
+}
 
+/* Marca */
+body .footer-brand h2 {
+  margin: 0 0 14px;
+  font-family: "Arial Black", Impact, sans-serif;
+  font-size: 28px;
+  letter-spacing: 1px;
+  color: #fff;
+}
+body .footer-brand h2 span::after {
+  content: ".";
+  color: #ff5a00;
+}
+body .footer-brand p {
+  max-width: 240px;
+  margin: 0 0 22px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #8a8a8a;
+}
+
+/* Redes */
+body .socials {
+  display: flex;
+  gap: 10px;
+}
+body .socials a {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #2a2a2a;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+body .socials a:hover {
+  border-color: #ff5a00;
+  color: #ff5a00;
+}
+
+/* Columnas de enlaces */
+body .footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+body .footer-links h3 {
+  margin: 0 0 8px;
+  font-family: "Arial Black", Impact, sans-serif;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #fff;
+}
+body .footer-links a {
+  font-size: 13px;
+  color: #8a8a8a;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+body .footer-links a:hover {
+  color: #fff;
+}
+
+/* Parte inferior */
+body .footer-bottom {
+  grid-column: 1 / -1;
+  border-top: 1px solid #1c1c1c;
+  padding-top: 20px;
+}
+body .footer-bottom p {
+  margin: 0;
+  font-size: 12px;
+  color: #5f5f5f;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  body footer {
+    grid-template-columns: 1fr 1fr;
+  }
+  body .footer-brand {
+    grid-column: 1 / -1;
+  }
 }

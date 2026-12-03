@@ -192,3 +192,105 @@
         transition: none;
     }
 }
+/* ===== FOOTER ===== */
+body footer {
+  background: #0a0a0a;
+  border-top: 1px solid #1c1c1c;
+  padding: 48px max(24px, calc((100% - 1100px) / 2)) 24px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+  color: #8a8a8a;
+  text-align: left;
+}
+
+/* Marca */
+body .footer-brand h2 {
+  margin: 0 0 14px;
+  font-family: "Arial Black", Impact, sans-serif;
+  font-size: 28px;
+  letter-spacing: 1px;
+  color: #fff;
+}
+body .footer-brand h2 span::after {
+  content: ".";
+  color: #ff5a00;
+}
+body .footer-brand p {
+  max-width: 240px;
+  margin: 0 0 22px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #8a8a8a;
+}
+
+/* Redes */
+body .socials {
+  display: flex;
+  gap: 10px;
+}
+body .socials a {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #2a2a2a;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+body .socials a:hover {
+  border-color: #ff5a00;
+  color: #ff5a00;
+}
+
+/* Columnas de enlaces */
+body .footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+body .footer-links h3 {
+  margin: 0 0 8px;
+  font-family: "Arial Black", Impact, sans-serif;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #fff;
+}
+body .footer-links a {
+  font-size: 13px;
+  color: #8a8a8a;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+body .footer-links a:hover {
+  color: #fff;
+}
+
+/* Parte inferior */
+body .footer-bottom {
+  grid-column: 1 / -1;
+  border-top: 1px solid #1c1c1c;
+  padding-top: 20px;
+}
+body .footer-bottom p {
+  margin: 0;
+  font-size: 12px;
+  color: #5f5f5f;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  body footer {
+    grid-template-columns: 1fr 1fr;
+  }
+  body .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
