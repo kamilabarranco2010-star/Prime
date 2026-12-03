@@ -136,3 +136,117 @@ body .training-primary-btn:hover {
   background: var(--prime-orange-hover) !important;
   border-color: var(--prime-orange-hover) !important;
 }
+
+
+/* =========================================================
+   PRIME refinement — compact secondary actions only.
+   Large hero/section CTAs retain their original size and shape.
+========================================================= */
+
+/* Training cards: remove orange/brown glow and reduce action buttons */
+body .routine-card {
+  background: #141414 !important;
+  background-image: none !important;
+}
+body .routine-card .routine-select {
+  display: inline-flex !important;
+  align-self: flex-start;
+  width: auto !important;
+  min-width: 0;
+  min-height: 34px !important;
+  padding: 8px 14px !important;
+  border: 1px solid var(--prime-orange) !important;
+  border-radius: 999px !important;
+  background: var(--prime-orange) !important;
+  color: #fff !important;
+  font: 800 11px/1.2 var(--prime-body-font) !important;
+  letter-spacing: .025em !important;
+  white-space: nowrap;
+  box-shadow: none !important;
+}
+body .routine-card .routine-select:hover {
+  background: var(--prime-orange-hover) !important;
+  border-color: var(--prime-orange-hover) !important;
+}
+
+/* Compact filters and tabs */
+body .filter-btn,
+body .court-filters .filter-button {
+  min-height: 32px;
+  padding: 7px 13px !important;
+  border: 1px solid #3a3a3a !important;
+  border-radius: 999px !important;
+  background: #171717 !important;
+  color: #d8d8d8 !important;
+  font: 700 11px/1.2 var(--prime-body-font) !important;
+  letter-spacing: .02em;
+  box-shadow: none !important;
+}
+body .filter-btn:hover,
+body .filter-btn.active,
+body .court-filters .filter-button:hover,
+body .court-filters .filter-button.active {
+  border-color: var(--prime-orange) !important;
+  background: var(--prime-orange) !important;
+  color: #fff !important;
+}
+body .training-tabs .training-tab {
+  padding: 11px 15px !important;
+  font: 800 11px/1.2 var(--prime-body-font) !important;
+  letter-spacing: .035em;
+}
+
+/* Small card actions and utility controls only */
+body .community-tool-button,
+body .group-share-button,
+body .court-book-button,
+body .profile-account-link,
+body .contact-signin,
+body #nav .prime-menu a.prime-signin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 7px 13px !important;
+  border: 1px solid var(--prime-orange) !important;
+  border-radius: 999px !important;
+  background: var(--prime-orange) !important;
+  color: #fff !important;
+  font: 800 11px/1.2 var(--prime-body-font) !important;
+  letter-spacing: .025em;
+  text-decoration: none;
+  box-shadow: none !important;
+}
+body .community-tool-button:hover,
+body .group-share-button:hover,
+body .court-book-button:hover,
+body .profile-account-link:hover,
+body .contact-signin:hover,
+body #nav .prime-menu a.prime-signin:hover {
+  border-color: var(--prime-orange-hover) !important;
+  background: var(--prime-orange-hover) !important;
+  color: #fff !important;
+  transform: translateY(-1px);
+}
+
+/* Small form/modal actions; leave page hero CTAs alone */
+body .routine-modal-content .training-primary-btn,
+body .save-plan-area .training-primary-btn,
+body .send-button {
+  min-height: 36px;
+  padding: 9px 16px !important;
+  border-radius: 999px !important;
+  font: 800 11px/1.2 var(--prime-body-font) !important;
+  letter-spacing: .025em;
+}
+
+/* Solid black hero surfaces without decorative orange gradients */
+body .courts-hero,
+body .profile-hero,
+body .contact-hero,
+body .community-hero,
+body .blog-hero,
+body .profile-player-card {
+  background-color: var(--prime-black) !important;
+  background-image: none !important;
+}
