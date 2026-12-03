@@ -302,3 +302,49 @@ body .section-title span {
   font-family: inherit !important;
   font-weight: inherit !important;
 }
+
+
+/* PRIME DISPLAY HEADLINES — match the tall, heavy condensed reference */
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+
+html body h1,
+html body h2,
+html body h3,
+html body h4,
+html body .hero-title,
+html body .section-title,
+html body .impact-heading,
+html body .blog-hero-title,
+html body .community-hero-title,
+html body .contact-hero-title,
+html body .profile-hero-title,
+html body .signin-hero-title,
+html body .mapa-encabezado h1,
+html body .courts-hero h1,
+html body .hero-content h1,
+html body .impact-heading h1 {
+  font-family: "Anton", Impact, "Arial Narrow", sans-serif !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  font-stretch: condensed !important;
+  letter-spacing: -0.025em !important;
+  text-transform: uppercase !important;
+}
+
+/* Colored title fragments must keep exactly the same display face */
+html body h1 *,
+html body h2 *,
+html body h3 *,
+html body .hero-title *,
+html body .section-title *,
+html body .impact-heading * {
+  font-family: inherit !important;
+  font-weight: inherit !important;
+}
+
+/* Large display words use consistent tight line spacing */
+html body h1,
+html body .hero-title,
+html body .impact-heading h1 {
+  line-height: .9 !important;
+}
