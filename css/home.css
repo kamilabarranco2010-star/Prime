@@ -1618,10 +1618,10 @@ body.home .footer-bottom p {
 }
 
 
-/* PRIME — subtle black separators below the four lower feature images */
+/* PRIME — slightly wider black separators below the four lower feature images */
 body.home main > .home-feature,
 body.home main > .home-community,
 body.home main > .home-blog,
 body.home main > .home-profile {
-    border-bottom: 12px solid #050505 !important;
+    border-bottom: 20px solid #050505 !important;
 }
