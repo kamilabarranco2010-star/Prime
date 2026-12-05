@@ -184,7 +184,7 @@ body.home main > section.home-community {
   background-repeat: no-repeat !important;
 }
 body.home main > section.home-blog {
-  background-image: linear-gradient(90deg, rgba(0,0,0,.94) 0%, rgba(0,0,0,.68) 48%, rgba(0,0,0,.25) 100%), url("../imagenes/imagen%20e1.jpg") !important;
+  background-image: linear-gradient(90deg, rgba(0,0,0,.94) 0%, rgba(0,0,0,.68) 48%, rgba(0,0,0,.25) 100%), url("../imagenes/imagen%20boxeo.avif") !important;
   background-size: cover !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
