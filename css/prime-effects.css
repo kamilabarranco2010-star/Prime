@@ -267,3 +267,48 @@ body.home main > section.home-profile {
   }
 }
 
+/* =========================================================
+   PRIME HOME — DEFINITIVE STAGGERED FADE-UP REVEAL
+   Whole feature panels rise into view; their contents follow
+   one by one. This block intentionally overrides older motion.
+========================================================= */
+@media (prefers-reduced-motion: no-preference) {
+  body.home main > section.prime-home-reveal {
+    opacity: 0 !important;
+    transform: translate3d(0, 64px, 0) !important;
+    transition:
+      opacity 1s cubic-bezier(.22,.61,.36,1),
+      transform 1.15s cubic-bezier(.22,.61,.36,1) !important;
+    will-change: opacity, transform;
+  }
+
+  body.home main > section.prime-home-reveal.prime-home-in {
+    opacity: 1 !important;
+    transform: translate3d(0, 0, 0) !important;
+  }
+
+  body.home main > section.prime-home-reveal .home-section-content > .prime-stagger-item {
+    opacity: 0 !important;
+    transform: translate3d(0, 34px, 0) !important;
+    transition:
+      opacity .75s ease,
+      transform .85s cubic-bezier(.22,.61,.36,1) !important;
+    will-change: opacity, transform;
+  }
+
+  body.home main > section.prime-home-reveal.prime-home-in .home-section-content > .prime-stagger-item {
+    opacity: 1 !important;
+    transform: translate3d(0, 0, 0) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.home main > section.prime-home-reveal,
+  body.home main > section.prime-home-reveal .home-section-content > .prime-stagger-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+}
+
