@@ -199,60 +199,6 @@
     font-weight: 700;
 }
 
-.hero-decoration {
-    position: absolute;
-    right: -100px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 480px;
-    height: 480px;
-    opacity: .8;
-    pointer-events: none;
-}
-
-.hero-circle {
-    position: absolute;
-    inset: 0;
-    border: 1px solid rgba(255, 90, 0, .3);
-    border-radius: 50%;
-}
-
-.hero-circle::before,
-.hero-circle::after {
-    content: "";
-    position: absolute;
-    border: 1px solid rgba(255, 90, 0, .18);
-    border-radius: 50%;
-}
-
-.hero-circle::before {
-    inset: 45px;
-}
-
-.hero-circle::after {
-    inset: 100px;
-}
-
-.hero-number {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    color: rgba(255, 90, 0, .13);
-    font-size: 210px;
-    font-weight: 900;
-}
-
-.hero-decoration-text {
-    position: absolute;
-    right: 150px;
-    bottom: 35px;
-    color: var(--orange);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 4px;
-}
-
 
 /* =====================================================
    INTRO
@@ -1478,12 +1424,7 @@
         letter-spacing: -1px;
     }
 
-    .hero-decoration {
-        right: -300px;
-        opacity: .3;
-    }
-
-    .hero-highlights {
+.hero-highlights {
         gap: 25px;
         margin-top: 45px;
     }
@@ -1630,4 +1571,164 @@
         transition-duration: .01ms !important;
     }
 
+}
+
+
+/* =====================================================
+   PRIME COURTS — REFINED MOTION SYSTEM
+===================================================== */
+
+.courts-hero::before {
+    content: "";
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    right: -170px;
+    top: 50%;
+    border: 1px solid rgba(255, 90, 0, .13);
+    border-radius: 50%;
+    transform: translateY(-50%);
+    box-shadow: 0 0 0 55px rgba(255, 90, 0, .025),
+                0 0 0 110px rgba(255, 90, 0, .018);
+    animation: courts-orbit 12s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+.courts-hero-content > .section-label,
+.courts-hero h1,
+.courts-hero-content > p,
+.courts-hero .hero-actions,
+.courts-hero .hero-highlights {
+    opacity: 0;
+    animation: courts-hero-enter .8s cubic-bezier(.2,.75,.25,1) forwards;
+}
+
+.courts-hero-content > .section-label { animation-delay: .08s; }
+.courts-hero h1 { animation-delay: .18s; }
+.courts-hero-content > p { animation-delay: .3s; }
+.courts-hero .hero-actions { animation-delay: .42s; }
+.courts-hero .hero-highlights { animation-delay: .56s; }
+
+.courts-page .courts-reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);
+    will-change: opacity, transform;
+}
+
+.courts-page .courts-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.court-card.courts-reveal {
+    transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1),
+                border-color .3s ease, box-shadow .3s ease;
+}
+
+.court-card:hover {
+    box-shadow: 0 18px 42px rgba(0, 0, 0, .28);
+}
+
+.court-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.28));
+    pointer-events: none;
+    opacity: .7;
+    transition: opacity .35s ease;
+}
+
+.court-card:hover .court-image::after {
+    opacity: .25;
+}
+
+.court-image img {
+    transform: scale(1.001);
+}
+
+.court-card:hover .court-image img {
+    transform: scale(1.075);
+}
+
+.filter-button,
+.favorites-toggle,
+.primary-button,
+.secondary-button,
+.court-book-button,
+.details-button {
+    position: relative;
+    overflow: hidden;
+}
+
+.filter-button::after,
+.primary-button::after,
+.court-book-button::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -80%;
+    width: 45%;
+    height: 200%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent);
+    transform: rotate(22deg);
+    transition: left .65s ease;
+    pointer-events: none;
+}
+
+.filter-button:hover::after,
+.primary-button:hover::after,
+.court-book-button:hover::after {
+    left: 140%;
+}
+
+.court-search:focus-within,
+.court-sort select:focus {
+    box-shadow: 0 0 0 4px rgba(255, 90, 0, .10);
+}
+
+.courts-page dialog[open] {
+    animation: courts-dialog-in .3s cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes courts-hero-enter {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes courts-orbit {
+    from { transform: translateY(-50%) scale(.96) rotate(-8deg); opacity: .55; }
+    to { transform: translateY(-50%) scale(1.04) rotate(8deg); opacity: 1; }
+}
+
+@keyframes courts-dialog-in {
+    from { opacity: 0; transform: translateY(14px) scale(.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 650px) {
+    .courts-hero::before {
+        right: -390px;
+        opacity: .55;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .courts-hero::before,
+    .courts-hero-content > .section-label,
+    .courts-hero h1,
+    .courts-hero-content > p,
+    .courts-hero .hero-actions,
+    .courts-hero .hero-highlights {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .courts-page .courts-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
 }
