@@ -451,12 +451,19 @@ html body.scoreboard-page .impact-section .impact-heading {
 html body.scoreboard-page .impact-section .impact-heading h1,
 html body.scoreboard-page .impact-section .impact-heading h1 span {
   font-family: "Anton", Impact, "Arial Narrow", sans-serif !important;
-  font-size: clamp(4.2rem, 8.4vw, 7.2rem) !important;
+  font-size: clamp(45px, 7vw, 88px) !important;
   font-weight: 400 !important;
   font-style: normal !important;
   letter-spacing: -.02em !important;
-  line-height: .88 !important;
+  line-height: .98 !important;
   text-transform: uppercase !important;
+}
+@media (max-width: 700px) {
+  html body.scoreboard-page .impact-section .impact-heading h1,
+  html body.scoreboard-page .impact-section .impact-heading h1 span {
+    font-size: clamp(42px, 11vw, 64px) !important;
+    line-height: .98 !important;
+  }
 }
 html body.scoreboard-page .impact-section .impact-heading h1 span {
   display: inline !important;
