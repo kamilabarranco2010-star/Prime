@@ -751,8 +751,13 @@
 
     motionTargets.forEach(function (element, index) {
         element.classList.add("courts-reveal");
+
         if (element.classList.contains("court-card")) {
-            element.style.transitionDelay = (index % 3) * 90 + "ms";
+            const cardIndex = Array.from(element.parentElement.children).indexOf(element);
+            element.classList.add(cardIndex % 2 === 0 ? "courts-from-left" : "courts-from-right");
+            element.style.transitionDelay = (cardIndex % 3) * 130 + "ms";
+        } else {
+            element.classList.add(index % 2 === 0 ? "courts-from-left" : "courts-from-right");
         }
     });
 
