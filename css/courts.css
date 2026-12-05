@@ -1732,3 +1732,57 @@
         transition: none !important;
     }
 }
+
+
+/* COURTS MOTION PATCH — visible, staggered reveal */
+.courts-page .courts-reveal {
+    opacity: 0;
+    translate: 0 34px;
+    transition: opacity .8s ease, translate .8s cubic-bezier(.16,1,.3,1);
+}
+.courts-page .courts-reveal.is-visible {
+    opacity: 1;
+    translate: 0 0;
+}
+.courts-page .court-card.courts-reveal.is-visible {
+    animation: courts-card-arrive .75s cubic-bezier(.16,1,.3,1) both;
+}
+.courts-page .court-card:hover {
+    transform: translateY(-9px);
+    border-color: var(--orange);
+}
+.courts-page .court-card:hover .court-image img {
+    transform: scale(1.09);
+}
+.courts-page .court-sport {
+    transition: transform .3s ease, background .3s ease;
+}
+.courts-page .court-card:hover .court-sport {
+    transform: translateY(-3px);
+    background: var(--orange);
+}
+.courts-page .filter-button,
+.courts-page .favorites-toggle,
+.courts-page .court-book-button,
+.courts-page .details-button {
+    transition: transform .25s ease, background .25s ease, border-color .25s ease, color .25s ease;
+}
+.courts-page .filter-button:hover,
+.courts-page .favorites-toggle:hover,
+.courts-page .court-book-button:hover,
+.courts-page .details-button:hover {
+    transform: translateY(-2px);
+}
+@keyframes courts-card-arrive {
+    from { opacity: 0; transform: translateY(22px) scale(.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .courts-page .courts-reveal,
+    .courts-page .court-card.courts-reveal.is-visible {
+        opacity: 1 !important;
+        translate: none !important;
+        animation: none !important;
+        transition: none !important;
+    }
+}
