@@ -172,26 +172,22 @@ body.home .home-profile::after {
 
 /* FINAL HOME PHOTO ORDER — override all earlier homepage image rules */
 body.home main > section.home-feature {
-  background-image: linear-gradient(90deg, rgba(0,0,0,.94) 0%, rgba(0,0,0,.68) 48%, rgba(0,0,0,.25) 100%), url("../imagenes/imagen%20basq.avif") !important;
-  background-size: cover !important;
-  background-position: center !important;
-  background-repeat: no-repeat !important;
+  background-color: #111 !important;
+  background-image: linear-gradient(90deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.42) 55%, rgba(0,0,0,.16) 100%), url("../imagenes/imagen%20basq.avif") !important;
+  background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important;
 }
 body.home main > section.home-community {
-  background-image: linear-gradient(90deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,.72) 48%, rgba(0,0,0,.94) 100%), url("../imagenes/imagen%20pool.avif") !important;
-  background-size: cover !important;
-  background-position: center !important;
-  background-repeat: no-repeat !important;
+  background-color: #111 !important;
+  background-image: linear-gradient(270deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.42) 55%, rgba(0,0,0,.16) 100%), url("../imagenes/imagen%20pool.avif") !important;
+  background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important;
 }
 body.home main > section.home-blog {
-  background-image: linear-gradient(90deg, rgba(0,0,0,.94) 0%, rgba(0,0,0,.68) 48%, rgba(0,0,0,.25) 100%), url("../imagenes/bomm.avif") !important;
-  background-size: cover !important;
-  background-position: center !important;
-  background-repeat: no-repeat !important;
+  background-color: #111 !important;
+  background-image: linear-gradient(90deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.42) 55%, rgba(0,0,0,.16) 100%), url("../imagenes/bomm.avif") !important;
+  background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important;
 }
 body.home main > section.home-profile {
-  background-image: linear-gradient(90deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,.72) 48%, rgba(0,0,0,.94) 100%), url("../imagenes/imagen%20e7.avif") !important;
-  background-size: cover !important;
-  background-position: center !important;
-  background-repeat: no-repeat !important;
+  background-color: #111 !important;
+  background-image: linear-gradient(270deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.42) 55%, rgba(0,0,0,.16) 100%), url("../imagenes/imagen%20e7.avif") !important;
+  background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important;
 }
