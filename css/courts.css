@@ -1895,3 +1895,26 @@
         filter: none !important;
     }
 }
+
+
+/* FINAL OVERRIDE — REMOVE EVERY ORANGE GLOW FROM BOTH COURTS SECTIONS */
+body.courts-page .courts-hero,
+body.courts-page .courts-cta {
+    background: #000000 !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+}
+body.courts-page .courts-hero::before,
+body.courts-page .courts-hero::after,
+body.courts-page .courts-hero-content::before,
+body.courts-page .courts-hero-content::after,
+body.courts-page .courts-cta::before,
+body.courts-page .courts-cta::after {
+    content: none !important;
+    display: none !important;
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+}
