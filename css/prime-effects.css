@@ -382,3 +382,24 @@ body.home main > .prime-connect-ribbon {
         letter-spacing: .13em;
     }
 }
+
+/* HOME FEATURE PANELS — 2 cm black separator beneath each photo */
+body.home main > section.home-feature,
+body.home main > section.home-community,
+body.home main > section.home-blog,
+body.home main > section.home-profile {
+  box-sizing: border-box;
+  min-height: 596px;
+  border-bottom: 76px solid #0a0a0a;
+  background-clip: padding-box !important;
+}
+
+@media (max-width: 768px) {
+  body.home main > section.home-feature,
+  body.home main > section.home-community,
+  body.home main > section.home-blog,
+  body.home main > section.home-profile {
+    min-height: 506px;
+    border-bottom-width: 76px;
+  }
+}
