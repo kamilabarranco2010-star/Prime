@@ -1,0 +1,113 @@
+/* PRIME — photo-section motion only. Visual styling remains in home.css / prime-effects.css. */
+:root { --pf-ease: cubic-bezier(.22,1,.36,1); }
+
+body.home main > section.home-feature,
+body.home main > section.home-community,
+body.home main > section.home-blog,
+body.home main > section.home-profile {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+body.home main > section.home-feature .home-section-content,
+body.home main > section.home-community .home-section-content,
+body.home main > section.home-blog .home-section-content,
+body.home main > section.home-profile .home-section-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* The existing section background is moved to this animated layer unchanged. */
+body.home .pf-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #000;
+  clip-path: inset(var(--cy, 0) var(--cx, 0) round var(--cr, 0));
+  will-change: clip-path;
+}
+body.home .pf-img {
+  position: absolute;
+  inset: -7%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  scale: var(--s, 1);
+  translate: 0 var(--ty, 0);
+  animation: pfDrift 16s ease-in-out infinite alternate;
+  will-change: scale, translate;
+}
+@keyframes pfDrift {
+  from { rotate: -.9deg; }
+  to { rotate: .9deg; }
+}
+
+/* Headings reveal one word at a time without changing their typography. */
+body.home .pf-m {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: .1em;
+  margin-bottom: -.1em;
+}
+body.home .pf-m > i {
+  display: inline-block;
+  font-style: normal;
+  translate: 0 115%;
+  rotate: 6deg;
+  transition: translate 1s var(--pf-ease), rotate 1s var(--pf-ease);
+  transition-delay: var(--d, 0s);
+}
+body.home .pf-in .pf-m > i {
+  translate: 0 0;
+  rotate: 0deg;
+}
+
+/* Labels, paragraphs and buttons rise in sequence. */
+body.home .pf-up {
+  opacity: 0;
+  translate: 0 40px;
+  filter: blur(6px);
+  transition: opacity .9s var(--pf-ease), translate .9s var(--pf-ease), filter .9s var(--pf-ease);
+  transition-delay: var(--d, 0s);
+}
+body.home .pf-in .pf-up {
+  opacity: 1 !important;
+  translate: 0 0;
+  filter: none;
+}
+
+/* Overrides only the older homepage reveal opacity on these animated items. */
+body.home main > section.home-feature .home-section-content.is-visible > .pf-up,
+body.home main > section.home-community .home-section-content.is-visible > .pf-up,
+body.home main > section.home-blog .home-section-content.is-visible > .pf-up,
+body.home main > section.home-profile .home-section-content.is-visible > .pf-up {
+  opacity: 0 !important;
+  transform: none !important;
+}
+body.home main > section.pf-in .home-section-content.is-visible > .pf-up {
+  opacity: 1 !important;
+  translate: 0 0;
+}
+
+/* Paragraph words fill as the visitor scrolls through each photo section. */
+body.home .pf-f {
+  opacity: .25;
+  transition: opacity .35s ease;
+}
+body.home .pf-f.on { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  body.home .pf-img { animation: none; }
+  body.home .pf-m > i,
+  body.home .pf-up {
+    translate: 0 0;
+    rotate: 0deg;
+    opacity: 1 !important;
+    filter: none;
+    transition: none;
+  }
+  body.home .pf-bg { clip-path: none; }
+  body.home .pf-f { opacity: 1; transition: none; }
+}
