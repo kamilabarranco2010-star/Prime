@@ -191,3 +191,79 @@ body.home main > section.home-profile {
   background-image: linear-gradient(270deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.42) 55%, rgba(0,0,0,.16) 100%), url("../imagenes/imagen%20e7.avif") !important;
   background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important;
 }
+
+/* =========================================================
+   PRIME HOME — STAGGERED SCROLL REVEAL / FADE UP
+   Applies only to the four feature panels below the carousel.
+   The existing home.js IntersectionObserver adds .is-visible.
+========================================================= */
+@media (prefers-reduced-motion: no-preference) {
+  body.home main > section.home-feature,
+  body.home main > section.home-community,
+  body.home main > section.home-blog,
+  body.home main > section.home-profile {
+    opacity: 0;
+    transform: translate3d(0, 38px, 0);
+    transition:
+      opacity .85s ease,
+      transform .95s cubic-bezier(.22,.61,.36,1);
+    will-change: opacity, transform;
+  }
+
+  body.home main > section.home-feature.prime-reveal-visible,
+  body.home main > section.home-community.prime-reveal-visible,
+  body.home main > section.home-blog.prime-reveal-visible,
+  body.home main > section.home-profile.prime-reveal-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  body.home .home-feature .home-section-content,
+  body.home .home-community .home-section-content,
+  body.home .home-blog .home-section-content,
+  body.home .home-profile .home-section-content {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto;
+  }
+
+  body.home .home-section-content > * {
+    opacity: 0 !important;
+    transform: translate3d(0, 22px, 0) !important;
+    transition:
+      opacity .65s ease,
+      transform .75s cubic-bezier(.22,.61,.36,1) !important;
+    animation: none !important;
+    filter: none !important;
+    clip-path: none !important;
+  }
+
+  body.home .home-section-content.is-visible > * {
+    opacity: 1 !important;
+    transform: translate3d(0, 0, 0) !important;
+  }
+
+  body.home .home-section-content.is-visible > .hero-label { transition-delay: .04s !important; }
+  body.home .home-section-content.is-visible > h2 { transition-delay: .14s !important; }
+  body.home .home-section-content.is-visible > p { transition-delay: .24s !important; }
+  body.home .home-section-content.is-visible > .btn { transition-delay: .34s !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.home main > section.home-feature,
+  body.home main > section.home-community,
+  body.home main > section.home-blog,
+  body.home main > section.home-profile,
+  body.home .home-section-content,
+  body.home .home-section-content > * {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+}
+
