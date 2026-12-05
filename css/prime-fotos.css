@@ -1,7 +1,47 @@
-/* PRIME — animation-only styles. Keep the original four photo panels visible. */
-:root { --pf-ease: cubic-bezier(.22,1,.36,1); }
-
-/* HARD GUARANTEE: these panels and their original repository photos stay visible. */
+/* Reliable photo rendering: real IMG elements, independent of background shorthand conflicts. */
+body.home main > section.home-feature,
+body.home main > section.home-community,
+body.home main > section.home-blog,
+body.home main > section.home-profile {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  background-color: #0a0a0a !important;
+  background-image: none !important;
+}
+body.home main > section.home-feature > img.home-panel-photo,
+body.home main > section.home-community > img.home-panel-photo,
+body.home main > section.home-blog > img.home-panel-photo,
+body.home main > section.home-profile > img.home-panel-photo {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  filter: none !important;
+  pointer-events: none !important;
+}
+body.home main > section.home-feature::after,
+body.home main > section.home-community::after,
+body.home main > section.home-blog::after,
+body.home main > section.home-profile::after {
+  z-index: 0 !important;
+  pointer-events: none !important;
+}
+body.home main > section.home-feature .home-section-content,
+body.home main > section.home-community .home-section-content,
+body.home main > section.home-blog .home-section-content,
+body.home main > section.home-profile .home-section-content {
+  position: relative !important;
+  z-index: 2 !important;
+}
 body.home main > section.home-feature,
 body.home main > section.home-community,
 body.home main > section.home-blog,
@@ -9,73 +49,4 @@ body.home main > section.home-profile {
   opacity: 1 !important;
   visibility: visible !important;
   transform: none !important;
-  background-size: cover !important;
-  background-repeat: no-repeat !important;
-  min-height: 520px;
-}
-body.home main > section.home-feature {
-  background-color: #111 !important;
-  background-image: linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.42) 55%,rgba(0,0,0,.16)),url("../imagenes/imagen%20basq.avif") !important;
-  background-position: center !important;
-}
-body.home main > section.home-community {
-  background-color: #111 !important;
-  background-image: linear-gradient(270deg,rgba(0,0,0,.82),rgba(0,0,0,.42) 55%,rgba(0,0,0,.16)),url("../imagenes/imagen%20pool.avif") !important;
-  background-position: center !important;
-}
-body.home main > section.home-blog {
-  background-color: #111 !important;
-  background-image: linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.42) 55%,rgba(0,0,0,.16)),url("../imagenes/bomm.avif") !important;
-  background-position: center !important;
-}
-body.home main > section.home-profile {
-  background-color: #111 !important;
-  background-image: linear-gradient(270deg,rgba(0,0,0,.82),rgba(0,0,0,.42) 55%,rgba(0,0,0,.16)),url("../imagenes/imagen%20e7.avif") !important;
-  background-position: center !important;
-}
-
-/* Keep content visible even if an older reveal stylesheet is still cached. */
-body.home main > section.home-feature .home-section-content,
-body.home main > section.home-community .home-section-content,
-body.home main > section.home-blog .home-section-content,
-body.home main > section.home-profile .home-section-content,
-body.home main > section.home-feature .home-section-content > *,
-body.home main > section.home-community .home-section-content > *,
-body.home main > section.home-blog .home-section-content > *,
-body.home main > section.home-profile .home-section-content > * {
-  visibility: visible !important;
-}
-
-/* Claude-inspired text motion only; no image, color, font or layout animation. */
-body.home .pf-m { display:inline-block; overflow:hidden; vertical-align:top; padding-bottom:.1em; margin-bottom:-.1em; }
-body.home .pf-m > i {
-  display:inline-block; font-style:normal;
-  translate:0 115%; rotate:6deg;
-  transition:translate 1s var(--pf-ease),rotate 1s var(--pf-ease);
-  transition-delay:var(--d,0s);
-}
-body.home .pf-in .pf-m > i { translate:0 0; rotate:0deg; }
-body.home .pf-up {
-  opacity:1;
-  translate:0 0;
-  filter:none;
-  transition:opacity .9s var(--pf-ease),translate .9s var(--pf-ease),filter .9s var(--pf-ease);
-  transition-delay:var(--d,0s);
-}
-body.home .pf-ready .pf-up { opacity:0; translate:0 40px; filter:blur(6px); }
-body.home .pf-ready.pf-in .pf-up { opacity:1; translate:0 0; filter:none; }
-body.home .pf-f { opacity:.25; transition:opacity .35s ease; }
-body.home .pf-f.on { opacity:1; }
-
-@media (max-width:768px) {
-  body.home main > section.home-feature,
-  body.home main > section.home-community,
-  body.home main > section.home-blog,
-  body.home main > section.home-profile { min-height:430px; }
-}
-@media (prefers-reduced-motion:reduce) {
-  body.home .pf-m > i, body.home .pf-up {
-    translate:0 0; rotate:0deg; opacity:1 !important; filter:none; transition:none;
-  }
-  body.home .pf-f { opacity:1; transition:none; }
 }
