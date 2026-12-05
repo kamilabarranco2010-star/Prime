@@ -1,0 +1,170 @@
+/* =========================================================
+   PRIME — SHARED MOTION & IMAGE FINISH
+   Restrained editorial movement, photo depth and accessible
+   scroll reveals. Shared by every page.
+========================================================= */
+
+:root {
+  --prime-orange: #ff5a00;
+  --prime-motion-ease: cubic-bezier(.22,.61,.36,1);
+}
+
+/* Smooth page entrance */
+html { scroll-behavior: smooth; }
+body { animation: primePageIn .55s ease both; }
+@keyframes primePageIn {
+  from { opacity: .72; }
+  to { opacity: 1; }
+}
+
+/* Scroll reveal is activated only after the motion script loads. */
+@media (prefers-reduced-motion: no-preference) {
+  .prime-motion-ready main > section:not(.hero-carousel) {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0);
+    transition: opacity .8s ease, transform .95s var(--prime-motion-ease);
+  }
+  .prime-motion-ready main > section.prime-reveal-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Images gain a subtle cinematic zoom without changing their crop. */
+main img {
+  transition: transform .8s var(--prime-motion-ease), filter .6s ease;
+}
+main img:hover {
+  filter: saturate(1.08) contrast(1.03);
+}
+.court-card img, .blog-card img, .community-card img,
+.profile-card img, .team-card img, .post-card img {
+  transform: scale(1);
+  will-change: transform;
+}
+.court-card:hover img, .blog-card:hover img, .community-card:hover img,
+.profile-card:hover img, .team-card:hover img, .post-card:hover img {
+  transform: scale(1.045);
+}
+
+/* Refined hover depth for existing interactive surfaces. */
+.court-card, .blog-card, .community-card, .team-card, .post-card,
+.profile-card, .stat-card, .achievement-card {
+  transition: transform .35s var(--prime-motion-ease),
+              border-color .35s ease, box-shadow .35s ease;
+}
+.court-card:hover, .blog-card:hover, .community-card:hover,
+.team-card:hover, .post-card:hover, .profile-card:hover,
+.stat-card:hover, .achievement-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255,90,0,.48);
+  box-shadow: 0 18px 45px rgba(0,0,0,.24);
+}
+
+/* Buttons feel responsive, without a large bounce. */
+a.btn, button, .btn, .nav-links a {
+  -webkit-tap-highlight-color: transparent;
+}
+a.btn, .btn, button {
+  transition: transform .25s ease, box-shadow .25s ease,
+              background-color .25s ease, border-color .25s ease;
+}
+a.btn:hover, .btn:hover, button:hover {
+  transform: translateY(-2px);
+}
+
+/* Home feature panels: reuse PRIME's real venue photography. */
+body.home .home-feature,
+body.home .home-community,
+body.home .home-blog,
+body.home .home-profile {
+  position: relative;
+  isolation: isolate;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+body.home .home-feature {
+  background-image: linear-gradient(90deg, rgba(0,0,0,.94) 0%, rgba(0,0,0,.68) 48%, rgba(0,0,0,.25) 100%), url("../imagenes/Imagen.6.jpeg") !important;
+}
+body.home .home-community {
+  background-image: linear-gradient(90deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,.72) 48%, rgba(0,0,0,.94) 100%), url("../imagenes/Image.7.jpeg") !important;
+}
+body.home .home-blog {
+  background-image: linear-gradient(90deg, rgba(0,0,0,.94) 0%, rgba(0,0,0,.68) 48%, rgba(0,0,0,.25) 100%), url("../imagenes/Imagen.8.jpeg") !important;
+}
+body.home .home-profile {
+  background-image: linear-gradient(90deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,.72) 48%, rgba(0,0,0,.94) 100%), url("../imagenes/Imagen.5.jpeg") !important;
+}
+body.home .home-section-content {
+  position: relative;
+  z-index: 1;
+}
+body.home .home-feature,
+body.home .home-community,
+body.home .home-blog,
+body.home .home-profile {
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  padding-top: 76px;
+  padding-bottom: 76px;
+}
+body.home .home-community .home-section-content,
+body.home .home-profile .home-section-content {
+  margin-left: auto;
+  text-align: right;
+  align-items: flex-end;
+}
+body.home .home-feature .home-section-content,
+body.home .home-blog .home-section-content {
+  margin-right: auto;
+}
+body.home .home-section-content p {
+  max-width: 440px;
+  line-height: 1.8;
+}
+body.home .home-feature::after,
+body.home .home-community::after,
+body.home .home-blog::after,
+body.home .home-profile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(0,0,0,.32), transparent 45%, rgba(0,0,0,.18));
+}
+
+@media (max-width: 768px) {
+  body.home .home-feature,
+  body.home .home-community,
+  body.home .home-blog,
+  body.home .home-profile {
+    min-height: 430px;
+    padding: 58px 22px;
+    background-position: center !important;
+  }
+  body.home .home-community .home-section-content,
+  body.home .home-profile .home-section-content {
+    margin-left: 0;
+    text-align: left;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body { animation: none; }
+  main img, .court-card, .blog-card, .community-card, .team-card,
+  .post-card, .profile-card, .stat-card, .achievement-card,
+  a.btn, .btn, button, .nav-links a {
+    transition: none !important;
+    transform: none !important;
+  }
+  .prime-motion-ready main > section:not(.hero-carousel) {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
