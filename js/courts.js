@@ -737,6 +737,47 @@
     );
 
 
+
+    /* =================================================
+       SCROLL REVEALS — COURTS PAGE
+    ================================================= */
+
+    const motionTargets = document.querySelectorAll(
+        ".courts-intro, .courts-section-heading, .court-tools, " +
+        ".court-filters, .results-toolbar, .court-card, " +
+        ".prime-benefits, .how-it-works, .sports-guide, " +
+        ".courts-faq, .courts-cta"
+    );
+
+    motionTargets.forEach(function (element, index) {
+        element.classList.add("courts-reveal");
+        if (element.classList.contains("court-card")) {
+            element.style.transitionDelay = (index % 3) * 90 + "ms";
+        }
+    });
+
+    if ("IntersectionObserver" in window) {
+        const courtsObserver = new IntersectionObserver(function (entries, observer) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: "0px 0px -45px 0px"
+        });
+
+        motionTargets.forEach(function (element) {
+            courtsObserver.observe(element);
+        });
+    } else {
+        motionTargets.forEach(function (element) {
+            element.classList.add("is-visible");
+        });
+    }
+
+
     /* =================================================
        INITIALIZATION
     ================================================= */
