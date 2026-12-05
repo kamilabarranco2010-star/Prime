@@ -88,7 +88,7 @@
 .pm-gallery .pm-track img:hover { filter: saturate(1.05) brightness(1); transform: scale(1.025); }
 
 .pm-ghost {
-  position: absolute; z-index: -1; top: 50%; left: 50%;
+  position: absolute; z-index: 0; top: 50%; left: 50%;
   transform: translate(calc(-50% + var(--gx, 0px)), -50%);
   color: rgba(255,255,255,.035);
   font: 900 clamp(4rem, 13vw, 12rem)/.85 Anton, Impact, sans-serif;
