@@ -1,15 +1,16 @@
 /* =======================================================
    HOME - Carrusel del inicio (index.html "HERO CARRUSEL")
-   - Avanza solo cada 5 segundos (cambia INTERVALO si quieres)
+   - Primer slide (CONNECT WITH PRIME): 7 segundos
+   - Fotografías siguientes: 3.5 segundos cada una
    - Flechas, puntitos y flechas del teclado
-   - Se pausa mientras usas el teclado dentro del carrusel o la pestaña no se ve.
-     No avanza solo si el usuario pidió menos movimiento en su sistema.
+   - Se pausa mientras usas los controles o la pestaña no se ve.
 ======================================================= */
 
 (function () {
     "use strict";
 
-    const INTERVALO = 5000; // 5 s: da tiempo a leer el texto del primer slide
+    const PRIMER_SLIDE_MS = 7000;
+    const OTROS_SLIDES_MS = 3500;
 
     const carousel = document.getElementById("homeCarousel");
     if (!carousel) return;
@@ -50,13 +51,22 @@
         });
     }
 
+    function scheduleNext() {
+        if (reduceMotion || timer || document.hidden) return;
+        const delay = current === 0 ? PRIMER_SLIDE_MS : OTROS_SLIDES_MS;
+        timer = window.setTimeout(function () {
+            timer = null;
+            show(current + 1);
+            scheduleNext();
+        }, delay);
+    }
+
     function start() {
-        if (reduceMotion || timer) return;
-        timer = setInterval(function () { show(current + 1); }, INTERVALO);
+        scheduleNext();
     }
 
     function stop() {
-        clearInterval(timer);
+        window.clearTimeout(timer);
         timer = null;
     }
 
@@ -73,8 +83,7 @@
         if (event.key === "ArrowRight") { show(current + 1); restart(); }
     });
 
-    // Pausa solo mientras el foco está en los controles (no en todo el hero,
-    // porque ocupa toda la pantalla y nunca avanzaría)
+    // Pausa solo mientras el foco está en los controles.
     carousel.addEventListener("focusin", stop);
     carousel.addEventListener("focusout", start);
 
