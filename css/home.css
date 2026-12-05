@@ -1616,3 +1616,12 @@ body.home .footer-bottom p {
         transition: none !important;
     }
 }
+
+
+/* PRIME — subtle black separators below the four lower feature images */
+body.home main > .home-feature,
+body.home main > .home-community,
+body.home main > .home-blog,
+body.home main > .home-profile {
+    border-bottom: 12px solid #050505 !important;
+}
